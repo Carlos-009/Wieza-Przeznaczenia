@@ -1112,11 +1112,16 @@ function rozpocznijWyborZetonow() {
     "<hr>" +
     "<p>Wybierz swoje żetony.</p>";
 
-    pokazEkran("ekran-zetonow-pojedynku");
+        pokazEkran("ekran-zetonow-pojedynku");
+
+    odtworzGlosPojedynku("zetony_atak", [
+        "zatwierdz-wybor-pojedynku",
+        "rezygnuje-z-zetonow-pojedynku",
+        "powrot-z-zetonow-pojedynku"
+    ]);
 }
 
 // OBLICZANIE WYNIKU RYCERZA
-
 function obliczSileRycerza(sila, swojeZetony) {
 
     let wynik = sila;
