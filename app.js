@@ -1017,8 +1017,13 @@ document.getElementById("powrot-pojedynku").style.display = "block";
     document.getElementById("kolej-przeciwnika").textContent =
         "⚔️ RYCERZ BRONIĄCY SIĘ — LOSUJ SIŁĘ";
 
-    document.getElementById("kolej-przeciwnika").style.display =
+        document.getElementById("kolej-przeciwnika").style.display =
         "block";
+
+    odtworzGlosPojedynku("obrona", [
+        "kolej-przeciwnika",
+        "powrot-pojedynku"
+    ]);
 
         } else {
     silaDrugiegoRycerza = sila;
