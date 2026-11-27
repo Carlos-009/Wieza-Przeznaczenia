@@ -1293,7 +1293,14 @@ document.getElementById("rozpocznij-wybor-drugiego")
         document.getElementById("rezygnuje-z-zetonow-pojedynku").style.display =
             "block";
 
-        pokazEkran("ekran-zetonow-pojedynku");
+                pokazEkran("ekran-zetonow-pojedynku");
+
+        odtworzGlosPojedynku("zetony_obrona", [
+            "zatwierdz-wybor-pojedynku",
+            "rezygnuje-z-zetonow-pojedynku",
+            "powrot-z-zetonow-pojedynku"
+        ]);
+
     });
 
 // PRZEJŚCIE DO DRUGIEGO GRACZA
