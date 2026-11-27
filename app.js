@@ -1211,6 +1211,20 @@ document.getElementById("powrot-pojedynku").style.display = "block";
 
         "<hr>" +
         rezultat;
+
+    let typGlosu;
+
+    if (wynikPierwszego > wynikDrugiego) {
+        typGlosu = "wygrana_atak";
+    } else if (wynikDrugiego > wynikPierwszego) {
+        typGlosu = "wygrana_obrona";
+    } else {
+        typGlosu = "remis";
+    }
+
+    odtworzGlosPojedynku(typGlosu, [
+        "powrot-pojedynku"
+    ]);
 }
     
 function opiszZetonyRycerza(zetony) {
