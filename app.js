@@ -1073,6 +1073,17 @@ document.getElementById("wybierz-walke-rycerzy")
             "<h2>JESTEŚ RYCERZEM ATAKUJĄCYM!</h2>" +
             "<p>To Ty wkroczyłeś na pole zajęte przez innego rycerza.</p>" +
             "<p>Przygotuj się do walki i wylosuj swoją siłę ataku.</p>";
+
+        odtworzGlosPojedynku("start", [
+            "kolej-przeciwnika",
+            "powrot-pojedynku"
+        ]).then(() => {
+            odtworzGlosPojedynku("atak", [
+                "kolej-przeciwnika",
+                "powrot-pojedynku"
+            ]);
+        });
+
     });
 
 // ROZPOCZĘCIE WYBORU ŻETONÓW
