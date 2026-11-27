@@ -754,6 +754,80 @@ przycisk.addEventListener("click", async () => {
         wynik.textContent = "Błąd NFC: " + error.message;
     }
 });
+
+// NARRACJA GŁOSOWA POJEDYNKU RYCERZY
+
+const ostatnieGlosyPojedynku = {};
+let glosPojedynku = null;
+
+function odtworzGlosPojedynku(typ, przyciski = []) {
+
+    let nazwaPliku;
+
+    if (typ === "wybor_walki") {
+        nazwaPliku = "wybor_walki.mp3";
+    } else {
+        const dostepne = [1, 2, 3, 4].filter(
+            numer => numer !== ostatnieGlosyPojedynku[typ]
+        );
+
+        const numer = dostepne[
+            Math.floor(Math.random() * dostepne.length)
+        ];
+
+        ostatnieGlosyPojedynku[typ] = numer;
+
+        nazwaPliku = "pojedynek_" + typ + numer + ".mp3";
+    }
+
+    return new Promise(resolve => {
+
+        const audio = new Audio(
+            adresDzwieku("pojedynek/" + nazwaPliku)
+        );
+
+        glosPojedynku = audio;
+
+        const zablokowane = przyciski
+            .map(id => document.getElementById(id))
+            .filter(el => el && !el.disabled);
+
+        zablokowane.forEach(el => {
+            el.disabled = true;
+            el.style.opacity = "0.4";
+        });
+
+        let zakonczono = false;
+
+        function zakoncz() {
+            if (zakonczono) return;
+            zakonczono = true;
+
+            clearTimeout(limitCzasu);
+
+            audio.pause();
+
+            zablokowane.forEach(el => {
+                el.disabled = false;
+                el.style.opacity = "1";
+            });
+
+            if (glosPojedynku === audio) {
+                glosPojedynku = null;
+            }
+
+            resolve();
+        }
+
+        const limitCzasu = setTimeout(zakoncz, 20000);
+
+        audio.onended = zakoncz;
+        audio.onerror = zakoncz;
+
+        audio.play().catch(zakoncz);
+    });
+}
+
 // WYBORY ŻETONÓW OBU RYCERZY
 
 let wyborPierwszegoRycerza = [];
