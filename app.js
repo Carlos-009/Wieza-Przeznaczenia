@@ -738,6 +738,13 @@ przycisk.addEventListener("click", async () => {
     pokazEkran("ekran-wyboru-walki");
     wynik.textContent = "Wybierz, jaką walkę teraz stoczysz.";
 
+    odtworzGlosPojedynku("wybor_walki", [
+        "wybierz-walke-rycerzy",
+        "wybierz-final-smok",
+        "mam-eliksir",
+        "powrot-z-walki"
+    ]);
+
 } else {
     wynik.textContent = "Nieznany tag: " + tekst;
 }
