@@ -53,8 +53,13 @@ try {
     zdobyteSpecjalne = {};
 }
 
-const adresDzwieku = nazwa => "https://wieza.bajkodruk3d-gry.pl/dzwieki/" + nazwa;
+// WERSJONOWANIE PLIKÓW DŹWIĘKOWYCH
 
+const wersjaDzwiekow = 1;
+
+const adresDzwieku = nazwa =>
+    "https://wieza.bajkodruk3d-gry.pl/dzwieki/" +
+    nazwa + "?v=" + wersjaDzwiekow;
 // SPRAWDZANIE, CZY SPECJALNY ŻETON JEST JESZCZE DOSTĘPNY
 
 function czySpecjalnyDostepny(przedmiot) {
