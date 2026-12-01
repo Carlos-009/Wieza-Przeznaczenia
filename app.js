@@ -214,34 +214,7 @@ const wersjaDzwiekow = 1;
 const adresDzwieku = nazwa =>
     "https://wieza.bajkodruk3d-gry.pl/dzwieki/" +
     nazwa + "?v=" + wersjaDzwiekow;
-// SPRAWDZANIE, CZY SPECJALNY ŻETON JEST JESZCZE DOSTĘPNY
 
-function czySpecjalnyDostepny(przedmiot) {
-    if (!przedmiot.specjalny) {
-        return true;
-    }
-
-    const zdobywcy = zdobyteSpecjalne[przedmiot.specjalny] || [];
-
-    return zdobywcy.length < 4;
-}
-
-// ZAPISYWANIE ZDOBYWCY SPECJALNEGO ŻETONU
-
-function zapiszZdobywce(typ, kolor) {
-    if (!zdobyteSpecjalne[typ]) {
-        zdobyteSpecjalne[typ] = [];
-    }
-
-    if (!zdobyteSpecjalne[typ].includes(kolor)) {
-        zdobyteSpecjalne[typ].push(kolor);
-    }
-
-    localStorage.setItem(
-        "wieza_specjalne",
-        JSON.stringify(zdobyteSpecjalne)
-    );
-}
 // RESETOWANIE GRY
 
 function resetujGre(automatyczny = false) {
