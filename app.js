@@ -508,9 +508,13 @@ dzwiekLosowania.play().catch(error => {
         if (czas >= czasCalkowity) {
             losowanieTrwa = false;
             dzwiekLosowania.pause();
-            const wynikLosowania = dostepne[
-                Math.floor(Math.random() * dostepne.length)
-            ];
+            const wynikLosowania = wylosujZBanku();
+
+if (!wynikLosowania) {
+    losowanieTrwa = false;
+    powrotDoLosowania();
+    return;
+}
 
             pokazWylosowanyPrzedmiot(wynikLosowania);
             return;
