@@ -349,7 +349,6 @@ function powrotDoLosowania() {
     }
 
     obrazLosowania.src = "";
-    wyborKoloru.style.display = "none";
 
     przyciskDostepny.style.display = "none";
     przyciskBrak.style.display = "none";
@@ -371,8 +370,6 @@ function pokazWylosowanyPrzedmiot(przedmiot) {
         przedmiot.obraz;
 
     nazwaPrzedmiotu.textContent = przedmiot.nazwa;
-
-    wyborKoloru.style.display = "none";
 
     przyciskDostepny.style.display = "block";
     przyciskBrak.style.display = "block";
@@ -495,7 +492,6 @@ dzwiekLosowania.play().catch(error => {
     przyciskDostepny.style.display = "none";
     przyciskBrak.style.display = "none";
     przyciskPowrotLosowania.style.display = "none";
-    wyborKoloru.style.display = "none";
 
     nazwaPrzedmiotu.textContent = "🎲 Losowanie...";
 
