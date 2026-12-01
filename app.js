@@ -466,8 +466,9 @@ function losujPrzedmiot() {
         dzwiekPrzedmiotu = null;
     }
 
-    const dostepne = przedmioty.filter(czySpecjalnyDostepny);
-
+    const dostepne = przedmioty.filter(p =>
+    czyZetonDostepny(p.id)
+);
     if (dostepne.length === 0) {
         nazwaPrzedmiotu.textContent = "Wszystkie przedmioty specjalne zostały rozdane.";
         return;
