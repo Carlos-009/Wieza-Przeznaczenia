@@ -195,17 +195,6 @@ function wylosujZBanku(startowe = false) {
 
     return null;
 }
-// PAMIĘĆ ZDOBYWCÓW SPECJALNYCH ŻETONÓW
-
-let zdobyteSpecjalne = {};
-
-try {
-    zdobyteSpecjalne = JSON.parse(
-        localStorage.getItem("wieza_specjalne") || "{}"
-    );
-} catch (error) {
-    zdobyteSpecjalne = {};
-}
 
 // WERSJONOWANIE PLIKÓW DŹWIĘKOWYCH
 
