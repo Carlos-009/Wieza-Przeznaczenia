@@ -830,25 +830,6 @@ przyciskPowrotLosowania.addEventListener("click", () => {
     powrotDoLosowania();
 });
 
-// Wybór koloru gracza przy podwójnym ataku i obronie
-document.querySelectorAll("#wybor-koloru button").forEach(button => {
-    button.addEventListener("click", () => {
-        if (!aktualnyPrzedmiot || !aktualnyPrzedmiot.specjalny) {
-            return;
-        }
-
-        const kolor = button.dataset.kolor;
-
-        zapiszZdobywce(aktualnyPrzedmiot.specjalny, kolor);
-
-        wyborKoloru.style.display = "none";
-
-        nazwaPrzedmiotu.textContent =
-            aktualnyPrzedmiot.nazwa + " – zdobył gracz: " + kolor.toUpperCase();
-
-        przyciskPowrotLosowania.style.display = "block";
-    });
-});
 // NFC
 
 let nfcAktywne = false;
