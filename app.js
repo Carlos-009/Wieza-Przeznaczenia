@@ -7,7 +7,6 @@ const wlaczDzwiek = document.getElementById("wlacz-dzwiek");
 const ekranPrzedmiotow = document.getElementById("ekran-przedmiotow");
 const obrazLosowania = document.getElementById("obraz-losowania");
 const nazwaPrzedmiotu = document.getElementById("nazwa-przedmiotu");
-const wyborKoloru = document.getElementById("wybor-koloru");
 
 const przyciskDostepny = document.getElementById("przedmiot-dostepny");
 const przyciskBrak = document.getElementById("przedmiot-brak");
