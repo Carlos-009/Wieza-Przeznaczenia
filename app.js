@@ -41,6 +41,61 @@ const przedmioty = [
     { nazwa: "Podwójna obrona", obraz: "obrona_x2.jpg", dzwiek: "obrona_x2.mp3", specjalny: "obrona" }
 ];
 
+// CYFROWY BANK PRZEDMIOTÓW
+
+const bankPoczatkowy = Object.freeze({
+    miecz1: 2,
+    miecz2: 2,
+    miecz3: 2,
+    miecz4: 2,
+    miecz5: 2,
+
+    tarcza1: 2,
+    tarcza2: 2,
+    tarcza3: 2,
+    tarcza4: 2,
+    tarcza5: 2,
+
+    lina: 6,
+    drabina: 6,
+
+    atak_plus4: 4,
+    obrona_plus4: 4
+});
+
+let bankPrzedmiotow = { ...bankPoczatkowy };
+
+// ODCZYT ZAPISANEGO BANKU
+
+try {
+    const zapisanyBank = JSON.parse(
+        localStorage.getItem("wieza_bank") || "null"
+    );
+
+    if (zapisanyBank) {
+        for (const id of Object.keys(bankPoczatkowy)) {
+            const liczba = zapisanyBank[id];
+
+            if (Number.isInteger(liczba)) {
+                bankPrzedmiotow[id] = Math.max(
+                    0,
+                    Math.min(liczba, bankPoczatkowy[id])
+                );
+            }
+        }
+    }
+} catch (error) {
+    console.log("Błąd odczytu banku:", error);
+}
+
+// ZAPIS BANKU PRZEDMIOTÓW
+
+function zapiszBank() {
+    localStorage.setItem(
+        "wieza_bank",
+        JSON.stringify(bankPrzedmiotow)
+    );
+}
 // PAMIĘĆ ZDOBYWCÓW SPECJALNYCH ŻETONÓW
 
 let zdobyteSpecjalne = {};
