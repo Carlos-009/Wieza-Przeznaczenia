@@ -807,6 +807,18 @@ function losujFilm(kraina) {
 
 // Gracz zabiera zwykły przedmiot i wraca do oczekiwania na NFC
 przyciskDostepny.addEventListener("click", () => {
+
+    if (!aktualnyPrzedmiot || losowanieTrwa) {
+        return;
+    }
+
+    if (!pobierzZeton(aktualnyPrzedmiot.id)) {
+        alert("Tego żetonu nie ma już w banku.");
+        return;
+    }
+
+    aktualnyPrzedmiot = null;
+
     powrotDoLosowania();
 });
 
