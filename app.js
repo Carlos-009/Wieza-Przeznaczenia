@@ -1,4 +1,4 @@
-const wynik = document.getElementById("wynik");
+uconst wynik = document.getElementById("wynik");
 const video = document.getElementById("video");
 const przycisk = document.getElementById("skanuj");
 const wlaczDzwiek = document.getElementById("wlacz-dzwiek");
@@ -95,6 +95,41 @@ function zapiszBank() {
         "wieza_bank",
         JSON.stringify(bankPrzedmiotow)
     );
+}
+// SPRAWDZANIE DOSTĘPNOŚCI ŻETONU
+
+function czyZetonDostepny(id) {
+    return (bankPrzedmiotow[id] || 0) > 0;
+}
+
+// POBIERANIE ŻETONU Z BANKU
+
+function pobierzZeton(id) {
+    if (!czyZetonDostepny(id)) {
+        return false;
+    }
+
+    bankPrzedmiotow[id]--;
+    zapiszBank();
+
+    return true;
+}
+
+// ZWRACANIE ŻETONU DO BANKU
+
+function zwrocZeton(id) {
+    if (!Object.hasOwn(bankPoczatkowy, id)) {
+        return false;
+    }
+
+    if (bankPrzedmiotow[id] >= bankPoczatkowy[id]) {
+        return false;
+    }
+
+    bankPrzedmiotow[id]++;
+    zapiszBank();
+
+    return true;
 }
 // PAMIĘĆ ZDOBYWCÓW SPECJALNYCH ŻETONÓW
 
