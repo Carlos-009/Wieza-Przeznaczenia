@@ -356,32 +356,31 @@ function powrotDoLosowania() {
 // WYŚWIETLENIE WYLOSOWANEGO PRZEDMIOTU
 
 function pokazWylosowanyPrzedmiot(przedmiot) {
+function pokazWylosowanyPrzedmiot(przedmiot) {
     aktualnyPrzedmiot = przedmiot;
-    obrazLosowania.src = "https://wieza.bajkodruk3d-gry.pl/grafiki/" + przedmiot.obraz;
+
+    obrazLosowania.src =
+        "https://wieza.bajkodruk3d-gry.pl/grafiki/" +
+        przedmiot.obraz;
+
     nazwaPrzedmiotu.textContent = przedmiot.nazwa;
 
-    przyciskDostepny.style.display = przedmiot.specjalny ? "none" : "block";
-    przyciskBrak.style.display = przedmiot.specjalny ? "none" : "block";
+    wyborKoloru.style.display = "none";
+
+    przyciskDostepny.style.display = "block";
+    przyciskBrak.style.display = "block";
     przyciskPowrotLosowania.style.display = "block";
 
-    if (przedmiot.specjalny) {
-        wyborKoloru.style.display = "flex";
+    dzwiekPrzedmiotu = new Audio(
+        adresDzwieku(przedmiot.dzwiek)
+    );
 
-        const zdobywcy = zdobyteSpecjalne[przedmiot.specjalny] || [];
-
-        document.querySelectorAll("#wybor-koloru button").forEach(button => {
-            button.disabled = zdobywcy.includes(button.dataset.kolor);
-            button.style.opacity = button.disabled ? "0.35" : "1";
-        });
-    } else {
-        wyborKoloru.style.display = "none";
-    }
-
-dzwiekPrzedmiotu = new Audio(adresDzwieku(przedmiot.dzwiek));
-
-dzwiekPrzedmiotu.play().catch(error => {
-    console.log("Nie udało się odtworzyć dźwięku:", error);
-});
+    dzwiekPrzedmiotu.play().catch(error => {
+        console.log(
+            "Nie udało się odtworzyć dźwięku:",
+            error
+        );
+    });
 }
 
 // LOSOWANIE Z ANIMACJĄ
