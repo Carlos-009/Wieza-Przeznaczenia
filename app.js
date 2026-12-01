@@ -132,6 +132,69 @@ function zwrocZeton(id) {
 
     return true;
 }
+// PRAWDOPODOBIEŃSTWO LOSOWANIA PRZEDMIOTÓW
+
+const wagiLosowania = {
+    atak: 35,
+    obrona: 35,
+    lina: 10,
+    drabina: 10,
+    atak_plus4: 5,
+    obrona_plus4: 5
+};
+
+const wagiStartowe = {
+    atak: 40,
+    obrona: 40,
+    lina: 10,
+    drabina: 10,
+    atak_plus4: 0,
+    obrona_plus4: 0
+};
+
+// LOSOWANIE Z CYFROWEGO BANKU
+
+function wylosujZBanku(startowe = false) {
+    const wagi = startowe
+        ? wagiStartowe
+        : wagiLosowania;
+
+    const kategorie = Object.entries(wagi)
+        .filter(([kategoria, waga]) =>
+            waga > 0 &&
+            przedmioty.some(p =>
+                p.kategoria === kategoria &&
+                czyZetonDostepny(p.id)
+            )
+        );
+
+    if (kategorie.length === 0) {
+        return null;
+    }
+
+    const sumaWag = kategorie.reduce(
+        (suma, [, waga]) => suma + waga, 0
+    );
+
+    let los = Math.random() * sumaWag;
+
+    for (const [kategoria, waga] of kategorie) {
+        los -= waga;
+
+        if (los < 0) {
+            const dostepne = przedmioty.filter(p =>
+                p.kategoria === kategoria &&
+                czyZetonDostepny(p.id)
+            );
+
+            return dostepne[
+                Math.floor(Math.random() * dostepne.length)
+            ];
+        }
+    }
+
+    return null;
+}
 // PAMIĘĆ ZDOBYWCÓW SPECJALNYCH ŻETONÓW
 
 let zdobyteSpecjalne = {};
