@@ -193,7 +193,11 @@ function resetujGre(automatyczny = false) {
     }
 
     zdobyteSpecjalne = {};
-   
+    
+   // RESET CYFROWEGO BANKU PRZEDMIOTÓW
+
+bankPrzedmiotow = { ...bankPoczatkowy };
+zapiszBank();
     // ODBLOKOWANIE NOWEJ ROZGRYWKI
 
     graZakonczona = false;
