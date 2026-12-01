@@ -23,22 +23,23 @@ const przyciskPowrotCzarownicy = document.getElementById("powrot-czarownicy");
 // PULA 12 ZWYKŁYCH PRZEDMIOTÓW I 2 SPECJALNYCH
 
 const przedmioty = [
-    { nazwa: "Miecz 1", obraz: "miecz1.jpg", dzwiek: "atak1.mp3" },
-    { nazwa: "Miecz 2", obraz: "miecz2.jpg", dzwiek: "atak2.mp3" },
-    { nazwa: "Miecz 3", obraz: "miecz3.jpg", dzwiek: "atak3.mp3" },
-    { nazwa: "Miecz 4", obraz: "miecz4.jpg", dzwiek: "atak4.mp3" },
-    { nazwa: "Miecz 5", obraz: "miecz5.jpg", dzwiek: "atak5.mp3" },
+    { id: "miecz1", kategoria: "atak", nazwa: "Miecz 1", obraz: "miecz1.jpg", dzwiek: "atak1.mp3" },
+    { id: "miecz2", kategoria: "atak", nazwa: "Miecz 2", obraz: "miecz2.jpg", dzwiek: "atak2.mp3" },
+    { id: "miecz3", kategoria: "atak", nazwa: "Miecz 3", obraz: "miecz3.jpg", dzwiek: "atak3.mp3" },
+    { id: "miecz4", kategoria: "atak", nazwa: "Miecz 4", obraz: "miecz4.jpg", dzwiek: "atak4.mp3" },
+    { id: "miecz5", kategoria: "atak", nazwa: "Miecz 5", obraz: "miecz5.jpg", dzwiek: "atak5.mp3" },
 
-    { nazwa: "Tarcza 1", obraz: "tarcza1.jpg", dzwiek: "obrona1.mp3" },
-    { nazwa: "Tarcza 2", obraz: "tarcza2.jpg", dzwiek: "obrona2.mp3" },
-    { nazwa: "Tarcza 3", obraz: "tarcza3.jpg", dzwiek: "obrona3.mp3" },
-    { nazwa: "Tarcza 4", obraz: "tarcza4.jpg", dzwiek: "obrona4.mp3" },
-    { nazwa: "Tarcza 5", obraz: "tarcza5.jpg", dzwiek: "obrona5.mp3" },
-    { nazwa: "Lina", obraz: "lina1.jpg", dzwiek: "Lina.mp3" },
-    { nazwa: "Drabina", obraz: "drabina1.jpg", dzwiek: "Drabina.mp3" },
+    { id: "tarcza1", kategoria: "obrona", nazwa: "Tarcza 1", obraz: "tarcza1.jpg", dzwiek: "obrona1.mp3" },
+    { id: "tarcza2", kategoria: "obrona", nazwa: "Tarcza 2", obraz: "tarcza2.jpg", dzwiek: "obrona2.mp3" },
+    { id: "tarcza3", kategoria: "obrona", nazwa: "Tarcza 3", obraz: "tarcza3.jpg", dzwiek: "obrona3.mp3" },
+    { id: "tarcza4", kategoria: "obrona", nazwa: "Tarcza 4", obraz: "tarcza4.jpg", dzwiek: "obrona4.mp3" },
+    { id: "tarcza5", kategoria: "obrona", nazwa: "Tarcza 5", obraz: "tarcza5.jpg", dzwiek: "obrona5.mp3" },
 
-    { nazwa: "Podwójny atak", obraz: "atak_x2.jpg", dzwiek: "atak_x2.mp3", specjalny: "atak" },
-    { nazwa: "Podwójna obrona", obraz: "obrona_x2.jpg", dzwiek: "obrona_x2.mp3", specjalny: "obrona" }
+    { id: "lina", kategoria: "lina", nazwa: "Lina", obraz: "lina1.jpg", dzwiek: "Lina.mp3" },
+    { id: "drabina", kategoria: "drabina", nazwa: "Drabina", obraz: "drabina1.jpg", dzwiek: "Drabina.mp3" },
+
+    { id: "atak_plus4", kategoria: "atak_plus4", nazwa: "Podwójny atak", obraz: "atak_x2.jpg", dzwiek: "atak_x2.mp3", specjalny: "atak" },
+    { id: "obrona_plus4", kategoria: "obrona_plus4", nazwa: "Podwójna obrona", obraz: "obrona_x2.jpg", dzwiek: "obrona_x2.mp3", specjalny: "obrona" }
 ];
 
 // CYFROWY BANK PRZEDMIOTÓW
