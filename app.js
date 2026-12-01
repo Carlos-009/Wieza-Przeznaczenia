@@ -267,25 +267,117 @@ document.getElementById("zakoncz-przegrana-finalu").style.display = "none";
    // PRZYWRÓCENIE PRZYCISKU POWROTU
 const powrotFinalu = document.getElementById("powrot-finalu");
 
-powrotFinalu.style.display = "block";
-powrotFinalu.disabled = false;
-powrotFinalu.style.opacity = "1";
-powrotFinalu.style.cursor = "pointer";
 
-// PRZYWRÓCENIE KOMUNIKATU POCZĄTKOWEGO
+function resetujGre(automatyczny = false) {
 
-document.getElementById("wynik-finalu").textContent =
-    "Wybierz kolor swojego rycerza.";
-    localStorage.setItem(
-        "wieza_specjalne",
-        JSON.stringify(zdobyteSpecjalne)
-    );
+    if (!automatyczny) {
+        const potwierdzenie = confirm(
+            "Czy na pewno chcesz rozpocząć nową grę? Cyfrowy bank przedmiotów zostanie uzupełniony. Pamiętaj, aby zwrócić wszystkie fizyczne żetony do banku."
+        );
 
-// KOMUNIKAT TYLKO PRZY RĘCZNYM RESETOWANIU
+        if (!potwierdzenie) {
+            return;
+        }
+    }
 
-if (!automatyczny) {
-    alert("Gra została zresetowana! Można rozpocząć nową rozgrywkę.");
-}
+    // RESET CYFROWEGO BANKU PRZEDMIOTÓW
+
+    bankPrzedmiotow = { ...bankPoczatkowy };
+    zapiszBank();
+
+    // USUNIĘCIE STAREJ PAMIĘCI ŻETONÓW
+
+    localStorage.removeItem("wieza_specjalne");
+
+    // ODBLOKOWANIE NOWEJ ROZGRYWKI
+
+function resetujGre(automatyczny = false) {
+
+    if (!automatyczny) {
+        const potwierdzenie = confirm(
+            "Czy na pewno chcesz rozpocząć nową grę? Cyfrowy bank przedmiotów zostanie uzupełniony. Pamiętaj, aby zwrócić wszystkie fizyczne żetony do banku."
+        );
+
+        if (!potwierdzenie) {
+            return;
+        }
+    }
+
+    // RESET CYFROWEGO BANKU PRZEDMIOTÓW
+
+    bankPrzedmiotow = { ...bankPoczatkowy };
+    zapiszBank();
+
+    // USUNIĘCIE STAREJ PAMIĘCI ŻETONÓW
+
+    localStorage.removeItem("wieza_specjalne");
+
+    // ODBLOKOWANIE NOWEJ ROZGRYWKI
+
+    graZakonczona = false;
+    localStorage.removeItem("wieza_gra_zakonczona");
+
+    // RESET WYNIKÓW WALKI ZE SMOKIEM
+
+    punktyRycerzaFinal = 0;
+    punktySmokaFinal = 0;
+    numerRundyFinal = 1;
+
+    silaSmoka = 0;
+    silaRycerzaFinal = 0;
+    ogienSmoka = 0;
+
+    wybranyKolorRycerza = null;
+
+    // PRZYWRÓCENIE PUNKTACJI NA EKRANIE FINAŁU
+
+    document.getElementById("punkty-rycerza").textContent = "0";
+    document.getElementById("punkty-smoka").textContent = "0";
+    document.getElementById("numer-rundy").textContent = "1";
+
+    // UKRYCIE ZAKOŃCZENIA POPRZEDNIEJ GRY
+
+    document.getElementById("zakonczenie-gry-finalu").style.display = "none";
+    document.getElementById("zakonczenie-gry-eliksir").style.display = "none";
+
+    // PRZYWRÓCENIE WYBORU KOLORU RYCERZA
+
+    document.getElementById("wybor-koloru-rycerza").style.display = "block";
+
+    document.querySelectorAll("[data-rycerz]").forEach(przycisk => {
+        przycisk.classList.remove("wybrany-rycerz");
+    });
+
+    document.getElementById("rozpocznij-walke-smokiem").style.display = "none";
+
+    // UKRYCIE PRZYCISKÓW POPRZEDNIEJ WALKI
+
+    document.getElementById("losuj-sile-smoka").style.display = "none";
+    document.getElementById("losuj-sile-rycerza-final").style.display = "none";
+    document.getElementById("losuj-ogien-smoka").style.display = "none";
+    document.getElementById("przejdz-do-zetonow-finalu").style.display = "none";
+    document.getElementById("nastepna-runda-finalu").style.display = "none";
+    document.getElementById("zakoncz-przegrana-finalu").style.display = "none";
+
+    // PRZYWRÓCENIE PRZYCISKU POWROTU
+
+    const powrotFinalu = document.getElementById("powrot-finalu");
+
+    powrotFinalu.style.display = "block";
+    powrotFinalu.disabled = false;
+    powrotFinalu.style.opacity = "1";
+    powrotFinalu.style.cursor = "pointer";
+
+    // PRZYWRÓCENIE KOMUNIKATU POCZĄTKOWEGO
+
+    document.getElementById("wynik-finalu").textContent =
+        "Wybierz kolor swojego rycerza.";
+
+    // KOMUNIKAT TYLKO PRZY RĘCZNYM RESETOWANIU
+
+    if (!automatyczny) {
+        alert("Gra została zresetowana! Cyfrowy bank przedmiotów jest pełny. Można rozpocząć nową rozgrywkę.");
+    }
 }
 
 // AKTUALNIE WYLOSOWANY PRZEDMIOT
