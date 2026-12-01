@@ -356,7 +356,6 @@ function powrotDoLosowania() {
 // WYŚWIETLENIE WYLOSOWANEGO PRZEDMIOTU
 
 function pokazWylosowanyPrzedmiot(przedmiot) {
-function pokazWylosowanyPrzedmiot(przedmiot) {
     aktualnyPrzedmiot = przedmiot;
 
     obrazLosowania.src =
