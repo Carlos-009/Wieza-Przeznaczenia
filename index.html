@@ -431,6 +431,112 @@
     object-fit: contain;
     display: block;
 }
+  /* EKRAN BANKU PRZEDMIOTÓW */
+
+#ekran-banku {
+    overflow-y: auto;
+}
+
+.panel-banku {
+    width: 92%;
+    max-width: 500px;
+    box-sizing: border-box;
+    margin: 15px auto;
+    padding: 15px;
+}
+
+.panel-banku h1 {
+    font-size: 23px;
+    color: #e6c46e;
+    text-align: center;
+}
+
+.bank-podsumowanie {
+    text-align: center;
+    color: #d5c7e4;
+    margin-bottom: 20px;
+}
+
+#bank-licznik {
+    font-size: 32px;
+    font-weight: bold;
+    color: #e6c46e;
+    margin: 10px 0;
+}
+
+.bank-pasek {
+    height: 8px;
+    background: #453951;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#bank-zapelnienie {
+    width: 100%;
+    height: 100%;
+    background: #d6b568;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.bank-kategoria {
+    font-size: 17px;
+    color: #e6c46e;
+    text-align: left;
+    margin: 20px 0 10px;
+}
+
+.bank-wiersz {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #2d233c;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 6px;
+}
+
+.bank-nazwa {
+    flex: 1;
+    text-align: left;
+    color: #ffffff;
+    font-size: 15px;
+}
+
+.bank-stan {
+    min-width: 42px;
+    text-align: center;
+    color: #e6c46e;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.bank-stan.pusty {
+    color: #f08080;
+}
+
+.bank-przycisk {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #b79a51;
+    border-radius: 8px;
+    background: #453951;
+    color: #e6c46e;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.bank-przycisk:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+#powrot-z-banku {
+    margin-top: 20px;
+    }
     </style>
 </head>
 
