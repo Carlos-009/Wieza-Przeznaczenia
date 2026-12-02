@@ -2190,6 +2190,9 @@ wybraneZetony.forEach(zeton => {
 
 const wynikSmoka = silaSmoka + ogienSmoka;
 
+        // ZWROT WYKORZYSTANYCH ŻETONÓW DO BANKU
+
+zwrocWykorzystaneZetony(wybraneZetony);
 console.log("Łączna siła rycerza:", wynikRycerza);
 console.log("Łączna siła smoka:", wynikSmoka);
     
