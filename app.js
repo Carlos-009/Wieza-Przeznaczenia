@@ -1356,11 +1356,20 @@ function obliczSileRycerza(sila, swojeZetony) {
 
     return wynik;
 }
+    
+// ZABEZPIECZENIE PRZED PODWÓJNYM ROZLICZENIEM
 
+let pojedynekRozliczony = false;
+    
 // ROZSTRZYGNIĘCIE POJEDYNKU RYCERZY
 
 function rozstrzygnijPojedynek() {
-document.getElementById("powrot-pojedynku").style.display = "block";
+    if (pojedynekRozliczony) {
+        return;
+    }
+
+    pojedynekRozliczony = true;
+    document.getElementById("powrot-pojedynku").style.display = "block";
     const wynikPierwszego = obliczSileRycerza(
         silaPierwszegoRycerza,
         wyborPierwszegoRycerza
