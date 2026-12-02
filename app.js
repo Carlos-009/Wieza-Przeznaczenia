@@ -131,6 +131,34 @@ function zwrocZeton(id) {
 
     return true;
 }
+
+// AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
+
+function zwrocWykorzystaneZetony(zetony) {
+
+    zetony.forEach(zeton => {
+
+        let id = null;
+
+        if (zeton.typ === "atak") {
+            id = "miecz" + zeton.wartosc;
+
+        } else if (zeton.typ === "obrona") {
+            id = "tarcza" + zeton.wartosc;
+
+        } else if (zeton.typ === "atak_x2") {
+            id = "atak_plus4";
+
+        } else if (zeton.typ === "obrona_x2") {
+            id = "obrona_plus4";
+        }
+
+        if (id !== null) {
+            zwrocZeton(id);
+        }
+    });
+}
+
 // PRAWDOPODOBIEŃSTWO LOSOWANIA PRZEDMIOTÓW
 
 const wagiLosowania = {
