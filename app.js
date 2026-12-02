@@ -1313,7 +1313,7 @@ function rozpocznijWyborZetonow() {
     wyborPierwszegoRycerza = [];
     wyborDrugiegoRycerza = [];
     aktualnyWyborRycerza = 1;
-
+    pojedynekRozliczony = false;
     pokazZetonyPojedynku();
 
     document.getElementById("zatwierdz-wybor-pojedynku").style.display = "block";
