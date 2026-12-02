@@ -1387,7 +1387,12 @@ function rozstrzygnijPojedynek() {
     const opisDrugiego = opiszZetonyRycerza(
         wyborDrugiegoRycerza
     );
+    
+// ZWROT WYKORZYSTANYCH ŻETONÓW DO BANKU
 
+zwrocWykorzystaneZetony(wyborPierwszegoRycerza);
+zwrocWykorzystaneZetony(wyborDrugiegoRycerza);
+    
     let rezultat = "";
 
     if (wynikPierwszego > wynikDrugiego) {
