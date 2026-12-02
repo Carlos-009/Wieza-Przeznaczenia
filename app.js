@@ -2151,12 +2151,20 @@ document.getElementById("przejdz-do-zetonow-finalu")
         pokazZetonyFinalu();
         pokazEkran("ekran-zetonow-finalu");
     });
+    
+// ZABEZPIECZENIE PRZED PODWÓJNYM ROZLICZENIEM RUNDY FINAŁU
 
+let rundaFinaluRozliczona = false;
+    
 // ZATWIERDZANIE ŻETONÓW W WALCE ZE SMOKIEM
 
 document.getElementById("zatwierdz-zetony")
     .addEventListener("click", () => {
+        if (rundaFinaluRozliczona) {
+            return;
+        }
 
+        rundaFinaluRozliczona = true;
         const wybraneZetony = Array.from(
             document.querySelectorAll(
                 "#ekran-zetonow-finalu .zeton-wyboru.wybrany"
