@@ -1092,7 +1092,43 @@ try {
     const ndef = new NDEFReader();
 
         ndef.addEventListener("reading", ({ message }) => {
-        
+            
+        // OBSŁUGA BIAŁEJ KARTY TESTOWEJ NFC
+
+if (document.getElementById("ekran-testu-nfc")
+    .classList.contains("aktywny")) {
+
+    if (testNFCZaliczony) {
+        return;
+    }
+
+    for (const record of message.records) {
+
+        if (record.recordType === "text") {
+
+            const decoder = new TextDecoder(record.encoding);
+
+            const tekst = decoder
+                .decode(record.data)
+                .trim()
+                .toLowerCase();
+
+            if (tekst === "test") {
+
+                const dzwiekNFC = new Audio("dzwieki/nfc.wav");
+
+                dzwiekNFC.play().catch(() => {});
+
+                zaliczTestNFC();
+
+                return;
+            }
+        }
+    }
+
+    return;
+}
+            
             // BLOKADA NFC POZA EKRANEM ROZGRYWKI
 
 if (!document.getElementById("ekran-gry")
