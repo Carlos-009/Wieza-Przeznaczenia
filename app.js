@@ -1218,11 +1218,19 @@ document.getElementById("nfc-gotowe")
 
             if (sukces) {
 
-    przygotujTestNFC();
+    if (antenaNFCZapamietana) {
+
+        przejdzDoRozpoczeciaGry();
+
+    } else {
+
+        przygotujTestNFC();
+
+    }
 
 } else {
 
-                alert(wynik.textContent);
+    alert(wynik.textContent);
 
             }
 
