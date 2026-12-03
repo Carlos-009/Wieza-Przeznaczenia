@@ -1207,8 +1207,8 @@ function pokazZetonyFinalu() {
         dodajZeton(obrona, "tarcza" + i + ".jpg", "obrona", i);
     }
 
-    dodajZeton(specjalne, "atak_x2.jpg", "atak_x2", 4);
-    dodajZeton(specjalne, "obrona_x2.jpg", "obrona_x2", 4);
+    dodajZeton(specjalne, "atak_plus4.jpg", "atak_x2", 4);
+    dodajZeton(specjalne, "obrona_plus4.jpg", "obrona_x2", 4);
 }
 function dodajZeton(kontener, plik, typ, wartosc) {
     const przycisk = document.createElement("button");
