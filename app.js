@@ -1041,6 +1041,34 @@ function przygotujTestNFC() {
     pokazEkran("ekran-testu-nfc");
 }
     
+  // POTWIERDZENIE ZNALEZIENIA ANTENY NFC
+
+function zaliczTestNFC() {
+
+    if (testNFCZaliczony) {
+        return;
+    }
+
+    testNFCZaliczony = true;
+    antenaNFCZapamietana = true;
+
+    localStorage.setItem("wieza_nfc_test", "1");
+
+    const symbol =
+        document.getElementById("symbol-testu-nfc");
+
+    symbol.textContent = "✅";
+    symbol.classList.add("nfc-znalezione");
+
+    document.getElementById("status-testu-nfc").innerHTML =
+        "<h2>ANTENA ZNALEZIONA!</h2>" +
+        "<p>Doskonale! Wszystko gotowe do " +
+        "rozpoczęcia przygody!</p>";
+
+    document.getElementById("zakoncz-test-nfc")
+        .style.display = "block";
+}  
+    
 // WSPÓLNA FUNKCJA AKTYWACJI NFC
 
 async function aktywujNFC() {
