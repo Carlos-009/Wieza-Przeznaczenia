@@ -1195,8 +1195,13 @@ if (video.classList.contains("odtwarzanie")) {
                         .decode(record.data)
                         .trim()
                         .toLowerCase();
+                    
+// IGNOROWANIE KARTY TESTOWEJ PODCZAS GRY
 
-                    if (filmy[tekst]) {
+if (tekst === "test") {
+    return;
+    }
+    if (filmy[tekst]) {
     pokazEkran("ekran-gry");
     losujFilm(tekst);
 
