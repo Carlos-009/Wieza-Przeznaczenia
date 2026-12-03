@@ -1005,7 +1005,9 @@ function odblokujDzwiek() {
     zrodlo.start(0);
 }
 
-przycisk.addEventListener("click", async () => {
+// WSPÓLNA FUNKCJA AKTYWACJI NFC
+
+async function aktywujNFC() {
         odblokujDzwiek();
     if (nfcAktywne) {
         wynik.textContent = "🟢 NFC jest już aktywne — przyłóż tag.";
