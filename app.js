@@ -1220,7 +1220,7 @@ function dodajZeton(kontener, plik, typ, wartosc) {
         przycisk.textContent = wartosc;
     } else {
         const obraz = document.createElement("img");
-        obraz.src = "przedmioty/" + plik;
+        obraz.src = "https://wieza.bajkodruk3d-gry.pl/grafiki/" + plik;
         obraz.alt = plik;
         przycisk.appendChild(obraz);
     }
