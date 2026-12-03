@@ -1004,11 +1004,18 @@ function odblokujDzwiek() {
     zrodlo.connect(kontekstAudio.destination);
     zrodlo.start(0);
 }
+    
+// BLOKADA WIELOKROTNEJ AKTYWACJI NFC
 
+let nfcUruchamianie = false;
+    
 // WSPÓLNA FUNKCJA AKTYWACJI NFC
 
 async function aktywujNFC() {
         odblokujDzwiek();
+    if (nfcUruchamianie) {
+    return;
+    }
     if (nfcAktywne) {
         wynik.textContent = "🟢 NFC jest już aktywne — przyłóż tag.";
         return;
@@ -1019,8 +1026,10 @@ async function aktywujNFC() {
         return;
     }
 
-    try {
-        const ndef = new NDEFReader();
+    nfcUruchamianie = true;
+
+try {
+    const ndef = new NDEFReader();
 
         ndef.addEventListener("reading", ({ message }) => {
         
