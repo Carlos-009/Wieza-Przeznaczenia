@@ -1,4 +1,4 @@
-uconst wynik = document.getElementById("wynik");
+huconst wynik = document.getElementById("wynik");
 const video = document.getElementById("video");
 const przycisk = document.getElementById("skanuj");
 const wlaczDzwiek = document.getElementById("wlacz-dzwiek");
@@ -1088,7 +1088,7 @@ if (video.classList.contains("odtwarzanie")) {
 
         nfcAktywne = true;
         wynik.textContent = "🟢 NFC aktywne — przyłóż tag.";
-
+        return true;
         } catch (error) {
     wynik.textContent = "Błąd NFC: " + error.message;
 } finally {
