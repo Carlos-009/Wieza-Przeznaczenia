@@ -908,8 +908,7 @@ if (graZakonczona) {
     muzykaMenu.pause();
     muzykaMenu.currentTime = 0;
 
-    pokazEkran("ekran-gry");
-    wynik.textContent = "Aktywuj NFC i przyłóż tag.";
+    pokazEkran("ekran-przygotowania-nfc");
 });
 
 document.getElementById("pokaz-intro").addEventListener("click", () => {
