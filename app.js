@@ -37,8 +37,8 @@ const przedmioty = [
     { id: "lina", kategoria: "lina", nazwa: "Lina", obraz: "lina1.jpg", dzwiek: "Lina.mp3" },
     { id: "drabina", kategoria: "drabina", nazwa: "Drabina", obraz: "drabina1.jpg", dzwiek: "Drabina.mp3" },
 
-    { id: "atak_plus4", kategoria: "atak_plus4", nazwa: "Podwójny atak", obraz: "atak_x2.jpg", dzwiek: "atak_x2.mp3", specjalny: "atak" },
-    { id: "obrona_plus4", kategoria: "obrona_plus4", nazwa: "Podwójna obrona", obraz: "obrona_x2.jpg", dzwiek: "obrona_x2.mp3", specjalny: "obrona" }
+    { id: "atak_plus4", kategoria: "atak_plus4", nazwa: "Atak specjalny +4", obraz: "atak_plus4.jpg", dzwiek: "atak_plus4.mp3", specjalny: "atak" },
+    { id: "obrona_plus4", kategoria: "obrona_plus4", nazwa: "Obrona specjalna +4", obraz: "obrona_plus4.jpg", dzwiek: "obrona_plus4.mp3", specjalny: "obrona" }
 ];
 
 // CYFROWY BANK PRZEDMIOTÓW
