@@ -1009,6 +1009,33 @@ function odblokujDzwiek() {
 
 let nfcUruchamianie = false;
     
+// STAN TESTU ANTENY NFC
+
+let testNFCZaliczony = false;
+
+// PRZYGOTOWANIE EKRANU TESTOWEGO
+
+function przygotujTestNFC() {
+
+    testNFCZaliczony = false;
+
+    const symbol =
+        document.getElementById("symbol-testu-nfc");
+
+    symbol.textContent = "📡";
+    symbol.classList.remove("nfc-znalezione");
+
+    document.getElementById("status-testu-nfc").innerHTML =
+        "<p>Weź białą kartę testową i powoli " +
+        "przesuwaj ją przy tylnej części telefonu.</p>" +
+        "<p>W ten sposób odnajdziesz antenę NFC.</p>";
+
+    document.getElementById("zakoncz-test-nfc")
+        .style.display = "none";
+
+    pokazEkran("ekran-testu-nfc");
+}
+    
 // WSPÓLNA FUNKCJA AKTYWACJI NFC
 
 async function aktywujNFC() {
