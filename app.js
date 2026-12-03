@@ -1014,16 +1014,16 @@ let nfcUruchamianie = false;
 async function aktywujNFC() {
         odblokujDzwiek();
     if (nfcUruchamianie) {
-    return;
+    return false;
     }
     if (nfcAktywne) {
         wynik.textContent = "🟢 NFC jest już aktywne — przyłóż tag.";
-        return;
+        return true;
     }
 
     if (!("NDEFReader" in window)) {
         wynik.textContent = "Ta przeglądarka nie obsługuje NFC.";
-        return;
+        return false;
     }
 
     nfcUruchamianie = true;
