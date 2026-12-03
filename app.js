@@ -1080,10 +1080,14 @@ if (video.classList.contains("odtwarzanie")) {
         nfcAktywne = true;
         wynik.textContent = "🟢 NFC aktywne — przyłóż tag.";
 
-    } catch (error) {
+        } catch (error) {
         wynik.textContent = "Błąd NFC: " + error.message;
     }
-});
+}
+
+// AKTYWACJA NFC Z EKRANU ROZGRYWKI
+
+przycisk.addEventListener("click", aktywujNFC);
 
 // NARRACJA GŁOSOWA POJEDYNKU RYCERZY
 
