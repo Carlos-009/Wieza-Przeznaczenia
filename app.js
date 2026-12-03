@@ -1093,6 +1093,26 @@ document.getElementById("zakoncz-test-nfc")
 
     });
     
+    // POWRÓT Z PRZYGOTOWANIA NFC DO MENU
+
+document.getElementById("powrot-z-przygotowania")
+    .addEventListener("click", () => {
+
+        pokazEkran("menu");
+
+        muzykaMenu.play().catch(() => {});
+
+    });
+
+// POWRÓT Z TESTU ANTENY NFC
+
+document.getElementById("powrot-z-testu-nfc")
+    .addEventListener("click", () => {
+
+        pokazEkran("ekran-przygotowania-nfc");
+
+    });
+    
 // WSPÓLNA FUNKCJA AKTYWACJI NFC
 
 async function aktywujNFC() {
