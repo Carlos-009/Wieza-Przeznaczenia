@@ -1090,8 +1090,10 @@ if (video.classList.contains("odtwarzanie")) {
         wynik.textContent = "🟢 NFC aktywne — przyłóż tag.";
 
         } catch (error) {
-        wynik.textContent = "Błąd NFC: " + error.message;
-    }
+    wynik.textContent = "Błąd NFC: " + error.message;
+} finally {
+    nfcUruchamianie = false;
+}
 }
 
 // AKTYWACJA NFC Z EKRANU ROZGRYWKI
