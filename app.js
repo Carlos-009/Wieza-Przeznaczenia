@@ -1022,7 +1022,20 @@ przycisk.addEventListener("click", async () => {
         const ndef = new NDEFReader();
 
         ndef.addEventListener("reading", ({ message }) => {
-         const dzwiekNFC = new Audio("dzwieki/nfc.wav");
+        
+            // BLOKADA NFC POZA EKRANEM ROZGRYWKI
+
+if (!document.getElementById("ekran-gry")
+    .classList.contains("aktywny")) {
+    return;
+}
+
+// BLOKADA NFC PODCZAS ODTWARZANIA FILMU
+
+if (video.classList.contains("odtwarzanie")) {
+    return;
+}
+            const dzwiekNFC = new Audio("dzwieki/nfc.wav");
             dzwiekNFC.play().catch(() => {});
             for (const record of message.records) {
                 if (record.recordType === "text") {
