@@ -161,6 +161,77 @@ const kategorieBanku = {
     ]
 };
 
+// WYŚWIETLANIE CYFROWEGO BANKU
+
+function pokazBankPrzedmiotow() {
+
+    const suma = Object.values(bankPrzedmiotow)
+        .reduce((a, b) => a + b, 0);
+
+    const maksimum = Object.values(bankPoczatkowy)
+        .reduce((a, b) => a + b, 0);
+
+    document.getElementById("bank-licznik").textContent =
+        suma + " / " + maksimum;
+
+    document.getElementById("bank-zapelnienie").style.width =
+        (suma / maksimum * 100) + "%";
+
+    for (const [kategoria, przedmiotyBanku] of Object.entries(kategorieBanku)) {
+
+        const kontener = document.getElementById(kategoria);
+
+        kontener.innerHTML = "";
+
+        przedmiotyBanku.forEach(([id, nazwa]) => {
+
+            const stan = bankPrzedmiotow[id];
+            const maks = bankPoczatkowy[id];
+
+            const wiersz = document.createElement("div");
+            wiersz.className = "bank-wiersz";
+
+            const etykieta = document.createElement("span");
+            etykieta.className = "bank-nazwa";
+            etykieta.textContent = nazwa;
+
+            const minus = document.createElement("button");
+            minus.className = "bank-przycisk";
+            minus.textContent = "−";
+            minus.disabled = stan <= 0;
+
+            const licznik = document.createElement("span");
+            licznik.className = "bank-stan";
+            licznik.textContent = stan + "/" + maks;
+
+            if (stan === 0) {
+                licznik.classList.add("pusty");
+            }
+
+            const plus = document.createElement("button");
+            plus.className = "bank-przycisk";
+            plus.textContent = "+";
+            plus.disabled = stan >= maks;
+
+            minus.addEventListener("click", () => {
+                if (pobierzZeton(id)) {
+                    pokazBankPrzedmiotow();
+                }
+            });
+
+            plus.addEventListener("click", () => {
+                if (zwrocZeton(id)) {
+                    pokazBankPrzedmiotow();
+                }
+            });
+
+            wiersz.append(etykieta, minus, licznik, plus);
+
+            kontener.appendChild(wiersz);
+        });
+    }
+                                }
+
 // AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
 
 function zwrocWykorzystaneZetony(zetony) {
