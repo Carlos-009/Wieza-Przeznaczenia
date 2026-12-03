@@ -1185,25 +1185,28 @@ if (!document.getElementById("ekran-gry")
 if (video.classList.contains("odtwarzanie")) {
     return;
 }
-            const dzwiekNFC = new Audio("dzwieki/nfc.wav");
-            dzwiekNFC.play().catch(() => {});
-            for (const record of message.records) {
-                if (record.recordType === "text") {
-                    const decoder = new TextDecoder(record.encoding);
 
-                    const tekst = decoder
-                        .decode(record.data)
-                        .trim()
-                        .toLowerCase();
-                    
-// IGNOROWANIE KARTY TESTOWEJ PODCZAS GRY
+for (const record of message.records) {
+    if (record.recordType === "text") {
+        const decoder = new TextDecoder(record.encoding);
 
-if (tekst === "test") {
-    return;
-    }
-    if (filmy[tekst]) {
-    pokazEkran("ekran-gry");
-    losujFilm(tekst);
+        const tekst = decoder
+            .decode(record.data)
+            .trim()
+            .toLowerCase();
+
+        // IGNOROWANIE KARTY TESTOWEJ PODCZAS GRY
+
+        if (tekst === "test") {
+            return;
+        }
+
+        const dzwiekNFC = new Audio("dzwieki/nfc.wav");
+        dzwiekNFC.play().catch(() => {});
+
+        if (filmy[tekst]) {
+            pokazEkran("ekran-gry");
+            losujFilm(tekst);
 
 } else if (tekst === "przedmiot") {
     losujPrzedmiot();
