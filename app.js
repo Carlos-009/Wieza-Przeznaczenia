@@ -1069,6 +1069,30 @@ function zaliczTestNFC() {
         .style.display = "block";
 }  
     
+   // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
+
+function przejdzDoRozpoczeciaGry() {
+
+    pokazEkran("ekran-gry");
+
+    wynik.textContent =
+        "🟢 NFC aktywne — przyłóż tag.";
+
+}
+
+// ZAKOŃCZENIE TESTU ANTENY NFC
+
+document.getElementById("zakoncz-test-nfc")
+    .addEventListener("click", () => {
+
+        if (!testNFCZaliczony) {
+            return;
+        }
+
+        przejdzDoRozpoczeciaGry();
+
+    });
+    
 // WSPÓLNA FUNKCJA AKTYWACJI NFC
 
 async function aktywujNFC() {
