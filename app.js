@@ -131,6 +131,35 @@ function zwrocZeton(id) {
 
     return true;
 }
+// KATEGORIE CYFROWEGO BANKU PRZEDMIOTÓW
+
+const kategorieBanku = {
+    "bank-atak": [
+        ["miecz1", "Miecz 1"],
+        ["miecz2", "Miecz 2"],
+        ["miecz3", "Miecz 3"],
+        ["miecz4", "Miecz 4"],
+        ["miecz5", "Miecz 5"]
+    ],
+
+    "bank-obrona": [
+        ["tarcza1", "Tarcza 1"],
+        ["tarcza2", "Tarcza 2"],
+        ["tarcza3", "Tarcza 3"],
+        ["tarcza4", "Tarcza 4"],
+        ["tarcza5", "Tarcza 5"]
+    ],
+
+    "bank-wyposazenie": [
+        ["lina", "Lina"],
+        ["drabina", "Drabina"]
+    ],
+
+    "bank-specjalne": [
+        ["atak_plus4", "Atak +4"],
+        ["obrona_plus4", "Obrona +4"]
+    ]
+};
 
 // AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
 
@@ -178,32 +207,7 @@ const wagiStartowe = {
     atak_plus4: 0,
     obrona_plus4: 0
 };
-// AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
 
-function zwrocWykorzystaneZetony(zetony) {
-
-    zetony.forEach(zeton => {
-
-        let id = null;
-
-        if (zeton.typ === "atak") {
-            id = "miecz" + zeton.wartosc;
-
-        } else if (zeton.typ === "obrona") {
-            id = "tarcza" + zeton.wartosc;
-
-        } else if (zeton.typ === "atak_x2") {
-            id = "atak_plus4";
-
-        } else if (zeton.typ === "obrona_x2") {
-            id = "obrona_plus4";
-        }
-
-        if (id !== null) {
-            zwrocZeton(id);
-        }
-    });
-}
 // LOSOWANIE Z CYFROWEGO BANKU
 
 function wylosujZBanku(startowe = false) {
