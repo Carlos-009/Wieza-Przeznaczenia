@@ -1099,7 +1099,48 @@ if (video.classList.contains("odtwarzanie")) {
 // AKTYWACJA NFC Z EKRANU ROZGRYWKI
 
 przycisk.addEventListener("click", aktywujNFC);
+    
+// AKTYWACJA NFC Z EKRANU PRZYGOTOWANIA
 
+document.getElementById("nfc-gotowe")
+    .addEventListener("click", async () => {
+
+        const przyciskNFC =
+            document.getElementById("nfc-gotowe");
+
+        const przyciskPowrotu =
+            document.getElementById("powrot-z-przygotowania");
+
+        przyciskNFC.disabled = true;
+        przyciskPowrotu.disabled = true;
+
+        przyciskNFC.textContent = "⏳ URUCHAMIANIE NFC...";
+
+        try {
+
+            const sukces = await aktywujNFC();
+
+            if (sukces) {
+
+                pokazEkran("ekran-testu-nfc");
+
+            } else {
+
+                alert(wynik.textContent);
+
+            }
+
+        } finally {
+
+            przyciskNFC.disabled = false;
+            przyciskPowrotu.disabled = false;
+
+            przyciskNFC.textContent =
+                "📡 NFC WŁĄCZONE – DALEJ";
+
+        }
+    });
+    
 // NARRACJA GŁOSOWA POJEDYNKU RYCERZY
 
 const ostatnieGlosyPojedynku = {};
