@@ -1149,9 +1149,9 @@ document.getElementById("nfc-gotowe")
 
             if (sukces) {
 
-                pokazEkran("ekran-testu-nfc");
+    przygotujTestNFC();
 
-            } else {
+} else {
 
                 alert(wynik.textContent);
 
