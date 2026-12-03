@@ -1012,8 +1012,13 @@ let nfcUruchamianie = false;
 // STAN TESTU ANTENY NFC
 
 let testNFCZaliczony = false;
+    
+// PAMIĘĆ PIERWSZEGO TESTU ANTENY NFC
 
-// PRZYGOTOWANIE EKRANU TESTOWEGO
+let antenaNFCZapamietana =
+    localStorage.getItem("wieza_nfc_test") === "1";
+
+    // PRZYGOTOWANIE EKRANU TESTOWEGO
 
 function przygotujTestNFC() {
 
