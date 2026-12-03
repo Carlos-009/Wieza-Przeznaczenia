@@ -1572,8 +1572,8 @@ function opiszZetonyRycerza(zetony) {
     return `
         Żeton ataku: ${atak ? atak.wartosc : 0}<br>
         Żeton obrony: ${obrona ? obrona.wartosc : 0}<br>
-        ${atakX2 ? "Podwójny atak: +4<br>" : ""}
-        ${obronaX2 ? "Podwójna obrona: +4<br>" : ""}
+        ${atakX2 ? "Atak specjalny: +4<br>" : ""}
+        ${obronaX2 ? "Obrona specjalna: +4<br>" : ""}
     `;
 }
 
