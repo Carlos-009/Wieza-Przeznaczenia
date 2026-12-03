@@ -231,6 +231,24 @@ function pokazBankPrzedmiotow() {
         });
     }
                                 }
+// OTWIERANIE CYFROWEGO BANKU
+
+document.getElementById("otworz-bank")
+    .addEventListener("click", () => {
+
+        pokazBankPrzedmiotow();
+        pokazEkran("ekran-banku");
+
+    });
+
+// POWRÓT Z BANKU DO ROZGRYWKI
+
+document.getElementById("powrot-z-banku")
+    .addEventListener("click", () => {
+
+        pokazEkran("ekran-gry");
+
+    });
 
 // AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
 
