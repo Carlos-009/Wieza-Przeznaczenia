@@ -1180,9 +1180,31 @@ function zaliczTestNFC() {
         "<p>Doskonale! Wszystko gotowe do " +
         "rozpoczęcia przygody!</p>";
 
-    document.getElementById("zakoncz-test-nfc")
-        .style.display = "block";
-}  
+    // NARRACJA POTWIERDZAJĄCA ZNALEZIENIE ANTENY
+
+const dalej =
+    document.getElementById("zakoncz-test-nfc");
+
+const powrot =
+    document.getElementById("powrot-z-testu-nfc");
+
+dalej.style.display = "block";
+dalej.disabled = true;
+dalej.style.opacity = "0.5";
+
+powrot.disabled = true;
+powrot.style.opacity = "0.5";
+
+odtworzGlosNFC("nfc_znaleziono.mp3", () => {
+
+    dalej.disabled = false;
+    dalej.style.opacity = "1";
+
+    powrot.disabled = false;
+    powrot.style.opacity = "1";
+
+});
+}
     
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
