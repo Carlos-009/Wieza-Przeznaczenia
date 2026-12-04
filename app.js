@@ -1139,6 +1139,21 @@ document.getElementById("zakoncz-test-nfc").textContent =
         ? "⚙️ WRÓĆ DO USTAWIEŃ"
         : "⚔️ ROZPOCZNIJ GRĘ";
     pokazEkran("ekran-testu-nfc");
+    
+// NARRACJA SZUKANIA ANTENY NFC
+
+const powrot =
+    document.getElementById("powrot-z-testu-nfc");
+
+powrot.disabled = true;
+powrot.style.opacity = "0.5";
+
+odtworzGlosNFC("nfc_test.mp3", () => {
+
+    powrot.disabled = false;
+    powrot.style.opacity = "1";
+
+});
 }
     
   // POTWIERDZENIE ZNALEZIENIA ANTENY NFC
