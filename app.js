@@ -367,7 +367,17 @@ function resetujGre(automatyczny = false) {
 
     bankPrzedmiotow = { ...bankPoczatkowy };
     zapiszBank();
+// RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
 
+wybraniRycerze = [];
+kolejnoscGraczy = [];
+
+indeksWyposazeniaStartowego = 0;
+wyposazenieStartoweZakonczone = false;
+
+localStorage.removeItem("wieza_stan_graczy");
+
+aktualizujWyborRycerzy();
     // USUNIĘCIE STAREJ PAMIĘCI ŻETONÓW
 
     localStorage.removeItem("wieza_specjalne");
