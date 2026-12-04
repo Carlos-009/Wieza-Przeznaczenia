@@ -1016,6 +1016,47 @@ let glosNFC = null;
 let instrukcjaNFCOdtworzona =
     localStorage.getItem("wieza_nfc_instrukcja") === "1"; 
 
+    // ODTWARZANIE NARRACJI NFC
+
+function odtworzGlosNFC(plik, poZakonczeniu = () => {}) {
+
+    if (glosNFC) {
+        glosNFC.pause();
+        glosNFC.onended = null;
+        glosNFC.onerror = null;
+    }
+
+    const audio = new Audio(adresDzwieku(plik));
+
+    glosNFC = audio;
+
+    let zakonczono = false;
+
+    function zakonczNarracje(sukces) {
+
+        if (zakonczono || glosNFC !== audio) {
+            return;
+        }
+
+        zakonczono = true;
+        glosNFC = null;
+
+        poZakonczeniu(sukces);
+    }
+
+    audio.onended = () => zakonczNarracje(true);
+
+    audio.onerror = () => zakonczNarracje(false);
+
+    audio.play().catch(error => {
+
+        console.log("Błąd narracji NFC:", error);
+
+        zakonczNarracje(false);
+
+    });
+}
+    
     // STAN TESTU ANTENY NFC
 
 let testNFCZaliczony = false;
