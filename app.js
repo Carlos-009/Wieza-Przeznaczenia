@@ -1289,6 +1289,30 @@ document.querySelectorAll("#wybor-rycerzy-start .rycerz-start")
     });
 let wyposazenieStartoweZakonczone = false;
     
+    // ZAPIS STANU UCZESTNIKÓW ROZGRYWKI
+
+function zapiszStanGraczy() {
+
+    const stanGraczy = {
+
+        wybraniRycerze: wybraniRycerze,
+
+        kolejnoscGraczy: kolejnoscGraczy,
+
+        indeksWyposazeniaStartowego:
+            indeksWyposazeniaStartowego,
+
+        wyposazenieStartoweZakonczone:
+            wyposazenieStartoweZakonczone
+
+    };
+
+    localStorage.setItem(
+        "wieza_stan_graczy",
+        JSON.stringify(stanGraczy)
+    );
+}
+    
     // LOSOWANIE KOLEJNOŚCI RYCERZY
 
 function wylosujKolejnoscGraczy() {
