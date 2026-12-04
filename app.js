@@ -1012,6 +1012,10 @@ let nfcUruchamianie = false;
 // STAN TESTU ANTENY NFC
 
 let testNFCZaliczony = false;
+
+    // TRYB URUCHOMIENIA TESTU NFC
+
+let testNFCZUstawien = false;
     
 // PAMIĘĆ PIERWSZEGO TESTU ANTENY NFC
 
