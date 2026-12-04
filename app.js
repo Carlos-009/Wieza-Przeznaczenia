@@ -1057,6 +1057,46 @@ function odtworzGlosNFC(plik, poZakonczeniu = () => {}) {
     });
 }
     
+    // JEDNORAZOWA NARRACJA PRZYGOTOWANIA TELEFONU
+
+function odtworzInstrukcjeNFC() {
+
+    if (instrukcjaNFCOdtworzona) {
+        return;
+    }
+
+    const dalej =
+        document.getElementById("nfc-gotowe");
+
+    const powrot =
+        document.getElementById("powrot-z-przygotowania");
+
+    dalej.disabled = true;
+    dalej.style.opacity = "0.5";
+
+    powrot.disabled = true;
+    powrot.style.opacity = "0.5";
+
+    odtworzGlosNFC("nfc_przygotowanie.mp3", sukces => {
+
+        if (sukces) {
+
+            instrukcjaNFCOdtworzona = true;
+
+            localStorage.setItem(
+                "wieza_nfc_instrukcja", "1"
+            );
+        }
+
+        dalej.disabled = false;
+        dalej.style.opacity = "1";
+
+        powrot.disabled = false;
+        powrot.style.opacity = "1";
+
+    });
+}
+    
     // STAN TESTU ANTENY NFC
 
 let testNFCZaliczony = false;
