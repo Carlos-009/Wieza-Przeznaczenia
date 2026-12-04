@@ -355,46 +355,6 @@ function resetujGre(automatyczny = false) {
 
     if (!automatyczny) {
         const potwierdzenie = confirm(
-            "Czy na pewno chcesz rozpocząć nową grę? Wszystkie zdobyte ataki specjalne i obrony specjalne zostaną wyzerowane."
-        );
-
-        if (!potwierdzenie) {
-            return;
-        }
-    }
-
-    zdobyteSpecjalne = {};
-    
-   // RESET CYFROWEGO BANKU PRZEDMIOTÓW
-
-bankPrzedmiotow = { ...bankPoczatkowy };
-zapiszBank();
-    // ODBLOKOWANIE NOWEJ ROZGRYWKI
-
-    graZakonczona = false;
-    localStorage.removeItem("wieza_gra_zakonczona");
-   
-    // RESET WYNIKÓW WALKI ZE SMOKIEM
-
-punktyRycerzaFinal = 0;
-punktySmokaFinal = 0;
-numerRundyFinal = 1;
-
-silaSmoka = 0;
-silaRycerzaFinal = 0;
-ogienSmoka = 0;
-
-wybranyKolorRycerza = null;
-    // PRZYWRÓCENIE PUNKTACJI NA EKRANIE FINAŁU
-document.getElementById("punkty-rycerza").textContent = "0";
-document.getElementById("punkty-smoka").textContent = "0";
-document.getElementById("numer-rundy").textContent = "1";
- // UKRYCIE PRZYCISKU ZAKOŃCZENIA POPRZEDNIEJ GRY
-
-function resetujGre(automatyczny = false) {
-
-    if (!automatyczny) {
-        const potwierdzenie = confirm(
             "Czy na pewno chcesz rozpocząć nową grę? Cyfrowy bank przedmiotów zostanie uzupełniony. Pamiętaj, aby zwrócić wszystkie fizyczne żetony do banku."
         );
 
