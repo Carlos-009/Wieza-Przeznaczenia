@@ -1277,6 +1277,51 @@ for (const record of message.records) {
 // AKTYWACJA NFC Z EKRANU ROZGRYWKI
 
 przycisk.addEventListener("click", aktywujNFC);
+
+    // URUCHAMIANIE TESTU NFC Z USTAWIEŃ
+
+document.getElementById("ponowny-test-nfc")
+    .addEventListener("click", async () => {
+
+        const przyciskTestu =
+            document.getElementById("ponowny-test-nfc");
+
+        const przyciskPowrotu =
+            document.getElementById("powrot-ustawienia");
+
+        przyciskTestu.disabled = true;
+        przyciskPowrotu.disabled = true;
+
+        przyciskTestu.textContent =
+            "⏳ URUCHAMIANIE NFC...";
+
+        try {
+
+            const sukces = await aktywujNFC();
+
+            if (sukces) {
+
+                testNFCZUstawien = true;
+
+                przygotujTestNFC();
+
+            } else {
+
+                alert(wynik.textContent);
+
+            }
+
+        } finally {
+
+            przyciskTestu.disabled = false;
+            przyciskPowrotu.disabled = false;
+
+            przyciskTestu.textContent =
+                "📡 TEST ANTENY NFC";
+
+        }
+
+    });
     
 // AKTYWACJA NFC Z EKRANU PRZYGOTOWANIA
 
