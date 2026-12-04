@@ -1375,6 +1375,71 @@ function pokazKolejnoscGraczy() {
     pokazEkran("ekran-kolejnosci-graczy");
 }
     
+  // WYŚWIETLANIE KOLEJNOŚCI RYCERZY
+
+function pokazKolejnoscGraczy() {
+
+    if (kolejnoscGraczy.length < 2) {
+        return;
+    }
+
+    const lista =
+        document.getElementById("lista-kolejnosci-graczy");
+
+    lista.innerHTML = "";
+
+    kolejnoscGraczy.forEach((kolor, indeks) => {
+
+        const rycerz = dostepniRycerze[kolor];
+
+        const wiersz = document.createElement("div");
+
+        wiersz.className = "kolejnosc-rycerza";
+
+        wiersz.style.setProperty(
+            "--kolor-rycerza", rycerz.kolor
+        );
+
+        wiersz.innerHTML =
+            '<span class="numer-kolejnosci">' +
+                (indeks + 1) + '.</span>' +
+
+            '<span class="symbol-rycerza-kolejnosc">' +
+                '🛡️</span>' +
+
+            '<div class="nazwa-rycerza-kolejnosc">' +
+                rycerz.nazwa + ' rycerz' +
+
+                (indeks === 0
+                    ? '<span class="opis-pierwszego-rycerza">' +
+                      'Rozpoczyna rozgrywkę</span>'
+                    : '') +
+
+            '</div>';
+
+        lista.appendChild(wiersz);
+
+    });
+
+    const pierwszy =
+        dostepniRycerze[kolejnoscGraczy[0]];
+
+    const polePierwszego =
+        document.getElementById("pierwszy-rycerz");
+
+    polePierwszego.style.setProperty(
+        "--kolor-rycerza", pierwszy.kolor
+    );
+
+    polePierwszego.innerHTML =
+        '<div class="korona-pierwszego-rycerza">👑</div>' +
+        '<div>Przygodę rozpoczyna</div>' +
+        '<h2>' + pierwszy.nazwa.toUpperCase() +
+        ' RYCERZ</h2>';
+
+    pokazEkran("ekran-kolejnosci-graczy");
+}
+    
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
