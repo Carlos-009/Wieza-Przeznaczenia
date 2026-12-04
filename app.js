@@ -1542,7 +1542,7 @@ document.getElementById("losuj-kolejnosc-graczy")
         }
 
         wylosujKolejnoscGraczy();
-
+        zapiszStanGraczy();
         pokazKolejnoscGraczy();
 
     });
