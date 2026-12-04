@@ -1099,7 +1099,17 @@ document.getElementById("zakoncz-test-nfc")
             return;
         }
 
-        przejdzDoRozpoczeciaGry();
+        if (testNFCZUstawien) {
+
+            testNFCZUstawien = false;
+
+            pokazEkran("widok-ustawien");
+
+        } else {
+
+            przejdzDoRozpoczeciaGry();
+
+        }
 
     });
     
