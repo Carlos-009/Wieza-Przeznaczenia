@@ -1205,6 +1205,39 @@ odtworzGlosNFC("nfc_znaleziono.mp3", () => {
 
 });
 }
+   // DOSTĘPNI RYCERZE
+
+const dostepniRycerze = {
+    niebieski: {
+        nazwa: "Niebieski",
+        kolor: "#3984ec"
+    },
+
+    czerwony: {
+        nazwa: "Czerwony",
+        kolor: "#e34b4b"
+    },
+
+    zloty: {
+        nazwa: "Złoty",
+        kolor: "#dcb54d"
+    },
+
+    srebrny: {
+        nazwa: "Srebrny",
+        kolor: "#c4cad4"
+    }
+};
+
+// STAN UCZESTNIKÓW ROZGRYWKI
+
+let wybraniRycerze = [];
+
+let kolejnoscGraczy = [];
+
+let indeksWyposazeniaStartowego = 0;
+
+let wyposazenieStartoweZakonczone = false;
     
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
