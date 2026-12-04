@@ -1312,6 +1312,65 @@ function zapiszStanGraczy() {
         JSON.stringify(stanGraczy)
     );
 }
+  // ODCZYT ZAPISANEGO STANU GRACZY
+
+function odczytajStanGraczy() {
+
+    try {
+
+        const zapis = JSON.parse(
+            localStorage.getItem("wieza_stan_graczy")
+            || "null"
+        );
+
+        if (!zapis) {
+            return;
+        }
+
+        if (!Array.isArray(zapis.kolejnoscGraczy)) {
+            return;
+        }
+
+        const kolejnosc = zapis.kolejnoscGraczy;
+
+        if (
+            kolejnosc.length < 2 ||
+            kolejnosc.length > 4 ||
+            new Set(kolejnosc).size !== kolejnosc.length ||
+            !kolejnosc.every(kolor =>
+                Object.hasOwn(dostepniRycerze, kolor)
+            )
+        ) {
+            return;
+        }
+
+        kolejnoscGraczy = [...kolejnosc];
+
+        wybraniRycerze = [...kolejnosc];
+
+        const indeks = zapis.indeksWyposazeniaStartowego;
+
+        indeksWyposazeniaStartowego =
+            Number.isInteger(indeks)
+                ? Math.max(0, Math.min(indeks, kolejnosc.length))
+                : 0;
+
+        wyposazenieStartoweZakonczone =
+            indeksWyposazeniaStartowego === kolejnosc.length &&
+            zapis.wyposazenieStartoweZakonczone === true;
+
+        console.log("Odzyskano stan graczy:", zapis);
+
+    } catch (error) {
+
+        console.log("Błąd odczytu stanu graczy:", error);
+
+    }
+}
+
+// ODCZYT DANYCH PO URUCHOMIENIU APLIKACJI
+
+odczytajStanGraczy();
     
     // LOSOWANIE KOLEJNOŚCI RYCERZY
 
