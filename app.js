@@ -1289,6 +1289,28 @@ document.querySelectorAll("#wybor-rycerzy-start .rycerz-start")
     });
 let wyposazenieStartoweZakonczone = false;
     
+    // LOSOWANIE KOLEJNOŚCI RYCERZY
+
+function wylosujKolejnoscGraczy() {
+
+    if (wybraniRycerze.length < 2) {
+        return;
+    }
+
+    kolejnoscGraczy = [...wybraniRycerze];
+
+    for (let i = kolejnoscGraczy.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [kolejnoscGraczy[i], kolejnoscGraczy[j]] =
+            [kolejnoscGraczy[j], kolejnoscGraczy[i]];
+
+    }
+
+    console.log("Wylosowana kolejność:", kolejnoscGraczy);
+}
+    
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
