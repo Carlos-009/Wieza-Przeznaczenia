@@ -1236,7 +1236,57 @@ let wybraniRycerze = [];
 let kolejnoscGraczy = [];
 
 let indeksWyposazeniaStartowego = 0;
+// AKTUALIZACJA WYBORU RYCERZY
 
+function aktualizujWyborRycerzy() {
+
+    document.querySelectorAll("#wybor-rycerzy-start .rycerz-start")
+        .forEach(przycisk => {
+
+            const kolor = przycisk.dataset.kolor;
+
+            const wybrany = wybraniRycerze.includes(kolor);
+
+            przycisk.classList.toggle("wybrany", wybrany);
+
+            przycisk.querySelector(".status-rycerza")
+                .textContent = wybrany ? "✔" : "○";
+
+        });
+
+    document.getElementById("licznik-rycerzy").textContent =
+        "Wybrani rycerze: " + wybraniRycerze.length + "/4";
+
+    document.getElementById("losuj-kolejnosc-graczy")
+        .disabled = wybraniRycerze.length < 2;
+}
+
+// ZAZNACZANIE I ODZNACZANIE RYCERZY
+
+document.querySelectorAll("#wybor-rycerzy-start .rycerz-start")
+    .forEach(przycisk => {
+
+        przycisk.addEventListener("click", () => {
+
+            const kolor = przycisk.dataset.kolor;
+
+            if (wybraniRycerze.includes(kolor)) {
+
+                wybraniRycerze = wybraniRycerze.filter(
+                    rycerz => rycerz !== kolor
+                );
+
+            } else {
+
+                wybraniRycerze.push(kolor);
+
+            }
+
+            aktualizujWyborRycerzy();
+
+        });
+
+    });
 let wyposazenieStartoweZakonczone = false;
     
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
