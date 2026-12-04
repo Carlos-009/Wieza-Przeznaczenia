@@ -1008,8 +1008,15 @@ function odblokujDzwiek() {
 // BLOKADA WIELOKROTNEJ AKTYWACJI NFC
 
 let nfcUruchamianie = false;
-    
-// STAN TESTU ANTENY NFC
+  
+    // NARRACJA GŁOSOWA NFC
+
+let glosNFC = null;
+
+let instrukcjaNFCOdtworzona =
+    localStorage.getItem("wieza_nfc_instrukcja") === "1"; 
+
+    // STAN TESTU ANTENY NFC
 
 let testNFCZaliczony = false;
 
