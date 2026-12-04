@@ -909,6 +909,8 @@ if (graZakonczona) {
     muzykaMenu.currentTime = 0;
 
     pokazEkran("ekran-przygotowania-nfc");
+    odblokujDzwiek();
+    odtworzInstrukcjeNFC();
 });
 
 document.getElementById("pokaz-intro").addEventListener("click", () => {
