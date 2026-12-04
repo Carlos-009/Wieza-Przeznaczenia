@@ -1041,7 +1041,13 @@ function przygotujTestNFC() {
 
     document.getElementById("zakoncz-test-nfc")
         .style.display = "none";
+    
+// DOSTOSOWANIE PRZYCISKU DO TRYBU TESTU
 
+document.getElementById("zakoncz-test-nfc").textContent =
+    testNFCZUstawien
+        ? "⚙️ WRÓĆ DO USTAWIEŃ"
+        : "⚔️ ROZPOCZNIJ GRĘ";
     pokazEkran("ekran-testu-nfc");
 }
     
