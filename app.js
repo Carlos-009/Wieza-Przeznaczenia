@@ -1440,6 +1440,30 @@ function pokazKolejnoscGraczy() {
     pokazEkran("ekran-kolejnosci-graczy");
 }
     
+    // ZATWIERDZENIE RYCERZY I LOSOWANIE KOLEJNOŚCI
+
+document.getElementById("losuj-kolejnosc-graczy")
+    .addEventListener("click", () => {
+
+        if (wybraniRycerze.length < 2) {
+            return;
+        }
+
+        // ZABEZPIECZENIE PRZED PONOWNYM LOSOWANIEM
+
+        if (kolejnoscGraczy.length >= 2) {
+
+            pokazKolejnoscGraczy();
+
+            return;
+        }
+
+        wylosujKolejnoscGraczy();
+
+        pokazKolejnoscGraczy();
+
+    });
+    
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
