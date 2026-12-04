@@ -1129,7 +1129,17 @@ document.getElementById("powrot-z-przygotowania")
 document.getElementById("powrot-z-testu-nfc")
     .addEventListener("click", () => {
 
-        pokazEkran("ekran-przygotowania-nfc");
+        if (testNFCZUstawien) {
+
+            testNFCZUstawien = false;
+
+            pokazEkran("widok-ustawien");
+
+        } else {
+
+            pokazEkran("ekran-przygotowania-nfc");
+
+        }
 
     });
     
