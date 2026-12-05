@@ -1521,11 +1521,32 @@ document.getElementById("losuj-kolejnosc-graczy")
 
 function przejdzDoRozpoczeciaGry() {
 
-    pokazEkran("ekran-gry");
+    // WZNOWIENIE ROZPOCZĘTEJ ROZGRYWKI
 
-    wynik.textContent =
-        "🟢 NFC aktywne — przyłóż tag.";
+    if (wyposazenieStartoweZakonczone) {
 
+        pokazEkran("ekran-gry");
+
+        wynik.textContent =
+            "🟢 NFC aktywne — przyłóż tag.";
+
+        return;
+    }
+
+    // ODZYSKANIE WYLOSOWANEJ KOLEJNOŚCI
+
+    if (kolejnoscGraczy.length >= 2) {
+
+        pokazKolejnoscGraczy();
+
+        return;
+    }
+
+    // ROZPOCZĘCIE NOWEJ ROZGRYWKI
+
+    aktualizujWyborRycerzy();
+
+    pokazEkran("ekran-wyboru-rycerzy");
 }
 
 // ZAKOŃCZENIE TESTU ANTENY NFC
