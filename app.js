@@ -1258,8 +1258,18 @@ document.querySelectorAll("#wybor-rycerzy-start .rycerz-start")
 
     });
 let wyposazenieStartoweZakonczone = false;
-    
-    // ZAPIS STANU UCZESTNIKÓW ROZGRYWKI
+   
+// OBSŁUGA LOSOWANIA STARTOWEGO
+
+let trybLosowaniaStartowego = false;
+
+let oczekujacyPrzedmiotStartowy = null;
+
+let narracjaStartowaOdtworzona = false;
+
+let glosWyposazeniaStartowego = null; 
+  
+// ZAPIS STANU UCZESTNIKÓW ROZGRYWKI
 
 function zapiszStanGraczy() {
 
