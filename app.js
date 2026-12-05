@@ -368,6 +368,7 @@ function resetujGre(automatyczny = false) {
     bankPrzedmiotow = { ...bankPoczatkowy };
     zapiszBank();
 // RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
+// RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
 
 wybraniRycerze = [];
 kolejnoscGraczy = [];
@@ -375,9 +376,28 @@ kolejnoscGraczy = [];
 indeksWyposazeniaStartowego = 0;
 wyposazenieStartoweZakonczone = false;
 
+trybLosowaniaStartowego = false;
+oczekujacyPrzedmiotStartowy = null;
+narracjaStartowaOdtworzona = false;
+
+// ZATRZYMANIE NARRACJI STARTOWEJ
+
+if (glosWyposazeniaStartowego) {
+
+    glosWyposazeniaStartowego.onended = null;
+    glosWyposazeniaStartowego.onerror = null;
+
+    glosWyposazeniaStartowego.pause();
+
+    glosWyposazeniaStartowego = null;
+}
+
+// USUNIĘCIE ZAPISANEGO STANU GRACZY
+
 localStorage.removeItem("wieza_stan_graczy");
 
 aktualizujWyborRycerzy();
+    
     // USUNIĘCIE STAREJ PAMIĘCI ŻETONÓW
 
     localStorage.removeItem("wieza_specjalne");
