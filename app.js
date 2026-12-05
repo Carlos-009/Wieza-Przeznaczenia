@@ -1595,6 +1595,23 @@ function pokazWyposazenieStartowe() {
     pokazEkran("ekran-wyposazenia-startowego");
 }
 
+// ROZPOCZĘCIE WYPOSAŻENIA STARTOWEGO
+
+document.getElementById("rozpocznij-wyposazenie")
+    .addEventListener("click", () => {
+
+        if (kolejnoscGraczy.length < 2) {
+            return;
+        }
+
+        if (wyposazenieStartoweZakonczone) {
+            return;
+        }
+
+        pokazWyposazenieStartowe();
+
+    });
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
