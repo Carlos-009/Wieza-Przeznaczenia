@@ -1516,7 +1516,22 @@ document.getElementById("losuj-kolejnosc-graczy")
         pokazKolejnoscGraczy();
 
     });
-    
+
+    // POWRÓT Z WYBORU RYCERZY DO MENU
+
+document.getElementById("powrot-z-wyboru-rycerzy")
+    .addEventListener("click", () => {
+
+        wybraniRycerze = [];
+
+        aktualizujWyborRycerzy();
+
+        pokazEkran("menu");
+
+        muzykaMenu.play().catch(() => {});
+
+    });
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
