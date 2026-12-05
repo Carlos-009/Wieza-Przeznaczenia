@@ -1345,7 +1345,33 @@ function odczytajStanGraczy() {
         wyposazenieStartoweZakonczone =
             indeksWyposazeniaStartowego === kolejnosc.length &&
             zapis.wyposazenieStartoweZakonczone === true;
+// ODZYSKANIE OCZEKUJĄCEGO PRZEDMIOTU STARTOWEGO
 
+oczekujacyPrzedmiotStartowy = null;
+
+if (
+    !wyposazenieStartoweZakonczone &&
+    indeksWyposazeniaStartowego < kolejnoscGraczy.length
+) {
+
+    const zapisanyPrzedmiot = przedmioty.find(p =>
+        p.id === zapis.oczekujacyPrzedmiotStartowy &&
+        wagiStartowe[p.kategoria] > 0 &&
+        czyZetonDostepny(p.id)
+    );
+
+    if (zapisanyPrzedmiot) {
+
+        oczekujacyPrzedmiotStartowy =
+            zapisanyPrzedmiot.id;
+
+    }
+}
+
+// ODZYSKANIE STANU NARRACJI WPROWADZAJĄCEJ
+
+narracjaStartowaOdtworzona =
+    zapis.narracjaStartowaOdtworzona === true;
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
