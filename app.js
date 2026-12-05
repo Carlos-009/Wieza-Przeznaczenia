@@ -1532,6 +1532,69 @@ document.getElementById("powrot-z-wyboru-rycerzy")
 
     });
 
+// WYŚWIETLANIE WYPOSAŻENIA STARTOWEGO
+
+function pokazWyposazenieStartowe() {
+
+    const liczbaGraczy = kolejnoscGraczy.length;
+
+    if (liczbaGraczy < 2) {
+        return;
+    }
+
+    if (indeksWyposazeniaStartowego >= liczbaGraczy) {
+        return;
+    }
+
+    const kolor =
+        kolejnoscGraczy[indeksWyposazeniaStartowego];
+
+    const rycerz = dostepniRycerze[kolor];
+
+    // AKTUALNY POSTĘP
+
+    document.getElementById(
+        "postep-wyposazenia-startowego"
+    ).textContent =
+        "Rycerz " +
+        (indeksWyposazeniaStartowego + 1) +
+        " z " + liczbaGraczy +
+        " • Odebrano " +
+        indeksWyposazeniaStartowego +
+        "/" + liczbaGraczy;
+
+    // PASEK POSTĘPU
+
+    const procent =
+        (indeksWyposazeniaStartowego / liczbaGraczy) * 100;
+
+    document.getElementById(
+        "wypelnienie-paska-startowego"
+    ).style.width = procent + "%";
+
+    // PANEL AKTUALNEGO RYCERZA
+
+    const panelRycerza = document.getElementById(
+        "rycerz-wyposazenia-startowego"
+    );
+
+    panelRycerza.style.setProperty(
+        "--kolor-rycerza", rycerz.kolor
+    );
+
+    panelRycerza.innerHTML =
+        '<div class="symbol-rycerza-startowego">🛡️</div>' +
+        '<div class="nazwa-rycerza-startowego">' +
+        rycerz.nazwa + ' rycerz</div>';
+
+    document.getElementById(
+        "opis-wyposazenia-startowego"
+    ).textContent =
+        "Odkryj swój pierwszy skarb!";
+
+    pokazEkran("ekran-wyposazenia-startowego");
+}
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
