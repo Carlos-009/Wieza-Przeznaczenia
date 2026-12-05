@@ -1283,7 +1283,13 @@ function zapiszStanGraczy() {
             indeksWyposazeniaStartowego,
 
         wyposazenieStartoweZakonczone:
-            wyposazenieStartoweZakonczone
+            wyposazenieStartoweZakonczone,
+
+        oczekujacyPrzedmiotStartowy:
+            oczekujacyPrzedmiotStartowy,
+
+        narracjaStartowaOdtworzona:
+            narracjaStartowaOdtworzona
 
     };
 
@@ -1292,6 +1298,7 @@ function zapiszStanGraczy() {
         JSON.stringify(stanGraczy)
     );
 }
+
   // ODCZYT ZAPISANEGO STANU GRACZY
 
 function odczytajStanGraczy() {
