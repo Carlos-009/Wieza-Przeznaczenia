@@ -1681,7 +1681,6 @@ const narracjeRycerzyStartowych = {
 };
 
 // WYŚWIETLANIE WYPOSAŻENIA STARTOWEGO
-
 function pokazWyposazenieStartowe() {
 
     const liczbaGraczy = kolejnoscGraczy.length;
@@ -1735,12 +1734,17 @@ function pokazWyposazenieStartowe() {
         '<div class="nazwa-rycerza-startowego">' +
         rycerz.nazwa + ' rycerz</div>';
 
+    // NARRACJA AKTUALNEGO RYCERZA
+
+    const narracja = narracjeRycerzyStartowych[kolor];
+
     document.getElementById(
         "opis-wyposazenia-startowego"
-    ).textContent =
-        "Odkryj swój pierwszy skarb!";
+    ).textContent = narracja.tekst;
 
     pokazEkran("ekran-wyposazenia-startowego");
+
+    odtworzGlosStartowy(narracja.plik);
 }
 
 // ROZPOCZĘCIE WYPOSAŻENIA STARTOWEGO
