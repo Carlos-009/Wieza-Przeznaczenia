@@ -1738,11 +1738,37 @@ function pokazWyposazenieStartowe() {
 
     const narracja = narracjeRycerzyStartowych[kolor];
 
-    document.getElementById(
-        "opis-wyposazenia-startowego"
-    ).textContent = narracja.tekst;
+const poleOpisu = document.getElementById(
+    "opis-wyposazenia-startowego"
+);
 
-    pokazEkran("ekran-wyposazenia-startowego");
+pokazEkran("ekran-wyposazenia-startowego");
+
+// NARRACJA WPROWADZAJĄCA
+
+if (!narracjaStartowaOdtworzona) {
+
+    poleOpisu.textContent =
+        "Dzielni rycerze! Przed wami niezwykła przygoda pełna niebezpieczeństw i tajemnic. Żaden rycerz nie powinien jednak wyruszać w drogę z pustymi rękami. Niech każdy z was wylosuje swój pierwszy przedmiot!";
+
+    odtworzGlosStartowy(
+        "wyposazenie_startowe.mp3",
+        sukces => {
+
+            narracjaStartowaOdtworzona = sukces;
+
+            zapiszStanGraczy();
+
+            poleOpisu.textContent = narracja.tekst;
+
+            odtworzGlosStartowy(narracja.plik);
+
+        }
+    );
+
+} else {
+
+    poleOpisu.textContent = narracja.tekst;
 
     odtworzGlosStartowy(narracja.plik);
 }
