@@ -1595,6 +1595,65 @@ document.getElementById("powrot-z-wyboru-rycerzy")
 
     });
 
+// NARRACJA WYPOSAŻENIA STARTOWEGO
+
+function odtworzGlosStartowy(
+    plik, poZakonczeniu = () => {}
+) {
+
+    if (glosWyposazeniaStartowego) {
+
+        glosWyposazeniaStartowego.onended = null;
+        glosWyposazeniaStartowego.onerror = null;
+        glosWyposazeniaStartowego.pause();
+
+    }
+
+    const audio = new Audio(adresDzwieku(plik));
+
+    glosWyposazeniaStartowego = audio;
+
+    let zakonczono = false;
+
+    const przyciskLosowania = document.getElementById(
+        "losuj-przedmiot-startowy"
+    );
+
+    przyciskLosowania.disabled = true;
+
+    function zakonczNarracje(sukces) {
+
+        if (
+            zakonczono ||
+            glosWyposazeniaStartowego !== audio
+        ) {
+            return;
+        }
+
+        zakonczono = true;
+
+        glosWyposazeniaStartowego = null;
+
+        przyciskLosowania.disabled = false;
+
+        poZakonczeniu(sukces);
+    }
+
+    audio.onended = () => zakonczNarracje(true);
+
+    audio.onerror = () => zakonczNarracje(false);
+
+    audio.play().catch(error => {
+
+        console.log(
+            "Błąd narracji startowej:", error
+        );
+
+        zakonczNarracje(false);
+
+    });
+}
+
 // WYŚWIETLANIE WYPOSAŻENIA STARTOWEGO
 
 function pokazWyposazenieStartowe() {
