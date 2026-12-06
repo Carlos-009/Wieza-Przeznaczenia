@@ -1654,6 +1654,32 @@ function odtworzGlosStartowy(
     });
 }
 
+// NARRACJA POSZCZEGÓLNYCH RYCERZY
+
+const narracjeRycerzyStartowych = {
+
+    niebieski: {
+        plik: "start_niebieski.mp3",
+        tekst: "Niebieski rycerzu! Czas odkryć twój pierwszy skarb!"
+    },
+
+    czerwony: {
+        plik: "start_czerwony.mp3",
+        tekst: "Czerwony rycerzu! Teraz twoja kolej. Niech szczęście ci sprzyja!"
+    },
+
+    zloty: {
+        plik: "start_zloty.mp3",
+        tekst: "Złoty rycerzu! Przekonajmy się, jaki skarb przygotował dla ciebie los!"
+    },
+
+    srebrny: {
+        plik: "start_srebrny.mp3",
+        tekst: "Srebrny rycerzu! Odkryj swój pierwszy przedmiot!"
+    }
+
+};
+
 // WYŚWIETLANIE WYPOSAŻENIA STARTOWEGO
 
 function pokazWyposazenieStartowe() {
