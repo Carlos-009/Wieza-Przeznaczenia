@@ -1772,6 +1772,7 @@ if (!narracjaStartowaOdtworzona) {
 
     odtworzGlosStartowy(narracja.plik);
 }
+}
 
 // ROZPOCZĘCIE WYPOSAŻENIA STARTOWEGO
 
