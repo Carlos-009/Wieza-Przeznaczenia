@@ -63,6 +63,53 @@ const bankPoczatkowy = Object.freeze({
     obrona_plus4: 4
 });
 
+// ODZYSKIWANIE NIEDOKOŃCZONEJ TRANSAKCJI STARTOWEJ
+
+function odzyskajTransakcjeStartowa() {
+
+    const zapis = localStorage.getItem(
+        "wieza_transakcja_startowa"
+    );
+
+    if (!zapis) {
+        return;
+    }
+
+    const transakcja = JSON.parse(zapis);
+
+    if (
+        !transakcja ||
+        !transakcja.bank ||
+        !transakcja.stanGraczy
+    ) {
+        throw new Error(
+            "Nieprawidłowy zapis transakcji startowej."
+        );
+    }
+
+    localStorage.setItem(
+        "wieza_bank",
+        JSON.stringify(transakcja.bank)
+    );
+
+    localStorage.setItem(
+        "wieza_stan_graczy",
+        JSON.stringify(transakcja.stanGraczy)
+    );
+
+    localStorage.removeItem(
+        "wieza_transakcja_startowa"
+    );
+
+    console.log(
+        "Odzyskano niedokończoną transakcję startową."
+    );
+}
+
+// ODZYSKANIE TRANSAKCJI PRZED ODCZYTEM BANKU
+
+odzyskajTransakcjeStartowa();
+
 let bankPrzedmiotow = { ...bankPoczatkowy };
 
 // ODCZYT ZAPISANEGO BANKU
