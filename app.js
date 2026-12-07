@@ -541,12 +541,35 @@ function pokazWylosowanyPrzedmiot(przedmiot) {
         adresDzwieku(przedmiot.dzwiek)
     );
 
-    dzwiekPrzedmiotu.play().catch(error => {
-        console.log(
-            "Nie udało się odtworzyć dźwięku:",
-            error
-        );
-    });
+    // BLOKADA ODBIORU PODCZAS NARRACJI
+
+przyciskDostepny.disabled = trybLosowaniaStartowego;
+
+const audioPrzedmiotu = dzwiekPrzedmiotu;
+
+function odblokujOdbior() {
+
+    if (dzwiekPrzedmiotu !== audioPrzedmiotu) {
+        return;
+    }
+
+    przyciskDostepny.disabled = false;
+}
+
+audioPrzedmiotu.onended = odblokujOdbior;
+
+audioPrzedmiotu.onerror = odblokujOdbior;
+
+audioPrzedmiotu.play().catch(error => {
+
+    console.log(
+        "Nie udało się odtworzyć dźwięku:",
+        error
+    );
+
+    odblokujOdbior();
+
+});
 }
 // LOSOWANIE Z ANIMACJĄ
 
