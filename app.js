@@ -1866,6 +1866,34 @@ document.getElementById("rozpocznij-wyposazenie")
 
 function przejdzDoRozpoczeciaGry() {
 
+    // LOSOWANIE PRZEDMIOTU STARTOWEGO
+
+document.getElementById("losuj-przedmiot-startowy")
+    .addEventListener("click", () => {
+
+        if (losowanieTrwa) {
+            return;
+        }
+
+        if (glosWyposazeniaStartowego) {
+            return;
+        }
+
+        if (wyposazenieStartoweZakonczone) {
+            return;
+        }
+
+        if (
+            indeksWyposazeniaStartowego >=
+            kolejnoscGraczy.length
+        ) {
+            return;
+        }
+
+        losujPrzedmiot(true);
+
+    });
+    
     // WZNOWIENIE ROZPOCZĘTEJ ROZGRYWKI
 
     if (wyposazenieStartoweZakonczone) {
