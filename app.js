@@ -499,6 +499,7 @@ function powrotDoLosowania() {
 // WYŚWIETLENIE WYLOSOWANEGO PRZEDMIOTU
 
 function pokazWylosowanyPrzedmiot(przedmiot) {
+
     aktualnyPrzedmiot = przedmiot;
 
     obrazLosowania.src =
@@ -507,9 +508,34 @@ function pokazWylosowanyPrzedmiot(przedmiot) {
 
     nazwaPrzedmiotu.textContent = przedmiot.nazwa;
 
+    // DOSTOSOWANIE PRZYCISKÓW DO TRYBU LOSOWANIA
+
     przyciskDostepny.style.display = "block";
-    przyciskBrak.style.display = "block";
-    przyciskPowrotLosowania.style.display = "block";
+
+    if (trybLosowaniaStartowego) {
+
+        przyciskDostepny.textContent =
+            "✅ ODEBRAŁEM PRZEDMIOT";
+
+        przyciskBrak.style.display = "none";
+
+        przyciskPowrotLosowania.style.display = "none";
+
+    } else {
+
+        przyciskDostepny.textContent =
+            "✅ PRZEDMIOT DOSTĘPNY";
+
+        przyciskBrak.style.display = "block";
+
+        przyciskPowrotLosowania.style.display = "block";
+    }
+
+    // ODTWARZANIE DŹWIĘKU PRZEDMIOTU
+
+    if (dzwiekPrzedmiotu) {
+        dzwiekPrzedmiotu.pause();
+    }
 
     dzwiekPrzedmiotu = new Audio(
         adresDzwieku(przedmiot.dzwiek)
@@ -522,7 +548,6 @@ function pokazWylosowanyPrzedmiot(przedmiot) {
         );
     });
 }
-
 // LOSOWANIE Z ANIMACJĄ
 
 // LOSOWANIE U CZAROWNICY Z FILMEM
