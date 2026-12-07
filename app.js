@@ -1,4 +1,4 @@
-huconst wynik = document.getElementById("wynik");
+const wynik = document.getElementById("wynik");
 const video = document.getElementById("video");
 const przycisk = document.getElementById("skanuj");
 const wlaczDzwiek = document.getElementById("wlacz-dzwiek");
