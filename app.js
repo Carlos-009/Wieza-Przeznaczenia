@@ -1407,7 +1407,44 @@ let oczekujacyPrzedmiotStartowy = null;
 let narracjaStartowaOdtworzona = false;
 
 let glosWyposazeniaStartowego = null; 
-  
+
+// BEZPIECZNY ZAPIS TRANSAKCJI WYPOSAŻENIA
+
+function zapiszTransakcjeStartowa(nowyBank, nowyStan) {
+
+    const transakcja = {
+        bank: nowyBank,
+        stanGraczy: nowyStan
+    };
+
+    // ZAPIS KOMPLETNEJ TRANSAKCJI
+
+    localStorage.setItem(
+        "wieza_transakcja_startowa",
+        JSON.stringify(transakcja)
+    );
+
+    // ZAPIS NOWEGO STANU BANKU
+
+    localStorage.setItem(
+        "wieza_bank",
+        JSON.stringify(nowyBank)
+    );
+
+    // ZAPIS NOWEGO STANU GRACZY
+
+    localStorage.setItem(
+        "wieza_stan_graczy",
+        JSON.stringify(nowyStan)
+    );
+
+    // USUNIĘCIE ZAKOŃCZONEJ TRANSAKCJI
+
+    localStorage.removeItem(
+        "wieza_transakcja_startowa"
+    );
+}
+
 // ZAPIS STANU UCZESTNIKÓW ROZGRYWKI
 
 function zapiszStanGraczy() {
