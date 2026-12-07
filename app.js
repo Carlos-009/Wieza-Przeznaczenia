@@ -596,8 +596,11 @@ przyciskPowrotCzarownicy.addEventListener("click", () => {
     pokazEkran("ekran-gry");
 });
 
-function losujPrzedmiot() {
+function losujPrzedmiot(startowe = false) {
+
     if (losowanieTrwa) return;
+
+    trybLosowaniaStartowego = startowe === true;
 
     if (dzwiekPrzedmiotu) {
         dzwiekPrzedmiotu.pause();
@@ -605,24 +608,84 @@ function losujPrzedmiot() {
         dzwiekPrzedmiotu = null;
     }
 
+    // WYBÓR DOSTĘPNYCH PRZEDMIOTÓW
+
     const dostepne = przedmioty.filter(p =>
-    czyZetonDostepny(p.id)
-);
+        czyZetonDostepny(p.id) &&
+        (
+            !trybLosowaniaStartowego ||
+            wagiStartowe[p.kategoria] > 0
+        )
+    );
+
     if (dostepne.length === 0) {
-        nazwaPrzedmiotu.textContent = "Wszystkie przedmioty specjalne zostały rozdane.";
+
+        alert("Brak dostępnych przedmiotów w banku.");
+
         return;
     }
 
+    // WYBÓR WYNIKU LOSOWANIA
+
+    let wynikLosowania = null;
+
+    if (
+        trybLosowaniaStartowego &&
+        oczekujacyPrzedmiotStartowy
+    ) {
+
+        wynikLosowania = dostepne.find(p =>
+            p.id === oczekujacyPrzedmiotStartowy
+        );
+
+        if (!wynikLosowania) {
+            alert("Zapisany przedmiot nie jest dostępny w banku.");
+            return;
+        }
+
+        pokazEkran("ekran-przedmiotow");
+
+        pokazWylosowanyPrzedmiot(wynikLosowania);
+
+        return;
+    }
+
+    wynikLosowania = wylosujZBanku(
+        trybLosowaniaStartowego
+    );
+
+    if (!wynikLosowania) {
+        alert("Nie udało się wylosować przedmiotu.");
+        return;
+    }
+
+    // ZAPIS WYNIKU LOSOWANIA STARTOWEGO
+
+    if (trybLosowaniaStartowego) {
+
+        oczekujacyPrzedmiotStartowy =
+            wynikLosowania.id;
+
+        zapiszStanGraczy();
+    }
+
+    // ROZPOCZĘCIE ANIMACJI
+
     losowanieTrwa = true;
+
     const dzwiekLosowania = new Audio(
-    adresDzwieku("losowanie_tajemnicze.mp3")
-);
+        adresDzwieku("losowanie_tajemnicze.mp3")
+    );
 
-dzwiekLosowania.volume = 0.3;
+    dzwiekLosowania.volume = 0.3;
 
-dzwiekLosowania.play().catch(error => {
-    console.log("Nie udało się odtworzyć dźwięku losowania:", error);
-});
+    dzwiekLosowania.play().catch(error => {
+        console.log(
+            "Nie udało się odtworzyć dźwięku losowania:",
+            error
+        );
+    });
+
     pokazEkran("ekran-przedmiotow");
 
     przyciskDostepny.style.display = "none";
@@ -631,36 +694,44 @@ dzwiekLosowania.play().catch(error => {
 
     nazwaPrzedmiotu.textContent = "🎲 Losowanie...";
 
-    let czas = 0;
     let opoznienie = 60;
     const czasCalkowity = 5000;
+    const czasStartu = performance.now();
 
     function zmienObraz() {
+
+        if (
+            performance.now() - czasStartu >=
+            czasCalkowity
+        ) {
+
+            losowanieTrwa = false;
+
+            dzwiekLosowania.pause();
+
+            pokazWylosowanyPrzedmiot(wynikLosowania);
+
+            return;
+        }
+
         const przedmiot = dostepne[
             Math.floor(Math.random() * dostepne.length)
         ];
 
-        obrazLosowania.src = "https://wieza.bajkodruk3d-gry.pl/grafiki/" + przedmiot.obraz;
-        czas += opoznienie;
-
-        if (czas >= czasCalkowity) {
-            losowanieTrwa = false;
-            dzwiekLosowania.pause();
-            const wynikLosowania = wylosujZBanku();
-
-if (!wynikLosowania) {
-    losowanieTrwa = false;
-    powrotDoLosowania();
-    return;
-}
-
-            pokazWylosowanyPrzedmiot(wynikLosowania);
-            return;
-        }
+        obrazLosowania.src =
+            "https://wieza.bajkodruk3d-gry.pl/grafiki/" +
+            przedmiot.obraz;
 
         opoznienie *= 1.18;
 
-        setTimeout(zmienObraz, opoznienie);
+        const pozostalyCzas =
+            czasCalkowity -
+            (performance.now() - czasStartu);
+
+        setTimeout(
+            zmienObraz,
+            Math.max(0, Math.min(opoznienie, pozostalyCzas))
+        );
     }
 
     zmienObraz();
