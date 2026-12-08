@@ -1136,13 +1136,13 @@ przyciskDostepny.addEventListener("click", () => {
 
         if (wyposazenieStartoweZakonczone) {
 
-            pokazKolejnoscGraczy();
+    pokazRozpoczeciePrzygody();
 
-        } else {
+} else {
 
-            pokazWyposazenieStartowe();
+    pokazWyposazenieStartowe();
 
-        }
+}
 
         return;
     }
