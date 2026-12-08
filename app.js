@@ -1606,7 +1606,14 @@ function odczytajStanGraczy() {
         wyposazenieStartoweZakonczone =
             indeksWyposazeniaStartowego === kolejnosc.length &&
             zapis.wyposazenieStartoweZakonczone === true;
-// ODZYSKANIE OCZEKUJĄCEGO PRZEDMIOTU STARTOWEGO
+
+        // ODZYSKANIE STANU ROZPOCZĘCIA PRZYGODY
+
+przygodaRozpoczeta =
+    wyposazenieStartoweZakonczone &&
+    zapis.przygodaRozpoczeta === true;
+       
+        // ODZYSKANIE OCZEKUJĄCEGO PRZEDMIOTU STARTOWEGO
 
 oczekujacyPrzedmiotStartowy = null;
 
