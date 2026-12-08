@@ -1543,7 +1543,9 @@ function zapiszStanGraczy() {
 
         wyposazenieStartoweZakonczone:
             wyposazenieStartoweZakonczone,
-
+        
+        przygodaRozpoczeta: przygodaRozpoczeta,
+      
         oczekujacyPrzedmiotStartowy:
             oczekujacyPrzedmiotStartowy,
 
