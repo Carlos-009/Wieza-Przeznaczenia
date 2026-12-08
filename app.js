@@ -1846,7 +1846,9 @@ document.getElementById("powrot-z-wyboru-rycerzy")
 // NARRACJA WYPOSAŻENIA STARTOWEGO
 
 function odtworzGlosStartowy(
-    plik, poZakonczeniu = () => {}
+    plik,
+    poZakonczeniu = () => {},
+    idPrzycisku = "losuj-przedmiot-startowy"
 ) {
 
     if (glosWyposazeniaStartowego) {
@@ -1863,11 +1865,12 @@ function odtworzGlosStartowy(
 
     let zakonczono = false;
 
-    const przyciskLosowania = document.getElementById(
-        "losuj-przedmiot-startowy"
-    );
+    const przyciskNarracji =
+        document.getElementById(idPrzycisku);
 
-    przyciskLosowania.disabled = true;
+    if (przyciskNarracji) {
+        przyciskNarracji.disabled = true;
+    }
 
     function zakonczNarracje(sukces) {
 
@@ -1882,7 +1885,9 @@ function odtworzGlosStartowy(
 
         glosWyposazeniaStartowego = null;
 
-        przyciskLosowania.disabled = false;
+        if (przyciskNarracji) {
+            przyciskNarracji.disabled = false;
+        }
 
         poZakonczeniu(sukces);
     }
