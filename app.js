@@ -422,7 +422,7 @@ kolejnoscGraczy = [];
 
 indeksWyposazeniaStartowego = 0;
 wyposazenieStartoweZakonczone = false;
-
+przygodaRozpoczeta = false;
 trybLosowaniaStartowego = false;
 oczekujacyPrzedmiotStartowy = null;
 narracjaStartowaOdtworzona = false;
