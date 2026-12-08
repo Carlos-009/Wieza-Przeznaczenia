@@ -1479,7 +1479,8 @@ document.querySelectorAll("#wybor-rycerzy-start .rycerz-start")
 
     });
 let wyposazenieStartoweZakonczone = false;
-   
+   let przygodaRozpoczeta = false;
+
 // OBSŁUGA LOSOWANIA STARTOWEGO
 
 let trybLosowaniaStartowego = false;
