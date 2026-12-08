@@ -1109,22 +1109,57 @@ function losujFilm(kraina) {
     odtworzFilm(wylosowany, "kraina", false);
 }
 // OBSŁUGA PRZYCISKÓW LOSOWANIA
+// POTWIERDZENIE ODBIORU PRZEDMIOTU
 
-// Gracz zabiera zwykły przedmiot i wraca do oczekiwania na NFC
 przyciskDostepny.addEventListener("click", () => {
 
-    if (!aktualnyPrzedmiot || losowanieTrwa) {
+    if (
+        !aktualnyPrzedmiot ||
+        losowanieTrwa ||
+        przyciskDostepny.disabled
+    ) {
         return;
     }
 
+    // ODBIÓR WYPOSAŻENIA STARTOWEGO
+
+    if (trybLosowaniaStartowego) {
+
+        if (!odbierzPrzedmiotStartowy()) {
+            return;
+        }
+
+        if (dzwiekPrzedmiotu) {
+            dzwiekPrzedmiotu.pause();
+            dzwiekPrzedmiotu = null;
+        }
+
+        if (wyposazenieStartoweZakonczone) {
+
+            pokazKolejnoscGraczy();
+
+        } else {
+
+            pokazWyposazenieStartowe();
+
+        }
+
+        return;
+    }
+
+    // ZWYKŁY ODBIÓR PRZEDMIOTU NFC
+
     if (!pobierzZeton(aktualnyPrzedmiot.id)) {
+
         alert("Tego żetonu nie ma już w banku.");
+
         return;
     }
 
     aktualnyPrzedmiot = null;
 
     powrotDoLosowania();
+
 });
 
 // Przedmiotu nie ma w banku – losujemy ponownie
