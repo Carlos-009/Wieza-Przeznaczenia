@@ -1994,6 +1994,99 @@ document.getElementById("rozpocznij-wyposazenie")
 
     });
 
+// BEZPIECZNY ODBIÓR PRZEDMIOTU STARTOWEGO
+
+function odbierzPrzedmiotStartowy() {
+
+    if (
+        !trybLosowaniaStartowego ||
+        !aktualnyPrzedmiot ||
+        losowanieTrwa ||
+        przyciskDostepny.disabled ||
+        wyposazenieStartoweZakonczone ||
+        indeksWyposazeniaStartowego >= kolejnoscGraczy.length
+    ) {
+        return false;
+    }
+
+    const id = aktualnyPrzedmiot.id;
+
+    if (
+        id !== oczekujacyPrzedmiotStartowy ||
+        !czyZetonDostepny(id) ||
+        !(wagiStartowe[aktualnyPrzedmiot.kategoria] > 0)
+    ) {
+        alert("Nie można zatwierdzić tego przedmiotu.");
+        return false;
+    }
+
+    przyciskDostepny.disabled = true;
+
+    // PRZYGOTOWANIE NOWEGO STANU BANKU
+
+    const nowyBank = { ...bankPrzedmiotow };
+
+    nowyBank[id]--;
+
+    // PRZYGOTOWANIE NOWEGO STANU GRACZY
+
+    const nowyIndeks =
+        indeksWyposazeniaStartowego + 1;
+
+    const zakonczone =
+        nowyIndeks >= kolejnoscGraczy.length;
+
+    const nowyStan = {
+
+        wybraniRycerze: [...wybraniRycerze],
+
+        kolejnoscGraczy: [...kolejnoscGraczy],
+
+        indeksWyposazeniaStartowego: nowyIndeks,
+
+        wyposazenieStartoweZakonczone: zakonczone,
+
+        oczekujacyPrzedmiotStartowy: null,
+
+        narracjaStartowaOdtworzona:
+            narracjaStartowaOdtworzona
+
+    };
+
+    // BEZPIECZNY ZAPIS TRANSAKCJI
+
+    try {
+
+        zapiszTransakcjeStartowa(nowyBank, nowyStan);
+
+    } catch (error) {
+
+        console.log("Błąd zapisu wyposażenia:", error);
+
+        alert(
+            "Nie udało się zakończyć zapisu. Uruchom ponownie aplikację, aby odzyskać stan gry."
+        );
+
+        return false;
+    }
+
+    // AKTUALIZACJA DANYCH W PAMIĘCI APLIKACJI
+
+    bankPrzedmiotow = nowyBank;
+
+    indeksWyposazeniaStartowego = nowyIndeks;
+
+    wyposazenieStartoweZakonczone = zakonczone;
+
+    oczekujacyPrzedmiotStartowy = null;
+
+    aktualnyPrzedmiot = null;
+
+    trybLosowaniaStartowego = false;
+
+    return true;
+}
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
