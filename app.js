@@ -2253,6 +2253,7 @@ function pokazRozpoczeciePrzygody() {
     ).disabled = true;
 
     pokazEkran("ekran-rozpoczecia-przygody");
+    odtworzNarracjePrzygody();
 }
 
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
