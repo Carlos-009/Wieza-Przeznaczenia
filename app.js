@@ -2134,6 +2134,91 @@ function odbierzPrzedmiotStartowy() {
     return true;
 }
 
+// EKRAN ROZPOCZĘCIA WIELKIEJ PRZYGODY
+
+function pokazRozpoczeciePrzygody() {
+
+    if (
+        !wyposazenieStartoweZakonczone ||
+        kolejnoscGraczy.length < 2
+    ) {
+        return;
+    }
+
+    const lista = document.getElementById(
+        "lista-kolejnosci-przygody"
+    );
+
+    lista.innerHTML = "";
+
+    // WYŚWIETLENIE KOLEJNOŚCI RYCERZY
+
+    kolejnoscGraczy.forEach((kolor, indeks) => {
+
+        const rycerz = dostepniRycerze[kolor];
+
+        const wiersz = document.createElement("div");
+
+        wiersz.className = "kolejnosc-rycerza";
+
+        wiersz.style.setProperty(
+            "--kolor-rycerza", rycerz.kolor
+        );
+
+        wiersz.innerHTML =
+            '<span class="numer-kolejnosci">' +
+            (indeks + 1) + '.</span>' +
+
+            '<span class="symbol-rycerza-kolejnosc">' +
+            '🛡️</span>' +
+
+            '<div class="nazwa-rycerza-kolejnosc">' +
+            rycerz.nazwa + ' rycerz</div>' +
+
+            '<span style="color:#72d99a">✔</span>';
+
+        lista.appendChild(wiersz);
+
+    });
+
+    // WYRÓŻNIENIE PIERWSZEGO RYCERZA
+
+    const pierwszy =
+        dostepniRycerze[kolejnoscGraczy[0]];
+
+    const panelPierwszego = document.getElementById(
+        "rycerz-rozpoczynajacy-przygode"
+    );
+
+    panelPierwszego.style.setProperty(
+        "--kolor-rycerza", pierwszy.kolor
+    );
+
+    panelPierwszego.innerHTML =
+        '<div class="korona-pierwszego-rycerza">👑</div>' +
+        '<div>Grę rozpoczyna</div>' +
+        '<h2>' + pierwszy.nazwa.toUpperCase() +
+        ' RYCERZ</h2>';
+
+    // PODSUMOWANIE WYPOSAŻENIA
+
+    document.getElementById(
+        "opis-rozpoczecia-przygody"
+    ).textContent =
+        "Wszyscy rycerze są już wyposażeni! (" +
+        kolejnoscGraczy.length + "/" +
+        kolejnoscGraczy.length +
+        "). Przygotujcie kostkę i wyruszajcie w drogę!";
+
+    // BLOKADA PRZYCISKU PRZED NARRACJĄ
+
+    document.getElementById(
+        "rozpocznij-przygode"
+    ).disabled = true;
+
+    pokazEkran("ekran-rozpoczecia-przygody");
+}
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
