@@ -778,6 +778,57 @@
         transition: none;
     }
 }
+   /* EKRAN ROZPOCZĘCIA PRZYGODY */
+
+.symbol-rozpoczecia-przygody {
+    font-size: 70px;
+    margin: 20px 0;
+    filter: drop-shadow(0 0 12px #d6b568);
+}
+
+#ekran-rozpoczecia-przygody h2 {
+    color: #e6c46e;
+    font-size: 22px;
+    margin: 15px 0;
+}
+
+#opis-rozpoczecia-przygody {
+    font-size: 18px;
+    line-height: 1.5;
+    color: #fff0bd;
+    margin: 20px 0;
+}
+
+#lista-kolejnosci-przygody {
+    width: 100%;
+    margin: 20px 0;
+}
+
+#rycerz-rozpoczynajacy-przygode {
+    background: #211b2e;
+    border: 2px solid #b79a51;
+    border-radius: 15px;
+    padding: 20px 15px;
+    margin: 20px 0;
+    text-align: center;
+    color: #e6c46e;
+    box-shadow: 0 0 15px rgba(214, 181, 104, 0.25);
+}
+
+#rycerz-rozpoczynajacy-przygode h2 {
+    color: var(--kolor-rycerza, #e6c46e);
+    font-size: 24px;
+    margin: 12px 0 0;
+}
+
+#rozpocznij-przygode:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#rozpocznij-przygode:not(:disabled) {
+    box-shadow: 0 0 15px rgba(214, 181, 104, 0.5);
+}
         
     </style>
 </head>
