@@ -2134,6 +2134,35 @@ function odbierzPrzedmiotStartowy() {
     return true;
 }
 
+// NARRACJA ROZPOCZĘCIA PRZYGODY
+
+function odtworzNarracjePrzygody() {
+
+    const przyciskPrzygody = document.getElementById(
+        "rozpocznij-przygode"
+    );
+
+    const pierwszyKolor = kolejnoscGraczy[0];
+
+    przyciskPrzygody.disabled = true;
+
+    odtworzGlosStartowy(
+        "start_przygody.mp3",
+        () => {
+
+            odtworzGlosStartowy(
+                "kolejnosc_" + pierwszyKolor + ".mp3",
+                () => {
+
+                    przyciskPrzygody.disabled = false;
+
+                }
+            );
+
+        }
+    );
+}
+
 // EKRAN ROZPOCZĘCIA WIELKIEJ PRZYGODY
 
 function pokazRozpoczeciePrzygody() {
