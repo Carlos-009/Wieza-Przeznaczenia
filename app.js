@@ -2161,10 +2161,12 @@ function odtworzNarracjePrzygody() {
 
                     przyciskPrzygody.disabled = false;
 
-                }
+                },
+                "rozpocznij-przygode"
             );
 
-        }
+        },
+        "rozpocznij-przygode"
     );
 }
 
