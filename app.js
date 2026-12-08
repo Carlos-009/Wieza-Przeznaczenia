@@ -2090,7 +2090,9 @@ function odbierzPrzedmiotStartowy() {
         indeksWyposazeniaStartowego: nowyIndeks,
 
         wyposazenieStartoweZakonczone: zakonczone,
-
+        
+        przygodaRozpoczeta: false,
+        
         oczekujacyPrzedmiotStartowy: null,
 
         narracjaStartowaOdtworzona:
