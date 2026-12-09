@@ -1737,7 +1737,34 @@ function pokazKolejnoscGraczy(podglad = false) {
         '<h2>' + pierwszy.nazwa.toUpperCase() +
         ' RYCERZ</h2>';
 
-    pokazEkran("ekran-kolejnosci-graczy");
+    // DOSTOSOWANIE EKRANU DO TRYBU WYŚWIETLANIA
+
+const przyciskWyposazenia = document.getElementById(
+    "rozpocznij-wyposazenie"
+);
+
+const przyciskPowrotu = document.getElementById(
+    "powrot-z-kolejnosci-graczy"
+);
+
+const trybPodgladu = podglad || przygodaRozpoczeta;
+
+if (trybPodgladu) {
+
+    przyciskWyposazenia.style.display = "none";
+
+    przyciskPowrotu.style.display = "block";
+
+} else {
+
+    przyciskWyposazenia.style.display = "block";
+
+    przyciskPowrotu.style.display = "none";
+
+}
+
+pokazEkran("ekran-kolejnosci-graczy");
+}
 }
     
     // ZATWIERDZENIE RYCERZY I LOSOWANIE KOLEJNOŚCI
