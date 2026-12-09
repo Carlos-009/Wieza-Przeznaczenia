@@ -1889,7 +1889,17 @@ glosWyposazeniaStartowego = null;
 
         poZakonczeniu(sukces);
     }
+// AWARYJNY LIMIT CZASU NARRACJI
 
+const limitCzasu = setTimeout(() => {
+
+    console.log(
+        "Przekroczono czas narracji:", plik
+    );
+
+    zakonczNarracje(false);
+
+}, 30000);
     audio.onended = () => zakonczNarracje(true);
 
     audio.onerror = () => zakonczNarracje(false);
