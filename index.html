@@ -538,6 +538,53 @@
     margin-top: 20px;
     }
         
+ /* ANIMACJA I STYLISTYKA TESTU NFC */
+
+.symbol-nfc {
+    font-size: 80px;
+    margin: 25px auto;
+    line-height: 1.3;
+}
+
+#symbol-testu-nfc {
+    animation: pulsowanieNFC 1.8s ease-in-out infinite;
+}
+
+@keyframes pulsowanieNFC {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px #3984ec);
+    }
+
+    50% {
+        transform: scale(1.15);
+        filter: drop-shadow(0 0 22px #3984ec);
+    }
+}
+
+#symbol-testu-nfc.nfc-znalezione {
+    animation: none;
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px #72d99a);
+}
+
+#status-testu-nfc {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+#status-testu-nfc h2 {
+    color: #72d99a;
+    font-size: 23px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #symbol-testu-nfc {
+        animation: none;
+    }
+    }  
+        
 /* INFORMACJA O GŁOŚNIKU BLUETOOTH */
 
 .informacja-bluetooth {
