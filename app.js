@@ -2306,42 +2306,49 @@ document.getElementById("rozpocznij-przygode")
 
 function przejdzDoRozpoczeciaGry() {
 
-    // LOSOWANIE PRZEDMIOTU STARTOWEGO
+    // WZNOWIENIE WŁAŚCIWEJ ROZGRYWKI
 
-document.getElementById("losuj-przedmiot-startowy")
-    .addEventListener("click", () => {
+    if (przygodaRozpoczeta) {
 
-        if (losowanieTrwa) {
-            return;
-        }
-
-        if (glosWyposazeniaStartowego) {
-            return;
-        }
-
-        if (wyposazenieStartoweZakonczone) {
-            return;
-        }
-
-        if (
-            indeksWyposazeniaStartowego >=
-            kolejnoscGraczy.length
-        ) {
-            return;
-        }
-
-        losujPrzedmiot(true);
-
-    });
-    
-    // WZNOWIENIE ROZPOCZĘTEJ ROZGRYWKI
-
-    if (wyposazenieStartoweZakonczone) {
+        trybLosowaniaStartowego = false;
 
         pokazEkran("ekran-gry");
 
         wynik.textContent =
             "🟢 NFC aktywne — przyłóż tag.";
+
+        return;
+    }
+
+    // WYPOSAŻENIE ZAKOŃCZONE, PRZYGODA NIEROZPOCZĘTA
+
+    if (wyposazenieStartoweZakonczone) {
+
+        pokazRozpoczeciePrzygody();
+
+        return;
+    }
+
+    // ODZYSKANIE OCZEKUJĄCEGO PRZEDMIOTU
+
+    if (
+        kolejnoscGraczy.length >= 2 &&
+        oczekujacyPrzedmiotStartowy
+    ) {
+
+        losujPrzedmiot(true);
+
+        return;
+    }
+
+    // WZNOWIENIE ROZDAWANIA WYPOSAŻENIA
+
+    if (
+        kolejnoscGraczy.length >= 2 &&
+        indeksWyposazeniaStartowego > 0
+    ) {
+
+        pokazWyposazenieStartowe();
 
         return;
     }
