@@ -1765,7 +1765,6 @@ if (trybPodgladu) {
 
 pokazEkran("ekran-kolejnosci-graczy");
 }
-}
     
     // ZATWIERDZENIE RYCERZY I LOSOWANIE KOLEJNOŚCI
 
