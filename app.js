@@ -1875,9 +1875,13 @@ function odtworzGlosStartowy(
             return;
         }
 
-        zakonczono = true;
+zakonczono = true;
 
-        glosWyposazeniaStartowego = null;
+clearTimeout(limitCzasu);
+
+audio.pause();
+
+glosWyposazeniaStartowego = null;
 
         if (przyciskNarracji) {
             przyciskNarracji.disabled = false;
