@@ -3733,6 +3733,39 @@ const przyciskZetonow =
     document.getElementById("przejdz-do-zetonow-finalu");
 
 przyciskZetonow.disabled = true;
+        
+        // FILM LOSOWANIA SIŁY RYCERZA W FINALE
+
+const adresFilmuRycerza = filmySilyAtaku[silaRycerzaFinal - 1];
+
+video.pause();
+video.onended = null;
+video.onerror = null;
+
+video.src = adresFilmuRycerza;
+video.loop = false;
+video.controls = false;
+video.muted = false;
+video.classList.add("odtwarzanie");
+
+video.onended = () => {
+    video.classList.remove("odtwarzanie");
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    document.getElementById("wynik-finalu").innerHTML =
+        "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
+        "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
+        "<hr>" +
+        "<p>Teraz smok przygotowuje ognisty atak!</p>";
+document.getElementById("losuj-ogien-smoka").style.display = "block";
+};
+
+video.play().catch(error => {
+    console.log("Błąd filmu rycerza w finale:", error);
+});
+    });
 przyciskZetonow.style.opacity = "0.4";
 
 // ODBLOKOWANIE PO ZAKOŃCZENIU NARRACJI
@@ -3770,39 +3803,6 @@ document.getElementById("przejdz-do-zetonow-finalu").style.display = "block";
 
 video.play().catch(error => {
     console.log("Błąd filmu ognia smoka:", error);
-});
-    });
-        
-        // FILM LOSOWANIA SIŁY RYCERZA W FINALE
-
-const adresFilmuRycerza = filmySilyAtaku[silaRycerzaFinal - 1];
-
-video.pause();
-video.onended = null;
-video.onerror = null;
-
-video.src = adresFilmuRycerza;
-video.loop = false;
-video.controls = false;
-video.muted = false;
-video.classList.add("odtwarzanie");
-
-video.onended = () => {
-    video.classList.remove("odtwarzanie");
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-
-    document.getElementById("wynik-finalu").innerHTML =
-        "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
-        "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
-        "<hr>" +
-        "<p>Teraz smok przygotowuje ognisty atak!</p>";
-document.getElementById("losuj-ogien-smoka").style.display = "block";
-};
-
-video.play().catch(error => {
-    console.log("Błąd filmu rycerza w finale:", error);
 });
     });
 
