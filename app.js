@@ -2265,6 +2265,39 @@ document.getElementById("rozpocznij-przygode")
 
     });
 
+// PODGLĄD KOLEJNOŚCI PODCZAS ROZGRYWKI
+
+document.getElementById("sprawdz-kolejnosc-graczy")
+    .addEventListener("click", () => {
+
+        if (
+            !przygodaRozpoczeta ||
+            kolejnoscGraczy.length < 2 ||
+            video.classList.contains("odtwarzanie")
+        ) {
+            return;
+        }
+
+        pokazKolejnoscGraczy(true);
+
+    });
+
+// POWRÓT Z PODGLĄDU KOLEJNOŚCI
+
+document.getElementById("powrot-z-kolejnosci-graczy")
+    .addEventListener("click", () => {
+
+        if (!przygodaRozpoczeta) {
+            return;
+        }
+
+        pokazEkran("ekran-gry");
+
+        wynik.textContent =
+            "🟢 NFC aktywne — przyłóż tag.";
+
+    });
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
