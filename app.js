@@ -880,10 +880,42 @@ function pokazEkran(id) {
 const videoStartowe = document.getElementById("video-startowe");
 const przyciskStart = document.getElementById("przycisk-start");
 
-// Po zakończeniu filmu pokazujemy przycisk START
-videoStartowe.addEventListener("ended", () => {
+// BEZPIECZNE ODBLOKOWANIE EKRANU STARTOWEGO
+
+function odblokujEkranStartowy() {
+
+    clearTimeout(limitFilmuStartowego);
+
+    videoStartowe.pause();
+    videoStartowe.style.display = "none";
+
     przyciskStart.style.display = "block";
-});
+}
+
+// MAKSYMALNY CZAS OCZEKIWANIA NA FILM
+
+const limitFilmuStartowego = setTimeout(
+    odblokujEkranStartowy,
+    30000
+);
+
+// NORMALNE ZAKOŃCZENIE FILMU
+
+videoStartowe.addEventListener(
+    "ended",
+    odblokujEkranStartowy
+);
+
+// AWARYJNE ODBLOKOWANIE STARTU
+
+videoStartowe.addEventListener(
+    "error",
+    odblokujEkranStartowy
+);
+
+if (videoStartowe.error || videoStartowe.ended) {
+    odblokujEkranStartowy();
+}
 
 // Kliknięcie START otwiera menu i uruchamia muzykę
 // START - SPRAWDZENIE PIERWSZEGO URUCHOMIENIA
