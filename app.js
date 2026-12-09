@@ -2256,6 +2256,52 @@ function pokazRozpoczeciePrzygody() {
     odtworzNarracjePrzygody();
 }
 
+// ROZPOCZĘCIE WŁAŚCIWEJ PRZYGODY
+
+document.getElementById("rozpocznij-przygode")
+    .addEventListener("click", () => {
+
+        if (
+            !wyposazenieStartoweZakonczone ||
+            przygodaRozpoczeta ||
+            glosWyposazeniaStartowego
+        ) {
+            return;
+        }
+
+        // ZAPIS ROZPOCZĘCIA PRZYGODY
+
+        przygodaRozpoczeta = true;
+
+        try {
+
+            zapiszStanGraczy();
+
+        } catch (error) {
+
+            przygodaRozpoczeta = false;
+
+            console.log(
+                "Błąd zapisu rozpoczęcia przygody:",
+                error
+            );
+
+            alert(
+                "Nie udało się zapisać stanu gry. Spróbuj ponownie."
+            );
+
+            return;
+        }
+
+        trybLosowaniaStartowego = false;
+
+        pokazEkran("ekran-gry");
+
+        wynik.textContent =
+            "🟢 NFC aktywne — przyłóż tag.";
+
+    });
+
    // PRZEJŚCIE DO ROZPOCZĘCIA ROZGRYWKI
 
 function przejdzDoRozpoczeciaGry() {
