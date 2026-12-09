@@ -2343,15 +2343,18 @@ function przejdzDoRozpoczeciaGry() {
 
     // WZNOWIENIE ROZDAWANIA WYPOSAŻENIA
 
-    if (
-        kolejnoscGraczy.length >= 2 &&
-        indeksWyposazeniaStartowego > 0
-    ) {
+if (
+    kolejnoscGraczy.length >= 2 &&
+    (
+        indeksWyposazeniaStartowego > 0 ||
+        narracjaStartowaOdtworzona
+    )
+) {
 
-        pokazWyposazenieStartowe();
+    pokazWyposazenieStartowe();
 
-        return;
-    }
+    return;
+}
 
     // ODZYSKANIE WYLOSOWANEJ KOLEJNOŚCI
 
