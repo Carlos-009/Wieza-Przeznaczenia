@@ -596,9 +596,13 @@ const audioPrzedmiotu = dzwiekPrzedmiotu;
 
 function odblokujOdbior() {
 
+    clearTimeout(limitNarracjiPrzedmiotu);
+
     if (dzwiekPrzedmiotu !== audioPrzedmiotu) {
         return;
     }
+
+    audioPrzedmiotu.pause();
 
     przyciskDostepny.disabled = false;
 }
