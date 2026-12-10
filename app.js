@@ -1272,7 +1272,18 @@ audio.pause();
 glosNFC = null;
         poZakonczeniu(sukces);
     }
+// AWARYJNY LIMIT CZASU NARRACJI NFC
 
+const limitCzasu = setTimeout(() => {
+
+    console.log(
+        "Przekroczono czas narracji NFC:", plik
+    );
+
+    zakonczNarracje(false);
+
+}, 30000);
+    
     audio.onended = () => zakonczNarracje(true);
 
     audio.onerror = () => zakonczNarracje(false);
