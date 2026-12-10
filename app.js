@@ -3451,28 +3451,50 @@ document.querySelector("#ekran-eliksiru h2").style.display = "none";
 const glosEliksiru = new Audio(
     adresDzwieku("final_eliksir_glos.mp3")
 );
+        
 // BLOKADA FILMU DO ZAKOŃCZENIA NARRACJI
+
 const przyciskZakonczeniaEliksiru =
     document.getElementById("zakonczenie-gry-eliksir");
 
 przyciskZakonczeniaEliksiru.disabled = true;
 przyciskZakonczeniaEliksiru.style.opacity = "0.4";
 
-glosEliksiru.onended = () => {
-    przyciskZakonczeniaEliksiru.disabled = false;
-    przyciskZakonczeniaEliksiru.style.opacity = "1";
-};
+let narracjaEliksiruZakonczona = false;
 
-glosEliksiru.onerror = () => {
+function odblokujZakonczenieEliksiru() {
+
+    if (narracjaEliksiruZakonczona) {
+        return;
+    }
+
+    narracjaEliksiruZakonczona = true;
+
+    clearTimeout(limitGlosuEliksiru);
+
+    glosEliksiru.pause();
+
     przyciskZakonczeniaEliksiru.disabled = false;
     przyciskZakonczeniaEliksiru.style.opacity = "1";
-};
+}
+
+// AWARYJNY LIMIT NARRACJI ELIKSIRU
+
+const limitGlosuEliksiru = setTimeout(
+    odblokujZakonczenieEliksiru,
+    30000
+);
+
+glosEliksiru.onended = odblokujZakonczenieEliksiru;
+
+glosEliksiru.onerror = odblokujZakonczenieEliksiru;
+
 glosEliksiru.play().catch(error => {
+
     console.log("Błąd głosu eliksiru:", error);
 
-    // Odblokowanie zakończenia, gdy głos nie wystartuje
-    przyciskZakonczeniaEliksiru.disabled = false;
-    przyciskZakonczeniaEliksiru.style.opacity = "1";
+    odblokujZakonczenieEliksiru();
+
 });
         // POKAZANIE PRZYCISKU FILMOWEGO ZAKOŃCZENIA
 
