@@ -606,7 +606,17 @@ function odblokujOdbior() {
 
     przyciskDostepny.disabled = false;
 }
+// AWARYJNY LIMIT NARRACJI PRZEDMIOTU
 
+const limitNarracjiPrzedmiotu = setTimeout(() => {
+
+    console.log(
+        "Przekroczono czas narracji przedmiotu."
+    );
+
+    odblokujOdbior();
+
+}, 30000);
 audioPrzedmiotu.onended = odblokujOdbior;
 
 audioPrzedmiotu.onerror = odblokujOdbior;
