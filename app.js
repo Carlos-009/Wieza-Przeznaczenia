@@ -1263,9 +1263,13 @@ function odtworzGlosNFC(plik, poZakonczeniu = () => {}) {
             return;
         }
 
-        zakonczono = true;
-        glosNFC = null;
+         zakonczono = true;
 
+clearTimeout(limitCzasu);
+
+audio.pause();
+
+glosNFC = null;
         poZakonczeniu(sukces);
     }
 
