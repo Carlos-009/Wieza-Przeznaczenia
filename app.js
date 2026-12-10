@@ -4038,37 +4038,64 @@ const glosWynikuFinalu = new Audio(
     adresDzwieku(nazwaGlosuFinalu)
 );
 
-// BLOKADA POWROTU PO PRZEGRANYM FINALE
-if (punktySmokaFinal === 2) {
+// BLOKADA PRZYCISKÓW PODCZAS NARRACJI WYNIKU
 
-    const przyciskPoPrzegranej =
-        document.getElementById("zakoncz-przegrana-finalu");
+const przyciskiWyniku = [
+    "zakoncz-przegrana-finalu",
+    "nastepna-runda-finalu",
+    "zakonczenie-gry-finalu",
+    "powrot-finalu"
+].map(id => document.getElementById(id))
+ .filter(el =>
+     el &&
+     !el.disabled &&
+     el.style.display !== "none"
+ );
 
-    przyciskPoPrzegranej.disabled = true;
-    przyciskPoPrzegranej.style.opacity = "0.4";
+przyciskiWyniku.forEach(el => {
+    el.disabled = true;
+    el.style.opacity = "0.4";
+});
 
-    // ODBLOKOWANIE PO ZAKOŃCZENIU GŁOSU
-    function odblokujPowrot() {
-        przyciskPoPrzegranej.disabled = false;
-        przyciskPoPrzegranej.style.opacity = "1";
+let narracjaWynikuZakonczona = false;
+
+function odblokujWynikFinalu() {
+
+    if (narracjaWynikuZakonczona) {
+        return;
     }
 
-    glosWynikuFinalu.onended = odblokujPowrot;
-    glosWynikuFinalu.onerror = odblokujPowrot;
+    narracjaWynikuZakonczona = true;
+
+    clearTimeout(limitGlosuFinalu);
+
+    glosWynikuFinalu.pause();
+
+    przyciskiWyniku.forEach(el => {
+        el.disabled = false;
+        el.style.opacity = "1";
+    });
 }
 
+// AWARYJNY LIMIT NARRACJI FINAŁU
+
+const limitGlosuFinalu = setTimeout(
+    odblokujWynikFinalu,
+    30000
+);
+
+glosWynikuFinalu.onended = odblokujWynikFinalu;
+
+glosWynikuFinalu.onerror = odblokujWynikFinalu;
+
 glosWynikuFinalu.play().catch(error => {
+
     console.log("Błąd głosu wyniku finału:", error);
 
-    // ODBLOKOWANIE W RAZIE BŁĘDU
-    if (punktySmokaFinal === 2) {
-        const przyciskPoPrzegranej =
-            document.getElementById("zakoncz-przegrana-finalu");
+    odblokujWynikFinalu();
 
-        przyciskPoPrzegranej.disabled = false;
-        przyciskPoPrzegranej.style.opacity = "1";
-    }
 });
+
     });
 
 // POWRÓT Z WYBORU ŻETONÓW FINAŁU
