@@ -884,11 +884,31 @@ function losujPrzedmiot(startowe = false) {
 
     if (trybLosowaniaStartowego) {
 
-        oczekujacyPrzedmiotStartowy =
-            wynikLosowania.id;
+    oczekujacyPrzedmiotStartowy =
+        wynikLosowania.id;
+
+    try {
 
         zapiszStanGraczy();
+
+    } catch (error) {
+
+        oczekujacyPrzedmiotStartowy = null;
+
+        console.log(
+            "Błąd zapisu losowania startowego:",
+            error
+        );
+
+        alert(
+            "Nie udało się zapisać wyniku losowania. " +
+            "Nie pobieraj przedmiotu z banku. " +
+            "Spróbuj ponownie."
+        );
+
+        return;
     }
+}
 
     // ROZPOCZĘCIE ANIMACJI
 
