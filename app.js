@@ -701,16 +701,29 @@ function zakonczFilmCzarownicy() {
             });
         }
     };
+}
 
-    video.onerror = () => {
-        nazwaCzarownicy.textContent = "Nie udało się odtworzyć filmu.";
-        video.classList.remove("odtwarzanie");
-    };
+// AWARYJNY LIMIT FILMU CZAROWNICY
 
-    video.play().catch(error => {
-        console.log("Błąd odtwarzania filmu czarownicy:", error);
-        nazwaCzarownicy.textContent = "Nie udało się uruchomić filmu.";
-    });
+const limitFilmuCzarownicy = setTimeout(() => {
+
+    console.log("Przekroczono czas filmu czarownicy.");
+
+    zakonczFilmCzarownicy();
+
+}, 30000);
+
+video.onended = zakonczFilmCzarownicy;
+
+video.onerror = zakonczFilmCzarownicy;
+
+video.play().catch(error => {
+
+    console.log("Błąd odtwarzania filmu czarownicy:", error);
+
+    zakonczFilmCzarownicy();
+
+});
 }
 
 przyciskPowrotCzarownicy.addEventListener("click", () => {
