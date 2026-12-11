@@ -3564,17 +3564,42 @@ przyciskSmoka.disabled = true;
 przyciskSmoka.style.opacity = "0.4";
 
 // ODBLOKOWANIE PO ZAKOŃCZENIU NARRACJI
+
+let narracjaRundyZakonczona = false;
+
 function odblokujSmoka() {
+
+    if (narracjaRundyZakonczona) {
+        return;
+    }
+
+    narracjaRundyZakonczona = true;
+
+    clearTimeout(limitGlosuRundy);
+
+    glosNastepnejRundy.pause();
+
     przyciskSmoka.disabled = false;
     przyciskSmoka.style.opacity = "1";
 }
 
+// AWARYJNY LIMIT NARRACJI NASTĘPNEJ RUNDY
+
+const limitGlosuRundy = setTimeout(
+    odblokujSmoka,
+    30000
+);
+
 glosNastepnejRundy.onended = odblokujSmoka;
+
 glosNastepnejRundy.onerror = odblokujSmoka;
 
 glosNastepnejRundy.play().catch(error => {
+
     console.log("Błąd głosu następnej rundy:", error);
+
     odblokujSmoka();
+
 });
         numerRundyFinal++;
 
