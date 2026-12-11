@@ -1009,74 +1009,136 @@ muzykaMenu.play().catch(error => {
 }
 
 function odtworzFilm(adres, typ, wyciszony = false) {
+
     zatrzymajVideo();
 
+    let filmZakonczony = false;
+    let ostatniCzasFilmu = 0;
+    let ostatniPostep = Date.now();
+
+    const czyZakonczenie =
+        typ === "zakonczenie-smok" ||
+        typ === "zakonczenie-eliksir";
+
+    // BEZPIECZNE ZAKOŃCZENIE FILMU
+
+    function zakonczFilm(awaria = false) {
+
+        if (filmZakonczony) {
+            return;
+        }
+
+        filmZakonczony = true;
+
+        clearInterval(kontrolaFilmu);
+
+        if (video.onended !== koniecFilmu) {
+            return;
+        }
+
+        zatrzymajVideo();
+
+        if (awaria) {
+            console.log("Awaria odtwarzania filmu:", adres);
+        }
+
+        // POWRÓT DO MENU PO ZAKOŃCZENIU GRY LUB INTRO
+
+        if (czyZakonczenie || typ === "intro") {
+
+            pokazEkran("menu");
+
+            muzykaMenu.volume =
+                czyZakonczenie ? 0.35 : 0.15;
+
+            if (czyZakonczenie) {
+                muzykaMenu.currentTime = 0;
+            }
+
+            muzykaMenu.play().catch(error => {
+                console.log("Błąd muzyki menu:", error);
+            });
+
+            if (awaria) {
+
+                if (czyZakonczenie) {
+                    alert(
+                        "Nie udało się odtworzyć filmu końcowego. Zwycięstwo rycerza zostało zachowane!"
+                    );
+                } else {
+                    alert(
+                        "Nie udało się odtworzyć filmu intro."
+                    );
+                }
+            }
+
+        } else {
+
+            // POWRÓT DO SKANOWANIA NFC
+
+            pokazEkran("ekran-gry");
+
+            wynik.textContent = awaria
+                ? "⚠️ Film niedostępny. Możesz kontynuować grę."
+                : "🟢 Przyłóż kolejny tag NFC";
+        }
+    }
+
+    function koniecFilmu() {
+        zakonczFilm(false);
+    }
+
+    // KONTROLA POSTĘPU ODTWARZANIA
+
+    const kontrolaFilmu = setInterval(() => {
+
+        if (video.onended !== koniecFilmu) {
+            clearInterval(kontrolaFilmu);
+            return;
+        }
+
+        if (video.currentTime !== ostatniCzasFilmu) {
+
+            ostatniCzasFilmu = video.currentTime;
+            ostatniPostep = Date.now();
+        }
+
+        if (Date.now() - ostatniPostep >= 30000) {
+
+            console.log(
+                "Brak postępu odtwarzania przez 30 sekund."
+            );
+
+            zakonczFilm(true);
+        }
+
+    }, 1000);
+
+    // PRZYGOTOWANIE FILMU
+
+    video.onended = koniecFilmu;
+
+    video.onerror = () => {
+        zakonczFilm(true);
+    };
+
     video.src = adres;
+    video.loop = false;
     video.muted = wyciszony;
     video.controls = true;
+
     video.classList.add("odtwarzanie");
 
     if (wyciszony) {
         wlaczDzwiek.style.display = "block";
     }
 
-    video.onended = () => {
-        zatrzymajVideo();
+    video.play().catch(error => {
 
-        // ZAKOŃCZENIE GRY PO POKONANIU SMOKA
+        console.log("Błąd uruchomienia filmu:", error);
 
-if (typ === "zakonczenie-smok" || typ === "zakonczenie-eliksir") {
-
-    pokazEkran("menu");
-
-    // PRZYWRÓCENIE MUZYKI MENU PO ZAKOŃCZENIU GRY
-
-    muzykaMenu.volume = 0.35;
-    muzykaMenu.currentTime = 0;
-
-    muzykaMenu.play().catch(error => {
-        console.log("Nie udało się uruchomić muzyki menu:", error);
-    });
-
-    return;
-}
-        
-        if (typ === "intro") {
-            pokazEkran("menu");
-            // Wznowienie muzyki po zakończeniu Intro
-            muzykaMenu.volume = 0.15;
-            muzykaMenu.play().catch(error => {
-    console.log("Nie udało się wznowić muzyki:", error);
-});
-        } else {
-            pokazEkran("ekran-gry");
-            wynik.textContent = "🟢 Przyłóż kolejny tag NFC";
-        }
-    };
-
-    video.onerror = () => {
-        zatrzymajVideo();
-
-        if (typ === "intro") {
-            pokazEkran("menu");
-            // Przywrócenie muzyki, gdy Intro się nie załaduje
-muzykaMenu.play().catch(error => {
-    console.log("Nie udało się wznowić muzyki:", error);
-});
-            alert("Nie udało się odtworzyć filmu intro.");
-        } else {
-            wynik.textContent = "Nie udało się odtworzyć filmu.";
-        }
-    };
-
-    video.play().catch(() => {
-        if (wyciszony) {
-            wynik.textContent =
-                "Dotknij ekranu, aby rozpocząć intro.";
-            pokazEkran("menu");
-        } else {
-            wynik.textContent =
-                "Dotknij filmu, aby rozpocząć odtwarzanie.";
+        if (error.name !== "NotAllowedError") {
+            zakonczFilm(true);
         }
     });
 }
