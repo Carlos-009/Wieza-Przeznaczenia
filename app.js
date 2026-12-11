@@ -3823,22 +3823,60 @@ document.getElementById("losuj-sile-rycerza-final")
 
         silaRycerzaFinal = Math.floor(Math.random() * 5) + 1;
 
-        document.getElementById("losuj-sile-rycerza-final").style.display = "none";
+        document.getElementById("losuj-sile-rycerza-final")
+            .style.display = "none";
 
         document.getElementById("wynik-finalu").innerHTML =
             "<h2>⚔️ RYCERZ LOSUJE SIŁĘ!</h2>" +
             "<p>Trwa losowanie siły rycerza...</p>";
 
         console.log("Wylosowana siła rycerza:", silaRycerzaFinal);
-    
-        // LOSOWANIE OGNIA SMOKA W FINALE
+
+        const adresFilmuRycerza =
+            filmySilyAtaku[silaRycerzaFinal - 1];
+
+        video.pause();
+        video.onended = null;
+        video.onerror = null;
+
+        video.src = adresFilmuRycerza;
+        video.loop = false;
+        video.controls = false;
+        video.muted = false;
+        video.classList.add("odtwarzanie");
+
+        video.onended = () => {
+
+            video.classList.remove("odtwarzanie");
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
+
+            document.getElementById("wynik-finalu").innerHTML =
+                "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
+                "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
+                "<hr>" +
+                "<p>Teraz smok przygotowuje ognisty atak!</p>";
+
+            document.getElementById("losuj-ogien-smoka")
+                .style.display = "block";
+        };
+
+        video.play().catch(error => {
+            console.log("Błąd filmu rycerza w finale:", error);
+        });
+
+    });
+
+// LOSOWANIE OGNIA SMOKA W FINALE
 
 document.getElementById("losuj-ogien-smoka")
     .addEventListener("click", () => {
 
         ogienSmoka = Math.floor(Math.random() * 3);
 
-        document.getElementById("losuj-ogien-smoka").style.display = "none";
+        document.getElementById("losuj-ogien-smoka")
+            .style.display = "none";
 
         document.getElementById("wynik-finalu").innerHTML =
             "<h2>🔥 SMOK ZIEJE OGNIEM!</h2>" +
@@ -3846,133 +3884,97 @@ document.getElementById("losuj-ogien-smoka")
 
         console.log("Wylosowana siła ognia:", ogienSmoka);
 
-        // ODTWARZANIE FILMU OGNIA SMOKA
+        const adresFilmuOgnia =
+            filmyOgniaSmoka[ogienSmoka];
 
-const adresFilmuOgnia = filmyOgniaSmoka[ogienSmoka];
+        video.pause();
+        video.onended = null;
+        video.onerror = null;
 
-video.pause();
-video.onended = null;
-video.onerror = null;
+        video.src = adresFilmuOgnia;
+        video.loop = false;
+        video.controls = false;
+        video.muted = false;
+        video.classList.add("odtwarzanie");
 
-video.src = adresFilmuOgnia;
-video.loop = false;
-video.controls = false;
-video.muted = false;
-video.classList.add("odtwarzanie");
+        video.onended = () => {
 
-video.onended = () => {
-    video.classList.remove("odtwarzanie");
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    
-// ZABAWNY KOMENTARZ PO FILMIE OGNIA SMOKA
+            video.classList.remove("odtwarzanie");
+            video.pause();
+            video.removeAttribute("src");
+            video.load();
 
-const glosOgnia = new Audio(
-    adresDzwieku("final_ogien" + ogienSmoka + ".mp3")
-);
+            // NARRACJA OGNIA SMOKA
 
-// BLOKADA PRZEJŚCIA DO ŻETONÓW
-const przyciskZetonow =
-    document.getElementById("przejdz-do-zetonow-finalu");
+            const glosOgnia = new Audio(
+                adresDzwieku("final_ogien" + ogienSmoka + ".mp3")
+            );
 
-przyciskZetonow.disabled = true;
-        
-        // FILM LOSOWANIA SIŁY RYCERZA W FINALE
+            const przyciskZetonow =
+                document.getElementById("przejdz-do-zetonow-finalu");
 
-const adresFilmuRycerza = filmySilyAtaku[silaRycerzaFinal - 1];
+            przyciskZetonow.disabled = true;
+            przyciskZetonow.style.opacity = "0.4";
 
-video.pause();
-video.onended = null;
-video.onerror = null;
+            let narracjaOgniaZakonczona = false;
 
-video.src = adresFilmuRycerza;
-video.loop = false;
-video.controls = false;
-video.muted = false;
-video.classList.add("odtwarzanie");
+            function odblokujZetony() {
 
-video.onended = () => {
-    video.classList.remove("odtwarzanie");
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+                if (narracjaOgniaZakonczona) {
+                    return;
+                }
 
-    document.getElementById("wynik-finalu").innerHTML =
-        "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
-        "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
-        "<hr>" +
-        "<p>Teraz smok przygotowuje ognisty atak!</p>";
-document.getElementById("losuj-ogien-smoka").style.display = "block";
-};
+                narracjaOgniaZakonczona = true;
 
-video.play().catch(error => {
-    console.log("Błąd filmu rycerza w finale:", error);
-});
-    });
-przyciskZetonow.style.opacity = "0.4";
+                clearTimeout(limitGlosuOgnia);
 
-// ODBLOKOWANIE PO ZAKOŃCZENIU NARRACJI
+                glosOgnia.pause();
 
-let narracjaOgniaZakonczona = false;
+                przyciskZetonow.disabled = false;
+                przyciskZetonow.style.opacity = "1";
+            }
 
-function odblokujZetony() {
+            // AWARYJNY LIMIT NARRACJI OGNIA SMOKA
 
-    if (narracjaOgniaZakonczona) {
-        return;
-    }
+            const limitGlosuOgnia = setTimeout(
+                odblokujZetony,
+                30000
+            );
 
-    narracjaOgniaZakonczona = true;
+            glosOgnia.onended = odblokujZetony;
+            glosOgnia.onerror = odblokujZetony;
 
-    clearTimeout(limitGlosuOgnia);
+            glosOgnia.play().catch(error => {
+                console.log("Błąd głosu ognia smoka:", error);
+                odblokujZetony();
+            });
 
-    glosOgnia.pause();
+            let opisOgnia = "";
 
-    przyciskZetonow.disabled = false;
-    przyciskZetonow.style.opacity = "1";
-}
+            if (ogienSmoka === 0) {
+                opisOgnia = "🛡️ Rycerz uniknął ognia!";
+            } else if (ogienSmoka === 1) {
+                opisOgnia = "🔥 Rycerz został lekko osmalony!";
+            } else {
+                opisOgnia = "🔥🔥 Rycerz otrzymał potężny podmuch ognia!";
+            }
 
-// AWARYJNY LIMIT NARRACJI OGNIA SMOKA
+            document.getElementById("wynik-finalu").innerHTML =
+                "<h2>🐉 SIŁA SMOKA: " + silaSmoka + "</h2>" +
+                "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
+                "<h2>🔥 SIŁA OGNIA: " + ogienSmoka + "</h2>" +
+                "<p>" + opisOgnia + "</p>" +
+                "<hr>" +
+                "<p>Teraz czas na wybór żetonów rycerza!</p>";
 
-const limitGlosuOgnia = setTimeout(
-    odblokujZetony,
-    30000
-);
+            przyciskZetonow.style.display = "block";
 
-glosOgnia.onended = odblokujZetony;
+        };
 
-glosOgnia.onerror = odblokujZetony;
+        video.play().catch(error => {
+            console.log("Błąd filmu ognia smoka:", error);
+        });
 
-glosOgnia.play().catch(error => {
-
-    console.log("Błąd głosu ognia smoka:", error);
-
-    odblokujZetony();
-
-});
-    let opisOgnia = "";
-
-    if (ogienSmoka === 0) {
-        opisOgnia = "🛡️ Rycerz uniknął ognia!";
-    } else if (ogienSmoka === 1) {
-        opisOgnia = "🔥 Rycerz został lekko osmalony!";
-    } else {
-        opisOgnia = "🔥🔥 Rycerz otrzymał potężny podmuch ognia!";
-    }
-
-    document.getElementById("wynik-finalu").innerHTML =
-        "<h2>🐉 SIŁA SMOKA: " + silaSmoka + "</h2>" +
-        "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
-        "<h2>🔥 SIŁA OGNIA: " + ogienSmoka + "</h2>" +
-        "<p>" + opisOgnia + "</p>" +
-        "<hr>" +
-        "<p>Teraz czas na wybór żetonów rycerza!</p>";
-document.getElementById("przejdz-do-zetonow-finalu").style.display = "block";
-};
-
-video.play().catch(error => {
-    console.log("Błąd filmu ognia smoka:", error);
-});
     });
 
 // PRZEJŚCIE DO WYBORU ŻETONÓW W FINALE
