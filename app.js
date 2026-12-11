@@ -3048,17 +3048,29 @@ document.getElementById("powrot-pojedynku").style.display = "none";
         rozpocznijWyborZetonow();
     }, 1500);
         }
-    };
+}
 
-    video.onerror = () => {
-        video.classList.remove("odtwarzanie");
-        document.getElementById("wynik-pojedynku").textContent =
-            "Nie udało się odtworzyć filmu.";
-    };
+// AWARYJNY LIMIT FILMU POJEDYNKU
 
-    video.play().catch(error => {
-        console.log("Błąd filmu siły ataku:", error);
-    });
+const limitFilmuPojedynku = setTimeout(() => {
+
+    console.log("Przekroczono czas filmu pojedynku.");
+
+    zakonczFilmPojedynku();
+
+}, 30000);
+
+video.onended = zakonczFilmPojedynku;
+
+video.onerror = zakonczFilmPojedynku;
+
+video.play().catch(error => {
+
+    console.log("Błąd filmu siły ataku:", error);
+
+    zakonczFilmPojedynku();
+
+});
 }
 // WYBÓR RODZAJU WALKI
 
