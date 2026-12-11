@@ -650,11 +650,26 @@ video.loop = false;
     video.muted = false;
     video.classList.add("odtwarzanie");
 
-    video.onended = () => {
-        video.classList.remove("odtwarzanie");
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
+    // BEZPIECZNE ZAKOŃCZENIE FILMU CZAROWNICY
+
+let filmCzarownicyZakonczony = false;
+
+function zakonczFilmCzarownicy() {
+
+    if (filmCzarownicyZakonczony) {
+        return;
+    }
+
+    filmCzarownicyZakonczony = true;
+
+    clearTimeout(limitFilmuCzarownicy);
+
+    if (video.onended !== zakonczFilmCzarownicy) {
+        return;
+    }
+
+    zatrzymajVideo();
+    
    void panelCzarownicy.offsetWidth;
         panelCzarownicy.classList.add("magiczne-wejscie");
         const sukces = Math.random() < 0.2;
