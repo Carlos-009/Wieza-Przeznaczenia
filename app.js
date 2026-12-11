@@ -2081,6 +2081,26 @@ document.getElementById("rozpocznij-wyposazenie")
 
     });
 
+// LOSOWANIE PRZEDMIOTU STARTOWEGO
+
+document.getElementById("losuj-przedmiot-startowy")
+    .addEventListener("click", () => {
+
+        if (
+            losowanieTrwa ||
+            glosWyposazeniaStartowego ||
+            wyposazenieStartoweZakonczone ||
+            przygodaRozpoczeta ||
+            kolejnoscGraczy.length < 2 ||
+            indeksWyposazeniaStartowego >= kolejnoscGraczy.length
+        ) {
+            return;
+        }
+
+        losujPrzedmiot(true);
+
+    });
+
 // BEZPIECZNY ODBIÓR PRZEDMIOTU STARTOWEGO
 
 function odbierzPrzedmiotStartowy() {
