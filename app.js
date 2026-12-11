@@ -410,11 +410,15 @@ function resetujGre(automatyczny = false) {
         }
     }
 
-    // RESET CYFROWEGO BANKU PRZEDMIOTÓW
+// USUNIĘCIE NIEDOKOŃCZONEJ TRANSAKCJI
 
-    bankPrzedmiotow = { ...bankPoczatkowy };
-    zapiszBank();
-// RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
+localStorage.removeItem("wieza_transakcja_startowa");
+
+// RESET CYFROWEGO BANKU PRZEDMIOTÓW
+
+bankPrzedmiotow = { ...bankPoczatkowy };
+zapiszBank();
+    
 // RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
 
 wybraniRycerze = [];
