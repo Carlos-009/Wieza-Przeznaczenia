@@ -4042,11 +4042,29 @@ function zakonczFilmOgnia() {
 
             przyciskZetonow.style.display = "block";
 
-        };
+        }
 
-        video.play().catch(error => {
-            console.log("Błąd filmu ognia smoka:", error);
-        });
+// AWARYJNY LIMIT FILMU OGNIA SMOKA
+
+const limitFilmuOgnia = setTimeout(() => {
+
+    console.log("Przekroczono czas filmu ognia smoka.");
+
+    zakonczFilmOgnia();
+
+}, 30000);
+
+video.onended = zakonczFilmOgnia;
+
+video.onerror = zakonczFilmOgnia;
+
+video.play().catch(error => {
+
+    console.log("Błąd filmu ognia smoka:", error);
+
+    zakonczFilmOgnia();
+
+});
 
     });
 
