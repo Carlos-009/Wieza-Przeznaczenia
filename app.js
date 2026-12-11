@@ -976,11 +976,24 @@ przyciskStart.addEventListener("click", () => {
 });
 
 function zatrzymajVideo() {
+
+    // USUNIĘCIE ZDARZEŃ POPRZEDNIEGO FILMU
+
+    video.onended = null;
+    video.onerror = null;
+
+    // ZATRZYMANIE I WYCZYSZCZENIE FILMU
+
     video.pause();
+
     video.classList.remove("odtwarzanie");
+
     video.removeAttribute("src");
+
     video.load();
+
     video.muted = false;
+
     wlaczDzwiek.style.display = "none";
 }
 
