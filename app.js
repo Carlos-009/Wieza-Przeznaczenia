@@ -3819,20 +3819,57 @@ video.controls = false;
 video.muted = false;
 video.classList.add("odtwarzanie");
 
-video.onended = () => {
-    video.classList.remove("odtwarzanie");
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
+// BEZPIECZNE ZAKOŃCZENIE FILMU SMOKA
+
+let filmSmokaZakonczony = false;
+
+function zakonczFilmSmoka() {
+
+    if (filmSmokaZakonczony) {
+        return;
+    }
+
+    filmSmokaZakonczony = true;
+
+    clearTimeout(limitFilmuSmoka);
+
+    if (video.onended !== zakonczFilmSmoka) {
+        return;
+    }
+
+    video.onended = null;
+    video.onerror = null;
+
+    zatrzymajVideo();
 
     document.getElementById("wynik-finalu").innerHTML =
         "<h2>🐉 SIŁA SMOKA: " + silaSmoka + "</h2>" +
         "<p>Teraz kolej na rycerza!</p>";
-document.getElementById("losuj-sile-rycerza-final").style.display = "block";
-};
+
+    document.getElementById("losuj-sile-rycerza-final")
+        .style.display = "block";
+}
+
+// AWARYJNY LIMIT FILMU SMOKA
+
+const limitFilmuSmoka = setTimeout(() => {
+
+    console.log("Przekroczono czas filmu smoka.");
+
+    zakonczFilmSmoka();
+
+}, 30000);
+
+video.onended = zakonczFilmSmoka;
+
+video.onerror = zakonczFilmSmoka;
 
 video.play().catch(error => {
+
     console.log("Błąd filmu smoka:", error);
+
+    zakonczFilmSmoka();
+
 });
     });
 
