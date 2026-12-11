@@ -2067,8 +2067,29 @@ document.getElementById("losuj-kolejnosc-graczy")
         }
 
         wylosujKolejnoscGraczy();
-        zapiszStanGraczy();
-        pokazKolejnoscGraczy();
+
+try {
+
+    zapiszStanGraczy();
+
+} catch (error) {
+
+    kolejnoscGraczy = [];
+
+    console.log(
+        "Błąd zapisu kolejności rycerzy:",
+        error
+    );
+
+    alert(
+        "Nie udało się zapisać kolejności rycerzy. " +
+        "Spróbuj ponownie."
+    );
+
+    return;
+}
+
+pokazKolejnoscGraczy();
 
     });
 
