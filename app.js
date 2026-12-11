@@ -3954,12 +3954,28 @@ document.getElementById("losuj-ogien-smoka")
         video.muted = false;
         video.classList.add("odtwarzanie");
 
-        video.onended = () => {
+        // BEZPIECZNE ZAKOŃCZENIE FILMU OGNIA
 
-            video.classList.remove("odtwarzanie");
-            video.pause();
-            video.removeAttribute("src");
-            video.load();
+let filmOgniaZakonczony = false;
+
+function zakonczFilmOgnia() {
+
+    if (filmOgniaZakonczony) {
+        return;
+    }
+
+    filmOgniaZakonczony = true;
+
+    clearTimeout(limitFilmuOgnia);
+
+    if (video.onended !== zakonczFilmOgnia) {
+        return;
+    }
+
+    video.onended = null;
+    video.onerror = null;
+
+    zatrzymajVideo();
 
             // NARRACJA OGNIA SMOKA
 
