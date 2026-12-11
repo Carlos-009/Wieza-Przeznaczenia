@@ -3913,17 +3913,42 @@ video.play().catch(error => {
 przyciskZetonow.style.opacity = "0.4";
 
 // ODBLOKOWANIE PO ZAKOŃCZENIU NARRACJI
+
+let narracjaOgniaZakonczona = false;
+
 function odblokujZetony() {
+
+    if (narracjaOgniaZakonczona) {
+        return;
+    }
+
+    narracjaOgniaZakonczona = true;
+
+    clearTimeout(limitGlosuOgnia);
+
+    glosOgnia.pause();
+
     przyciskZetonow.disabled = false;
     przyciskZetonow.style.opacity = "1";
 }
 
+// AWARYJNY LIMIT NARRACJI OGNIA SMOKA
+
+const limitGlosuOgnia = setTimeout(
+    odblokujZetony,
+    30000
+);
+
 glosOgnia.onended = odblokujZetony;
+
 glosOgnia.onerror = odblokujZetony;
 
 glosOgnia.play().catch(error => {
+
     console.log("Błąd głosu ognia smoka:", error);
+
     odblokujZetony();
+
 });
     let opisOgnia = "";
 
