@@ -1208,7 +1208,21 @@ wlaczDzwiek.addEventListener("click", () => {
 // MENU
 
 document.getElementById("rozpocznij").addEventListener("click", () => {
+   
+    // BLOKADA GRY PRZY USZKODZONYM ZAPISIE
 
+    if (bladOdzyskiwaniaTransakcji) {
+
+        alert(
+            "Nie udało się odzyskać zapisanego stanu gry. " +
+            "Uruchom ponownie aplikację. " +
+            "Jeśli problem nadal występuje, " +
+            "zresetuj grę w ustawieniach."
+        );
+
+        return;
+    }
+    
     // BLOKADA ROZPOCZĘCIA ZAKOŃCZONEJ GRY
 
 // NOWA GRA PO ZAKOŃCZONEJ ROZGRYWCE
