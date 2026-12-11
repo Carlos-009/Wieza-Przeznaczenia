@@ -590,6 +590,10 @@ aktualizujWyborRycerzy();
     document.getElementById("wynik-finalu").textContent =
         "Wybierz kolor swojego rycerza.";
 
+    // USUNIĘCIE BLOKADY PO PRAWIDŁOWYM RESECIE
+
+bladOdzyskiwaniaTransakcji = false;
+    
     // KOMUNIKAT TYLKO PRZY RĘCZNYM RESETOWANIU
 
     if (!automatyczny) {
