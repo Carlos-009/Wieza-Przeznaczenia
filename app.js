@@ -108,7 +108,21 @@ function odzyskajTransakcjeStartowa() {
 
 // ODZYSKANIE TRANSAKCJI PRZED ODCZYTEM BANKU
 
-odzyskajTransakcjeStartowa();
+let bladOdzyskiwaniaTransakcji = false;
+
+try {
+
+    odzyskajTransakcjeStartowa();
+
+} catch (error) {
+
+    bladOdzyskiwaniaTransakcji = true;
+
+    console.log(
+        "Błąd odzyskiwania transakcji startowej:",
+        error
+    );
+}
 
 let bankPrzedmiotow = { ...bankPoczatkowy };
 
