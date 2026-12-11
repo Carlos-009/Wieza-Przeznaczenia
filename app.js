@@ -2978,12 +2978,31 @@ function losujSileAtaku(numerRycerza) {
     video.muted = false;
     video.classList.add("odtwarzanie");
     document.getElementById("powrot-pojedynku").style.display = "none";
-    video.onended = () => {
-document.getElementById("powrot-pojedynku").style.display = "block";
-        video.classList.remove("odtwarzanie");
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
+    // BEZPIECZNE ZAKOŃCZENIE FILMU POJEDYNKU
+
+let filmPojedynkuZakonczony = false;
+
+function zakonczFilmPojedynku() {
+
+    if (filmPojedynkuZakonczony) {
+        return;
+    }
+
+    filmPojedynkuZakonczony = true;
+
+    clearTimeout(limitFilmuPojedynku);
+
+    if (video.onended !== zakonczFilmPojedynku) {
+        return;
+    }
+
+    video.onended = null;
+    video.onerror = null;
+
+    zatrzymajVideo();
+
+    document.getElementById("powrot-pojedynku")
+        .style.display = "block";
 
         if (numerRycerza === 1) {
     silaPierwszegoRycerza = sila;
