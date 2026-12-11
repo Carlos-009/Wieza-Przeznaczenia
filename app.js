@@ -75,17 +75,79 @@ function odzyskajTransakcjeStartowa() {
         return;
     }
 
-    const transakcja = JSON.parse(zapis);
+const transakcja = JSON.parse(zapis);
 
-    if (
-        !transakcja ||
-        !transakcja.bank ||
-        !transakcja.stanGraczy
-    ) {
-        throw new Error(
-            "Nieprawidłowy zapis transakcji startowej."
+if (
+    !transakcja ||
+    !transakcja.bank ||
+    !transakcja.stanGraczy
+) {
+    throw new Error(
+        "Nieprawidłowy zapis transakcji startowej."
+    );
+}
+
+// WALIDACJA CYFROWEGO BANKU
+
+const poprawnyBank = Object.keys(bankPoczatkowy)
+    .every(id => {
+
+        const liczba = transakcja.bank[id];
+
+        return (
+            Number.isInteger(liczba) &&
+            liczba >= 0 &&
+            liczba <= bankPoczatkowy[id]
         );
-    }
+    });
+
+if (!poprawnyBank) {
+
+    throw new Error(
+        "Nieprawidłowy stan cyfrowego banku."
+    );
+}
+
+// WALIDACJA STANU RYCERZY
+
+const stan = transakcja.stanGraczy;
+
+const poprawnaKolejnosc =
+    Array.isArray(stan.kolejnoscGraczy) &&
+    stan.kolejnoscGraczy.length >= 2 &&
+    stan.kolejnoscGraczy.length <= 4 &&
+    new Set(stan.kolejnoscGraczy).size ===
+        stan.kolejnoscGraczy.length &&
+    stan.kolejnoscGraczy.every(kolor =>
+        ["niebieski", "czerwony", "zloty", "srebrny"]
+            .includes(kolor)
+    );
+
+if (!poprawnaKolejnosc) {
+
+    throw new Error(
+        "Nieprawidłowa kolejność rycerzy."
+    );
+}
+
+// WALIDACJA POSTĘPU WYPOSAŻENIA
+
+const indeks = stan.indeksWyposazeniaStartowego;
+
+if (
+    !Number.isInteger(indeks) ||
+    indeks < 1 ||
+    indeks > stan.kolejnoscGraczy.length ||
+    stan.wyposazenieStartoweZakonczone !==
+        (indeks === stan.kolejnoscGraczy.length) ||
+    stan.oczekujacyPrzedmiotStartowy !== null ||
+    stan.przygodaRozpoczeta !== false
+) {
+
+    throw new Error(
+        "Nieprawidłowy postęp wyposażenia startowego."
+    );
+}
 
     localStorage.setItem(
         "wieza_bank",
