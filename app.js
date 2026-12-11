@@ -3718,20 +3718,42 @@ przyciskLosowaniaSmoka.disabled = true;
 przyciskLosowaniaSmoka.style.opacity = "0.4";
 
 // ODBLOKOWANIE PRZYCISKU
+
+let narracjaStartuFinaluZakonczona = false;
+
 function odblokujLosowanieSmoka() {
+
+    if (narracjaStartuFinaluZakonczona) {
+        return;
+    }
+
+    narracjaStartuFinaluZakonczona = true;
+
+    clearTimeout(limitGlosuStartuFinalu);
+
+    glosStartFinalu.pause();
+
     przyciskLosowaniaSmoka.disabled = false;
     przyciskLosowaniaSmoka.style.opacity = "1";
 }
 
-// PO ZAKOŃCZENIU GŁOSU
+// AWARYJNY LIMIT NARRACJI ROZPOCZĘCIA FINAŁU
+
+const limitGlosuStartuFinalu = setTimeout(
+    odblokujLosowanieSmoka,
+    30000
+);
+
 glosStartFinalu.onended = odblokujLosowanieSmoka;
 
-// W RAZIE BŁĘDU ODTWARZANIA
 glosStartFinalu.onerror = odblokujLosowanieSmoka;
 
 glosStartFinalu.play().catch(error => {
+
     console.log("Błąd głosu rozpoczęcia finału:", error);
+
     odblokujLosowanieSmoka();
+
 });
         punktyRycerzaFinal = 0;
         punktySmokaFinal = 0;
