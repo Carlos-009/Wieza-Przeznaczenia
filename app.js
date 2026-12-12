@@ -2287,14 +2287,23 @@ if (!narracjaStartowaOdtworzona) {
         "wyposazenie_startowe.mp3",
         sukces => {
 
-            narracjaStartowaOdtworzona = sukces;
+           narracjaStartowaOdtworzona = sukces;
 
-            zapiszStanGraczy();
+try {
 
-            poleOpisu.textContent = narracja.tekst;
+    zapiszStanGraczy();
 
-            odtworzGlosStartowy(narracja.plik);
+} catch (error) {
 
+    console.log(
+        "Błąd zapisu stanu narracji startowej:",
+        error
+    );
+}
+
+poleOpisu.textContent = narracja.tekst;
+
+odtworzGlosStartowy(narracja.plik);
         }
     );
 
