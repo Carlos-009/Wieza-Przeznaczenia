@@ -228,12 +228,40 @@ function czyZetonDostepny(id) {
 // POBIERANIE ŻETONU Z BANKU
 
 function pobierzZeton(id) {
-    if (!czyZetonDostepny(id)) {
+
+    if (
+        !Object.hasOwn(bankPoczatkowy, id) ||
+        !czyZetonDostepny(id)
+    ) {
         return false;
     }
 
+    const poprzedniStan = bankPrzedmiotow[id];
+
     bankPrzedmiotow[id]--;
-    zapiszBank();
+
+    try {
+
+        zapiszBank();
+
+    } catch (error) {
+
+        bankPrzedmiotow[id] = poprzedniStan;
+
+        console.log(
+            "Błąd zapisu pobrania żetonu:",
+            id,
+            error
+        );
+
+        alert(
+            "Nie udało się zapisać stanu banku. " +
+            "Nie pobieraj fizycznego żetonu. " +
+            "Spróbuj ponownie."
+        );
+
+        return false;
+    }
 
     return true;
 }
