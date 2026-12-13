@@ -269,6 +269,7 @@ function pobierzZeton(id) {
 // ZWRACANIE ŻETONU DO BANKU
 
 function zwrocZeton(id) {
+
     if (!Object.hasOwn(bankPoczatkowy, id)) {
         return false;
     }
@@ -277,11 +278,35 @@ function zwrocZeton(id) {
         return false;
     }
 
+    const poprzedniStan = bankPrzedmiotow[id];
+
     bankPrzedmiotow[id]++;
-    zapiszBank();
+
+    try {
+
+        zapiszBank();
+
+    } catch (error) {
+
+        bankPrzedmiotow[id] = poprzedniStan;
+
+        console.log(
+            "Błąd zapisu zwrotu żetonu:",
+            id,
+            error
+        );
+
+        alert(
+            "Nie udało się zapisać zwrotu żetonu. " +
+            "Sprawdź stan cyfrowego banku przedmiotów."
+        );
+
+        return false;
+    }
 
     return true;
 }
+
 // KATEGORIE CYFROWEGO BANKU PRZEDMIOTÓW
 
 const kategorieBanku = {
