@@ -3468,7 +3468,6 @@ function rozstrzygnijPojedynek() {
         return;
     }
 
-    pojedynekRozliczony = true;
     document.getElementById("powrot-pojedynku").style.display = "block";
     const wynikPierwszego = obliczSileRycerza(
         silaPierwszegoRycerza,
