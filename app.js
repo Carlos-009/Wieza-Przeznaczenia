@@ -1469,12 +1469,21 @@ przyciskDostepny.addEventListener("click", () => {
 
     // ZWYKŁY ODBIÓR PRZEDMIOTU NFC
 
-    if (!pobierzZeton(aktualnyPrzedmiot.id)) {
+    // SPRAWDZENIE DOSTĘPNOŚCI PRZEDMIOTU
 
-        alert("Tego żetonu nie ma już w banku.");
+if (!czyZetonDostepny(aktualnyPrzedmiot.id)) {
 
-        return;
-    }
+    alert("Tego żetonu nie ma już w banku.");
+
+    return;
+}
+
+// BEZPIECZNE POBRANIE PRZEDMIOTU
+
+if (!pobierzZeton(aktualnyPrzedmiot.id)) {
+
+    return;
+}
 
     aktualnyPrzedmiot = null;
 
