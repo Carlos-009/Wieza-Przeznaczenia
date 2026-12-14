@@ -4477,6 +4477,17 @@ document.getElementById("zatwierdz-zetony")
 
         console.log("Żetony wybrane do walki ze smokiem:", wybraneZetony);
 
+        // BLOKADA ZMIAN PODCZAS ROZLICZANIA FINAŁU
+
+document.querySelectorAll(
+    "#ekran-zetonow-finalu .zeton-wyboru"
+).forEach(zeton => {
+    zeton.disabled = true;
+});
+
+document.getElementById("powrot-z-zetonow-finalu")
+    .disabled = true;
+        
         // OBLICZANIE SIŁY W FINALE
 
 let wynikRycerza = silaRycerzaFinal;
