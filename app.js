@@ -3817,12 +3817,30 @@ document.getElementById("uzyj-eliksiru")
         if (!wybranyKolorEliksiru) return;
         // ZAPAMIĘTANIE ZAKOŃCZENIA GRY PO UŻYCIU ELIKSIRU
 
-        graZakonczona = true;
+        try {
 
-        localStorage.setItem(
-            "wieza_gra_zakonczona",
-            "tak"
-        );
+    localStorage.setItem(
+        "wieza_gra_zakonczona",
+        "tak"
+    );
+
+} catch (error) {
+
+    console.log(
+        "Błąd zapisu zakończenia gry:",
+        error
+    );
+
+    alert(
+        "Nie udało się zapisać zakończenia gry. " +
+        "Spróbuj ponownie użyć eliksiru."
+    );
+
+    return;
+}
+
+graZakonczona = true;
+        
         // Komunikat o zwycięstwie
         document.getElementById("wynik-eliksiru").innerHTML =
             "<h2>✨ ELIKSIR NIEWIDZIALNOŚCI ZOSTAŁ UŻYTY!</h2>" +
