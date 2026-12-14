@@ -3619,6 +3619,16 @@ function zatwierdzWyborPojedynku() {
 
         wyborDrugiegoRycerza = wybrane;
 
+        // BLOKADA ZMIAN PODCZAS ROZLICZANIA POJEDYNKU
+
+document.querySelectorAll(
+    "#ekran-zetonow-pojedynku .zeton-wyboru"
+).forEach(zeton => {
+    zeton.disabled = true;
+});
+
+document.getElementById("powrot-z-zetonow-pojedynku")
+    .disabled = true;
         document.getElementById("zatwierdz-wybor-pojedynku").style.display =
             "none";
 
