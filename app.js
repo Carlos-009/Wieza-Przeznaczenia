@@ -4451,6 +4451,11 @@ document.getElementById("przejdz-do-zetonow-finalu")
 
         rundaFinaluRozliczona = false;
         pokazZetonyFinalu();
+        
+        // PRZYWRÓCENIE PRZYCISKU POWROTU
+
+document.getElementById("powrot-z-zetonow-finalu")
+    .disabled = false;
         pokazEkran("ekran-zetonow-finalu");
     });
     
