@@ -3488,10 +3488,28 @@ function rozstrzygnijPojedynek() {
         wyborDrugiegoRycerza
     );
     
-// ZWROT WYKORZYSTANYCH ŻETONÓW DO BANKU
+// WSPÓLNY ZWROT ŻETONÓW OBU RYCERZY
 
-zwrocWykorzystaneZetony(wyborPierwszegoRycerza);
-zwrocWykorzystaneZetony(wyborDrugiegoRycerza);
+const wszystkieZetony = [
+    ...wyborPierwszegoRycerza,
+    ...wyborDrugiegoRycerza
+];
+
+if (!zwrocWykorzystaneZetony(wszystkieZetony)) {
+
+    document.getElementById("zatwierdz-wybor-pojedynku")
+        .style.display = "block";
+
+    document.getElementById("wynik-zetonow-pojedynku")
+        .textContent =
+            "Błąd zapisu banku. Ponownie zatwierdź wybór.";
+
+    return;
+}
+
+// POTWIERDZENIE PRAWIDŁOWEGO ROZLICZENIA
+
+pojedynekRozliczony = true;
     
     let rezultat = "";
 
