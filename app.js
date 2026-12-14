@@ -3416,6 +3416,10 @@ function rozpocznijWyborZetonow() {
     pojedynekRozliczony = false;
     pokazZetonyPojedynku();
 
+    // PRZYWRÓCENIE PRZYCISKU POWROTU
+
+document.getElementById("powrot-z-zetonow-pojedynku")
+    .disabled = false;
     document.getElementById("zatwierdz-wybor-pojedynku").style.display = "block";
     document.getElementById("rezygnuje-z-zetonow-pojedynku").style.display = "block";
 
