@@ -4466,7 +4466,6 @@ document.getElementById("zatwierdz-zetony")
             return;
         }
 
-        rundaFinaluRozliczona = true;
         const wybraneZetony = Array.from(
             document.querySelectorAll(
                 "#ekran-zetonow-finalu .zeton-wyboru.wybrany"
@@ -4488,9 +4487,20 @@ wybraneZetony.forEach(zeton => {
 
 const wynikSmoka = silaSmoka + ogienSmoka;
 
-        // ZWROT WYKORZYSTANYCH ŻETONÓW DO BANKU
+        // BEZPIECZNY ZWROT ŻETONÓW PO RUNDZIE FINAŁU
 
-zwrocWykorzystaneZetony(wybraneZetony);
+if (!zwrocWykorzystaneZetony(wybraneZetony)) {
+
+    document.getElementById("wynik-rundy")
+        .textContent =
+            "Błąd zapisu banku. Ponownie zatwierdź żetony.";
+
+    return;
+}
+
+// POTWIERDZENIE PRAWIDŁOWEGO ROZLICZENIA RUNDY
+
+rundaFinaluRozliczona = true;
 console.log("Łączna siła rycerza:", wynikRycerza);
 console.log("Łączna siła smoka:", wynikSmoka);
     
