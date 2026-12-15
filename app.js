@@ -4591,10 +4591,26 @@ if (punktyRycerzaFinal === 2) {
 
 graZakonczona = true;
 
-localStorage.setItem(
-    "wieza_gra_zakonczona",
-    "tak"
-);
+try {
+
+    localStorage.setItem(
+        "wieza_gra_zakonczona",
+        "tak"
+    );
+
+} catch (error) {
+
+    console.log(
+        "Błąd zapisu zwycięstwa nad smokiem:",
+        error
+    );
+
+    alert(
+        "Rycerz zwyciężył! " +
+        "Nie udało się jednak zapisać zakończenia gry. " +
+        "Przed następną rozgrywką zresetuj grę w ustawieniach."
+    );
+}
     // POKAZANIE PRZYCISKU ZAKOŃCZENIA GRY
 
 document.getElementById("zakonczenie-gry-finalu").style.display = "block";
