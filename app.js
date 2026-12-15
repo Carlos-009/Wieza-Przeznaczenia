@@ -3758,9 +3758,21 @@ document.getElementById("mam-eliksir")
         // Reset wyboru rycerza
         wybranyKolorEliksiru = null;
 
-        document.querySelectorAll("[data-eliksir]").forEach(przycisk => {
-            przycisk.classList.remove("wybrany-rycerz");
-        });
+        // WYŚWIETLANIE TYLKO UCZESTNIKÓW ROZGRYWKI
+
+document.querySelectorAll("[data-eliksir]")
+    .forEach(przycisk => {
+
+        const kolor = przycisk.dataset.eliksir;
+
+        przycisk.style.display =
+            wybraniRycerze.includes(kolor)
+                ? ""
+                : "none";
+
+        przycisk.classList.remove("wybrany-rycerz");
+
+    });
 
         // Przywrócenie przycisków
         document.getElementById("wybor-koloru-eliksiru").style.display = "block";
