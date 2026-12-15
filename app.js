@@ -3944,7 +3944,25 @@ document.getElementById("powrot-eliksiru")
 document.getElementById("wybierz-final-smok")
     .addEventListener("click", () => {
         pokazEkran("ekran-finalu");
+// WYŚWIETLANIE TYLKO UCZESTNIKÓW ROZGRYWKI
 
+wybranyKolorRycerza = null;
+
+document.querySelectorAll("[data-rycerz]")
+    .forEach(przycisk => {
+
+        const kolor = przycisk.dataset.rycerz;
+
+        przycisk.style.display =
+            wybraniRycerze.includes(kolor)
+                ? ""
+                : "none";
+
+        przycisk.classList.remove("wybrany-rycerz");
+    });
+
+document.getElementById("rozpocznij-walke-smokiem")
+    .style.display = "none";
         document.getElementById("wynik-finalu").textContent =
             "Wybierz kolor swojego rycerza.";
    // ODBLOKOWANIE POWROTU PRZY NOWEJ WALCE
