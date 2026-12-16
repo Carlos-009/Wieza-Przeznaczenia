@@ -603,6 +603,69 @@ document.getElementById("pulapka-kostka")
 
     });
 
+// OBSŁUGA NARRACJI PUŁAPEK
+
+let glosPulapki = null;
+
+function odtworzGlosPulapki(plik, poZakonczeniu) {
+
+    if (glosPulapki) {
+        return;
+    }
+
+    const audio = new Audio(adresDzwieku(plik));
+
+    glosPulapki = audio;
+
+    let zakonczono = false;
+    let limitCzasu;
+
+    function zakonczNarracje() {
+
+        if (zakonczono) {
+            return;
+        }
+
+        zakonczono = true;
+
+        clearTimeout(limitCzasu);
+
+        audio.onended = null;
+        audio.onerror = null;
+
+        audio.pause();
+
+        if (glosPulapki !== audio) {
+            return;
+        }
+
+        glosPulapki = null;
+
+        if (
+            document.getElementById("ekran-pulapki")
+                .classList.contains("aktywny") &&
+            typeof poZakonczeniu === "function"
+        ) {
+            poZakonczeniu();
+        }
+
+    }
+
+    audio.onended = zakonczNarracje;
+    audio.onerror = zakonczNarracje;
+
+    limitCzasu = setTimeout(zakonczNarracje, 30000);
+
+    audio.play().catch(error => {
+
+        console.log("Błąd narracji pułapki:", error);
+
+        zakonczNarracje();
+
+    });
+
+}
+
 // OTWIERANIE CYFROWEGO BANKU
 
 document.getElementById("otworz-bank")
