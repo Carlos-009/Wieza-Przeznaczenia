@@ -562,6 +562,18 @@ function uzyjPrzedmiotuWPulapce(id) {
             "w następnej kolejce.</p>" +
             "<p style='color:#72d99a'>" +
             "Cyfrowy bank został zaktualizowany.</p>";
+
+    // NARRACJA PO WYKORZYSTANIU PRZEDMIOTU
+
+const plikNarracji = id === "lina"
+    ? "pulapka_lina.mp3"
+    : "pulapka_drabina.mp3";
+
+odtworzGlosPulapki(plikNarracji, () => {
+
+    powrotZPulapki();
+
+});
 }
 
 // WYBÓR LINY
