@@ -406,7 +406,52 @@ function pokazBankPrzedmiotow() {
             kontener.appendChild(wiersz);
         });
     }
-                                }
+    
+// OBSŁUGA PUŁAPEK
+
+let pulapkaRozliczona = false;
+
+// OTWIERANIE EKRANU PUŁAPKI
+
+document.getElementById("otworz-pulapke")
+    .addEventListener("click", () => {
+
+        if (
+            graZakonczona ||
+            !przygodaRozpoczeta ||
+            video.classList.contains("odtwarzanie")
+        ) {
+            return;
+        }
+
+        pulapkaRozliczona = false;
+
+        document.getElementById("opis-pulapki")
+            .textContent =
+                "Dzielny rycerzu, wpadłeś w pułapkę! " +
+                "Wybierz sposób, w jaki chcesz się z niej wydostać.";
+
+        document.getElementById("wynik-pulapki")
+            .textContent = "";
+
+        document.getElementById("wybor-wyjscia-z-pulapki")
+            .style.display = "grid";
+
+        document.querySelectorAll(".przycisk-pulapki")
+            .forEach(przycisk => {
+                przycisk.disabled = false;
+            });
+
+        document.getElementById("powrot-z-pulapki")
+            .style.display = "block";
+
+        document.getElementById("powrot-z-pulapki")
+            .disabled = false;
+
+        pokazEkran("ekran-pulapki");
+
+    });
+}
 // OTWIERANIE CYFROWEGO BANKU
 
 document.getElementById("otworz-bank")
