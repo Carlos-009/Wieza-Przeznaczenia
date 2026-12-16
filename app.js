@@ -3324,8 +3324,8 @@ function zakonczFilmPojedynku() {
         "<h2>SIŁA RYCERZA ATAKUJĄCEGO: " + sila + "</h2>" +
         "<hr>" +
         "<h2>TERAZ PORA NA RYCERZA BRONIĄCEGO SIĘ!</h2>" +
-        "<p>Przekaż telefon drugiemu graczowi.</p>" +
-        "<p>Niech wylosuje swoją siłę ataku.</p>";
+        "<p>Teraz kolej rycerza broniącego się.</p>" +
+        "<p>Niech wylosuje swoją siłę.</p>";
 
     document.getElementById("kolej-przeciwnika").textContent =
         "⚔️ RYCERZ BRONIĄCY SIĘ — LOSUJ SIŁĘ";
