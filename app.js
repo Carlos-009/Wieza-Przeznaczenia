@@ -4148,7 +4148,17 @@ button.classList.add("wybrany-rycerz");
 
 document.getElementById("rozpocznij-walke-smokiem")
     .addEventListener("click", () => {
-// GŁOS ROZPOCZYNAJĄCY FINAŁ
+
+        // KONTROLA UCZESTNIKA ROZGRYWKI
+
+if (
+    graZakonczona ||
+    !wybranyKolorRycerza ||
+    !wybraniRycerze.includes(wybranyKolorRycerza)
+) {
+    return;
+}
+        // GŁOS ROZPOCZYNAJĄCY FINAŁ
 const glosStartFinalu = new Audio(
     adresDzwieku("final_start.mp3")
 );
