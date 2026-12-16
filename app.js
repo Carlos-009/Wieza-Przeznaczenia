@@ -476,6 +476,90 @@ document.getElementById("powrot-z-pulapki")
 
     });
 
+// WYJŚCIE Z PUŁAPKI ZA POMOCĄ PRZEDMIOTU
+
+function uzyjPrzedmiotuWPulapce(id) {
+
+    if (
+        pulapkaRozliczona ||
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        !document.getElementById("ekran-pulapki")
+            .classList.contains("aktywny")
+    ) {
+        return;
+    }
+
+    if (id !== "lina" && id !== "drabina") {
+        return;
+    }
+
+    // KONTROLA STANU BANKU
+
+    if (bankPrzedmiotow[id] >= bankPoczatkowy[id]) {
+
+        alert(
+            "Wszystkie żetony tego rodzaju są już w banku. " +
+            "Sprawdź wyposażenie rycerza."
+        );
+
+        return;
+    }
+
+    // BEZPIECZNY ZWROT PRZEDMIOTU
+
+    if (!zwrocZeton(id)) {
+        return;
+    }
+
+    pulapkaRozliczona = true;
+
+    // BLOKADA PONOWNEGO WYBORU
+
+    document.querySelectorAll(".przycisk-pulapki")
+        .forEach(przycisk => {
+            przycisk.disabled = true;
+        });
+
+    document.getElementById("powrot-z-pulapki")
+        .disabled = true;
+
+    // WYŚWIETLENIE WYNIKU
+
+    document.getElementById("opis-pulapki")
+        .textContent =
+            "Udało ci się wydostać z pułapki!";
+
+    const nazwa = id === "lina" ? "liny" : "drabiny";
+
+    document.getElementById("wynik-pulapki")
+        .innerHTML =
+            "<h2>✅ JESTEŚ WOLNY!</h2>" +
+            "<p>Oddaj żeton " + nazwa + " do banku.</p>" +
+            "<p>Swoją przygodę kontynuujesz " +
+            "w następnej kolejce.</p>" +
+            "<p style='color:#72d99a'>" +
+            "Cyfrowy bank został zaktualizowany.</p>";
+}
+
+// WYBÓR LINY
+
+document.getElementById("pulapka-lina")
+    .addEventListener("click", () => {
+
+        uzyjPrzedmiotuWPulapce("lina");
+
+    });
+
+// WYBÓR DRABINY
+
+document.getElementById("pulapka-drabina")
+    .addEventListener("click", () => {
+
+        uzyjPrzedmiotuWPulapce("drabina");
+
+    });
+
 // OTWIERANIE CYFROWEGO BANKU
 
 document.getElementById("otworz-bank")
