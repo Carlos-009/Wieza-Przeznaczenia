@@ -876,6 +876,85 @@
 #rozpocznij-przygode:not(:disabled) {
     box-shadow: 0 0 15px rgba(214, 181, 104, 0.5);
 }
+    /* EKRAN OBSŁUGI PUŁAPKI */
+
+.symbol-pulapki {
+    font-size: 80px;
+    color: #ef7777;
+    line-height: 1;
+    margin: 15px auto;
+    text-shadow: 0 0 18px rgba(239, 119, 119, 0.4);
+}
+
+#opis-pulapki {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+/* WYBÓR SPOSOBU WYJŚCIA Z PUŁAPKI */
+
+#wybor-wyjscia-z-pulapki {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    margin: 25px auto;
+}
+
+#wybor-wyjscia-z-pulapki .przycisk-pulapki {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 125px;
+    gap: 10px;
+    padding: 8px 4px;
+    margin: 0;
+    border: 2px solid #b79a51;
+    border-radius: 12px;
+    background: #30233f;
+    color: #fff0bd;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.przycisk-pulapki img {
+    width: 100%;
+    max-width: 85px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.symbol-kostki {
+    font-size: 55px;
+    line-height: 75px;
+}
+
+.przycisk-pulapki:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+.przycisk-pulapki:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* KOMUNIKAT WYNIKU PUŁAPKI */
+
+#wynik-pulapki {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 20px 0;
+}
+
+#otworz-pulapke {
+    border-color: #b95d5d;
+    }    
         
     </style>
 </head>
