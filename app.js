@@ -560,6 +560,49 @@ document.getElementById("pulapka-drabina")
 
     });
 
+// WYJŚCIE Z PUŁAPKI ZA POMOCĄ KOSTKI
+
+document.getElementById("pulapka-kostka")
+    .addEventListener("click", () => {
+
+        if (
+            pulapkaRozliczona ||
+            graZakonczona ||
+            !przygodaRozpoczeta ||
+            !document.getElementById("ekran-pulapki")
+                .classList.contains("aktywny")
+        ) {
+            return;
+        }
+
+        pulapkaRozliczona = true;
+
+        // BLOKADA PONOWNEGO WYBORU
+
+        document.querySelectorAll(".przycisk-pulapki")
+            .forEach(przycisk => {
+                przycisk.disabled = true;
+            });
+
+        document.getElementById("powrot-z-pulapki")
+            .disabled = true;
+
+        // INSTRUKCJA RZUTU KOSTKĄ
+
+        document.getElementById("opis-pulapki")
+            .textContent =
+                "Masz trzy szanse na wydostanie się z pułapki!";
+
+        document.getElementById("wynik-pulapki")
+            .innerHTML =
+                "<h2>🎲 RZUĆ KOSTKĄ!</h2>" +
+                "<p>Masz maksymalnie trzy próby.</p>" +
+                "<p>Wyrzuć 4 lub 5 oczek.</p>" +
+                "<p>Jeśli ci się uda, w następnej kolejce ruszysz dalej.</p>" +
+                "<p>Jeśli nie, tracisz następną kolejkę.</p>";
+
+    });
+
 // OTWIERANIE CYFROWEGO BANKU
 
 document.getElementById("otworz-bank")
