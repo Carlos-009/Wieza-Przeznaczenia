@@ -452,6 +452,30 @@ document.getElementById("otworz-pulapke")
 
     });
 }
+// POWRÓT Z EKRANU PUŁAPKI
+
+function powrotZPulapki() {
+
+    pokazEkran("ekran-gry");
+
+    wynik.textContent =
+        "🟢 NFC aktywne — przyłóż kolejny tag.";
+
+}
+
+// RĘCZNY POWRÓT PRZED DOKONANIEM WYBORU
+
+document.getElementById("powrot-z-pulapki")
+    .addEventListener("click", () => {
+
+        if (pulapkaRozliczona) {
+            return;
+        }
+
+        powrotZPulapki();
+
+    });
+
 // OTWIERANIE CYFROWEGO BANKU
 
 document.getElementById("otworz-bank")
