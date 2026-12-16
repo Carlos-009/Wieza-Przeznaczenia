@@ -3826,7 +3826,15 @@ document.querySelectorAll("[data-eliksir]").forEach(button => {
 document.getElementById("uzyj-eliksiru")
     .addEventListener("click", () => {
 
-        if (!wybranyKolorEliksiru) return;
+        // KONTROLA UCZESTNIKA ROZGRYWKI
+
+if (
+    graZakonczona ||
+    !wybranyKolorEliksiru ||
+    !wybraniRycerze.includes(wybranyKolorEliksiru)
+) {
+    return;
+}
         // ZAPAMIĘTANIE ZAKOŃCZENIA GRY PO UŻYCIU ELIKSIRU
 
         try {
