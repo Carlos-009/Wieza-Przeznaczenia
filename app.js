@@ -635,6 +635,13 @@ document.getElementById("pulapka-kostka")
                 "<p>Jeśli ci się uda, w następnej kolejce ruszysz dalej.</p>" +
                 "<p>Jeśli nie, tracisz następną kolejkę.</p>";
 
+        // NARRACJA INSTRUKCJI RZUTU KOSTKĄ
+
+odtworzGlosPulapki("pulapka_kostka.mp3", () => {
+
+    powrotZPulapki();
+
+});
     });
 
 // OBSŁUGA NARRACJI PUŁAPEK
