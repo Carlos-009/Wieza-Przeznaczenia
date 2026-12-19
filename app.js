@@ -74,13 +74,9 @@ try {
 
         const dane = JSON.parse(zapis);
 
-        if (
-            !dane ||
-            typeof dane !== "object" ||
-            Array.isArray(dane)
-        ) {
-            throw new Error("Nieprawidłowy zapis wizyt");
-        }
+        if (!sprawdzWizytyCzarownicy(dane)) {
+    throw new Error("Nieprawidłowy zapis wizyt");
+}
 
         wizytyCzarownicy = dane;
 
@@ -106,11 +102,37 @@ function zapiszWizyteCzarownicy(kolor, wizyta) {
     }
 
     const noweWizyty = {
-        ...wizytyCzarownicy,
-        [kolor]: wizyta
-    };
+    ...wizytyCzarownicy,
+    [kolor]: wizyta
+};
 
-    try {
+// KONTROLA DANYCH PRZED ZAPISEM
+
+if (!sprawdzWizytyCzarownicy(noweWizyty)) {
+
+    console.error("Nieprawidłowe dane wizyty czarownicy");
+
+    return false;
+
+}
+
+// KONTROLA DOSTĘPNOŚCI KOLEJNEJ PRÓBY
+
+const poprzednieWyniki =
+    wizytyCzarownicy[kolor]?.wyniki || [];
+
+if (
+    poprzednieWyniki.includes(true) ||
+    poprzednieWyniki.length >= 2 ||
+    wizyta.wyniki.length !== poprzednieWyniki.length + 1 ||
+    !poprzednieWyniki.every(
+        (wynik, indeks) => wynik === wizyta.wyniki[indeks]
+    )
+) {
+    return false;
+}
+
+try {
 
         localStorage.setItem(
             kluczWizytCzarownicy,
