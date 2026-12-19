@@ -3151,9 +3151,18 @@ try {
     const ndef = new NDEFReader();
 
         ndef.addEventListener("reading", ({ message }) => {
-            
-        // OBSŁUGA BIAŁEJ KARTY TESTOWEJ NFC
 
+    // BLOKADA NFC PODCZAS OBSŁUGI PUŁAPKI
+
+    if (
+        document.getElementById("ekran-pulapki")
+            .classList.contains("aktywny")
+    ) {
+        return;
+    }
+
+    // OBSŁUGA BIAŁEJ KARTY TESTOWEJ NFC
+            
 if (document.getElementById("ekran-testu-nfc")
     .classList.contains("aktywny")) {
 
