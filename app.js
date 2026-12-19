@@ -158,6 +158,28 @@ try {
 
 }
 
+// SPRAWDZANIE STANU WIZYTY U CZAROWNICY
+
+function stanWizytyCzarownicy(kolor) {
+
+    const wyniki =
+        wizytyCzarownicy[kolor]?.wyniki || [];
+
+    if (
+        wyniki.includes(true) ||
+        wyniki.length >= 2
+    ) {
+        return "zakonczona";
+    }
+
+    if (wyniki.length === 1) {
+        return "rozpoczeta";
+    }
+
+    return "dostepna";
+
+}
+
 // ELEMENTY LOSOWANIA CZAROWNICY
 
 const ekranCzarownicy = document.getElementById("ekran-czarownicy");
