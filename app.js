@@ -299,6 +299,55 @@ przycisk.addEventListener("click", () => {
 
 }
 
+// ROZPOCZĘCIE I KONTYNUACJA WIZYTY U CZAROWNICY
+
+function rozpocznijWizyteCzarownicy() {
+
+    const kolor = wybranyRycerzCzarownicy;
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladPamieciCzarownicy ||
+        losowanieCzarownicyTrwa ||
+        !wybraniRycerze.includes(kolor)
+    ) {
+        return;
+    }
+
+    const stan = stanWizytyCzarownicy(kolor);
+
+    if (stan === "zakonczona") {
+        return;
+    }
+
+    document.getElementById("ponow-losowanie-czarownicy")
+        .style.display = "none";
+
+    przyciskPowrotCzarownicy.style.display = "none";
+
+    // PIERWSZA WIZYTA
+
+    if (stan === "dostepna") {
+
+        losujCzarownice();
+
+        return;
+
+    }
+
+    // KONTYNUACJA NIEDOKOŃCZONEJ WIZYTY
+
+    if (stan === "rozpoczeta") {
+
+        pokazEkran("ekran-czarownicy");
+
+        pokazWynikCzarownicy(false, 1);
+
+    }
+
+}
+
 // ELEMENTY LOSOWANIA CZAROWNICY
 
 const ekranCzarownicy = document.getElementById("ekran-czarownicy");
