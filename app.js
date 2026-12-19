@@ -51,6 +51,48 @@ try {
 
 }
 
+// BEZPIECZNY ZAPIS WIZYT U CZAROWNICY
+
+function zapiszWizyteCzarownicy(kolor, wizyta) {
+
+    if (
+        bladPamieciCzarownicy ||
+        !wybraniRycerze.includes(kolor)
+    ) {
+        return false;
+    }
+
+    const noweWizyty = {
+        ...wizytyCzarownicy,
+        [kolor]: wizyta
+    };
+
+    try {
+
+        localStorage.setItem(
+            kluczWizytCzarownicy,
+            JSON.stringify(noweWizyty)
+        );
+
+        wizytyCzarownicy = noweWizyty;
+
+        return true;
+
+    } catch (error) {
+
+        console.log("Błąd zapisu wizyty czarownicy:", error);
+
+        alert(
+            "Nie udało się zapisać wizyty u czarownicy. " +
+            "Spróbuj ponownie."
+        );
+
+        return false;
+
+    }
+
+}
+
 // ELEMENTY LOSOWANIA CZAROWNICY
 
 const ekranCzarownicy = document.getElementById("ekran-czarownicy");
