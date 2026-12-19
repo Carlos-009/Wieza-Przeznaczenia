@@ -956,6 +956,59 @@
     border-color: #b95d5d;
     }    
         
+    /* WYBÓR RYCERZA U CZAROWNICY */
+
+#wybor-rycerza-czarownicy {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+.przycisk-rycerza-czarownicy {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    min-height: 75px;
+    padding: 12px;
+    margin: 0;
+    border: 2px solid currentColor;
+    border-radius: 12px;
+    background: #30233f;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.przycisk-rycerza-czarownicy small {
+    font-size: 14px;
+    font-weight: normal;
+    color: #72d99a;
+}
+
+.przycisk-rycerza-czarownicy.rozpoczeta small {
+    color: #ffd166;
+}
+
+.przycisk-rycerza-czarownicy:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.przycisk-rycerza-czarownicy:disabled small {
+    color: #cccccc;
+}
+
+#komunikat-wizyty-czarownicy {
+    color: #fff0bd;
+    font-size: 17px;
+    line-height: 1.5;
+}
+        
     </style>
 </head>
 
