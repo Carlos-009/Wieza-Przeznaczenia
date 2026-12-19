@@ -180,6 +180,102 @@ function stanWizytyCzarownicy(kolor) {
 
 }
 
+// GENEROWANIE PRZYCISKÓW RYCERZY U CZAROWNICY
+
+function pokazWyborRycerzaCzarownicy() {
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        losowanieCzarownicyTrwa
+    ) {
+        return;
+    }
+
+    if (bladPamieciCzarownicy) {
+
+        alert(
+            "Nie można odczytać zapisanych wizyt czarownicy."
+        );
+
+        return;
+    }
+
+    const kontener = document.getElementById(
+        "wybor-rycerza-czarownicy"
+    );
+
+    kontener.innerHTML = "";
+
+    wybranyRycerzCzarownicy = null;
+
+    const kolory = {
+        niebieski: "#659aff",
+        czerwony: "#ef6666",
+        zloty: "#e6c46e",
+        srebrny: "#c4cad4"
+    };
+
+    const nazwy = {
+        niebieski: "NIEBIESKI",
+        czerwony: "CZERWONY",
+        zloty: "ZŁOTY",
+        srebrny: "SREBRNY"
+    };
+
+    wybraniRycerze.forEach(kolor => {
+
+        const stan = stanWizytyCzarownicy(kolor);
+
+        const przycisk = document.createElement("button");
+
+        przycisk.className =
+            "przycisk-rycerza-czarownicy";
+
+        przycisk.dataset.kolor = kolor;
+        przycisk.style.color = kolory[kolor];
+
+        let opis = "✓ Wizyta dostępna";
+
+        if (stan === "rozpoczeta") {
+
+            opis = "⏳ Kontynuuj rozpoczętą wizytę";
+
+            przycisk.classList.add("rozpoczeta");
+
+        }
+
+        if (stan === "zakonczona") {
+
+            opis = "🔒 Wizyta wykorzystana";
+
+            przycisk.disabled = true;
+
+        }
+
+        przycisk.innerHTML =
+            "<span>🛡️ " + nazwy[kolor] + " RYCERZ</span>" +
+            "<small>" + opis + "</small>";
+
+        kontener.appendChild(przycisk);
+
+    });
+
+    const wszystkieZakonczone =
+        wybraniRycerze.every(kolor =>
+            stanWizytyCzarownicy(kolor) === "zakonczona"
+        );
+
+    document.getElementById(
+        "komunikat-wizyty-czarownicy"
+    ).textContent = wszystkieZakonczone
+        ? "Wszyscy rycerze wykorzystali już swoje wizyty."
+        : "";
+
+    pokazEkran("ekran-wyboru-czarownicy");
+
+}
+
 // ELEMENTY LOSOWANIA CZAROWNICY
 
 const ekranCzarownicy = document.getElementById("ekran-czarownicy");
