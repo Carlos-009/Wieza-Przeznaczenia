@@ -21,6 +21,49 @@ let wybranyRycerzCzarownicy = null;
 let losowanieCzarownicyTrwa = false;
 let bladPamieciCzarownicy = false;
 
+// KONTROLA POPRAWNOŚCI WIZYT CZAROWNICY
+
+function sprawdzWizytyCzarownicy(dane) {
+
+    const kolory = [
+        "niebieski",
+        "czerwony",
+        "zloty",
+        "srebrny"
+    ];
+
+    if (
+        !dane ||
+        typeof dane !== "object" ||
+        Array.isArray(dane)
+    ) {
+        return false;
+    }
+
+    return Object.entries(dane).every(([kolor, wizyta]) => {
+
+        if (
+            !kolory.includes(kolor) ||
+            !wizyta ||
+            typeof wizyta !== "object" ||
+            !Array.isArray(wizyta.wyniki)
+        ) {
+            return false;
+        }
+
+        const wyniki = wizyta.wyniki;
+
+        return (
+            wyniki.length >= 1 &&
+            wyniki.length <= 2 &&
+            wyniki.every(wynik => typeof wynik === "boolean") &&
+            !(wyniki.length === 2 && wyniki[0] === true)
+        );
+
+    });
+
+}
+
 // ODCZYT ZAPISANYCH WIZYT
 
 try {
