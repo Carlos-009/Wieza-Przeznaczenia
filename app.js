@@ -12,6 +12,45 @@ const przyciskDostepny = document.getElementById("przedmiot-dostepny");
 const przyciskBrak = document.getElementById("przedmiot-brak");
 const przyciskPowrotLosowania = document.getElementById("powrot-losowania");
 
+// PAMIĘĆ WIZYT U CZAROWNICY
+
+const kluczWizytCzarownicy = "wieza_wizyty_czarownicy";
+
+let wizytyCzarownicy = {};
+let wybranyRycerzCzarownicy = null;
+let losowanieCzarownicyTrwa = false;
+let bladPamieciCzarownicy = false;
+
+// ODCZYT ZAPISANYCH WIZYT
+
+try {
+
+    const zapis = localStorage.getItem(kluczWizytCzarownicy);
+
+    if (zapis !== null) {
+
+        const dane = JSON.parse(zapis);
+
+        if (
+            !dane ||
+            typeof dane !== "object" ||
+            Array.isArray(dane)
+        ) {
+            throw new Error("Nieprawidłowy zapis wizyt");
+        }
+
+        wizytyCzarownicy = dane;
+
+    }
+
+} catch (error) {
+
+    bladPamieciCzarownicy = true;
+
+    console.log("Błąd odczytu wizyt czarownicy:", error);
+
+}
+
 // ELEMENTY LOSOWANIA CZAROWNICY
 
 const ekranCzarownicy = document.getElementById("ekran-czarownicy");
