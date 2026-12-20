@@ -938,7 +938,7 @@ odtworzGlosPulapki("pulapka_start.mp3", () => {
 
 });
     });
-}
+
 // POWRÓT Z EKRANU PUŁAPKI
 
 function powrotZPulapki() {
