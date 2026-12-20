@@ -870,7 +870,8 @@ function pokazBankPrzedmiotow() {
             kontener.appendChild(wiersz);
         });
     }
-    
+} 
+
 // OBSŁUGA PUŁAPEK
 
 let pulapkaRozliczona = false;
