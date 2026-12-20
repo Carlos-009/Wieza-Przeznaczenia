@@ -4981,6 +4981,11 @@ document.querySelectorAll("[data-eliksir]").forEach(button => {
 
     button.addEventListener("click", () => {
 
+        // KONTROLA POSIADANIA ELIKSIRU
+
+if (!czyRycerzMaEliksir(button.dataset.eliksir)) {
+    return;
+}
         wybranyKolorEliksiru = button.dataset.eliksir;
 
         // Usunięcie zaznaczenia z pozostałych kolorów
