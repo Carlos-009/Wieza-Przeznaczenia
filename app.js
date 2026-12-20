@@ -299,6 +299,28 @@ przycisk.addEventListener("click", () => {
 
 }
 
+// POWRÓT Z EKRANU WYBORU RYCERZA U CZAROWNICY
+
+document.getElementById("powrot-z-wyboru-czarownicy")
+    .addEventListener("click", () => {
+
+        if (
+            losowanieCzarownicyTrwa ||
+            !document.getElementById("ekran-wyboru-czarownicy")
+                .classList.contains("aktywny")
+        ) {
+            return;
+        }
+
+        wybranyRycerzCzarownicy = null;
+
+        pokazEkran("ekran-gry");
+
+        wynik.textContent =
+            "🟢 NFC aktywne — przyłóż kolejny tag.";
+
+    });
+
 // ROZPOCZĘCIE I KONTYNUACJA WIZYTY U CZAROWNICY
 
 function rozpocznijWizyteCzarownicy() {
