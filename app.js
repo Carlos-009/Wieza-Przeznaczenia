@@ -1409,71 +1409,53 @@ audioPrzedmiotu.play().catch(error => {
 
 // LOSOWANIE U CZAROWNICY Z FILMEM
 
-function losujCzarownice() {
-    pokazEkran("ekran-czarownicy");
-    const panelCzarownicy = ekranCzarownicy.querySelector(".panel");
-    panelCzarownicy.classList.remove("magiczne-wejscie");
-    
-    nazwaCzarownicy.textContent = "🧙‍♀️ Czarownica warzy eliksir...";
+// ROZPOCZĘCIE I KONTYNUACJA WIZYTY U CZAROWNICY
 
-    obrazCzarownicy.style.display = "none";
-video.src = "https://wieza.bajkodruk3d-gry.pl/czarownica/czarownica_czaruje.mp4";
-video.loop = false;
-    video.controls = false;
-    video.muted = false;
-    video.classList.add("odtwarzanie");
+function rozpocznijWizyteCzarownicy() {
 
-    // BEZPIECZNE ZAKOŃCZENIE FILMU CZAROWNICY
+    const kolor = wybranyRycerzCzarownicy;
 
-let filmCzarownicyZakonczony = false;
-
-function zakonczFilmCzarownicy() {
-
-    if (filmCzarownicyZakonczony) {
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladPamieciCzarownicy ||
+        losowanieCzarownicyTrwa ||
+        !wybraniRycerze.includes(kolor)
+    ) {
         return;
     }
 
-    filmCzarownicyZakonczony = true;
+    const stan = stanWizytyCzarownicy(kolor);
 
-    clearTimeout(limitFilmuCzarownicy);
-
-    if (video.onended !== zakonczFilmCzarownicy) {
+    if (stan === "zakonczona") {
         return;
     }
 
-    zatrzymajVideo();
-    
-   void panelCzarownicy.offsetWidth;
-        panelCzarownicy.classList.add("magiczne-wejscie");
-        const sukces = Math.random() < 0.2;
+    document.getElementById("ponow-losowanie-czarownicy")
+        .style.display = "none";
 
-        obrazCzarownicy.style.display = "block";
+    przyciskPowrotCzarownicy.style.display = "none";
 
-        if (sukces) {
-            obrazCzarownicy.src = "https://wieza.bajkodruk3d-gry.pl/czarownica/eliksir.jpg";
-            nazwaCzarownicy.textContent = "✨ ELIKSIR NIEWIDZIALNOŚCI!";
+    // PIERWSZA WIZYTA
 
-            const glos = new Audio(
-                adresDzwieku("czarownica_eliksir.mp3")
-            );
+    if (stan === "dostepna") {
 
-            glos.play().catch(error => {
-                console.log("Błąd głosu czarownicy:", error);
-            });
+        losujCzarownice();
 
-        } else {
-            obrazCzarownicy.src = "https://wieza.bajkodruk3d-gry.pl/czarownica/pudlo.jpg";
-            nazwaCzarownicy.textContent = "💀 NIC Z TEGO!";
+        return;
 
-            const glos = new Audio(
-                adresDzwieku("czarownica_pudlo.mp3")
-            );
+    }
 
-            glos.play().catch(error => {
-                console.log("Błąd śmiechu czarownicy:", error);
-            });
-        }
-    };
+    // KONTYNUACJA NIEDOKOŃCZONEJ WIZYTY
+
+    if (stan === "rozpoczeta") {
+
+        pokazEkran("ekran-czarownicy");
+
+        pokazWynikCzarownicy(false, 1);
+
+    }
+
 }
 
 // AWARYJNY LIMIT FILMU CZAROWNICY
