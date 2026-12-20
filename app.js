@@ -5417,7 +5417,9 @@ const przyciskLosowaniaSmoka =
 
 przyciskLosowaniaSmoka.disabled = true;
 przyciskLosowaniaSmoka.style.opacity = "0.4";
-
+document.getElementById("powrot-finalu").disabled = true;
+document.getElementById("powrot-finalu").style.opacity = "0.4";
+        
 // ODBLOKOWANIE PRZYCISKU
 
 let narracjaStartuFinaluZakonczona = false;
