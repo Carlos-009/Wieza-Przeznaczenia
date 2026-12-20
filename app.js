@@ -53,6 +53,20 @@ function sprawdzWizytyCzarownicy(dane) {
 
         const wyniki = wizyta.wyniki;
 
+        // KONTROLA ODBIORU ELIKSIRU
+
+if (
+    typeof wizyta.eliksirOdebrany !== "boolean"
+) {
+    return false;
+}
+
+if (
+    wizyta.eliksirOdebrany &&
+    !wyniki.includes(true)
+) {
+    return false;
+}
         return (
             wyniki.length >= 1 &&
             wyniki.length <= 2 &&
