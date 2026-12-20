@@ -3740,7 +3740,19 @@ try {
     ) {
         return;
     }
+            
+// BLOKADA NFC PODCZAS WIZYTY U CZAROWNICY
 
+if (
+    losowanieCzarownicyTrwa ||
+    document.getElementById("ekran-wyboru-czarownicy")
+        .classList.contains("aktywny") ||
+    document.getElementById("ekran-czarownicy")
+        .classList.contains("aktywny")
+) {
+    return;
+}
+            
     // OBSŁUGA BIAŁEJ KARTY TESTOWEJ NFC
             
 if (document.getElementById("ekran-testu-nfc")
