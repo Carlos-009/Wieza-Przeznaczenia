@@ -1482,6 +1482,8 @@ function pokazWynikCzarownicy(sukces, numerProby) {
 
     obrazCzarownicy.style.display = "block";
 
+    losowanieCzarownicyTrwa = true;
+
     // ZDOBYCIE ELIKSIRU
 
     if (sukces) {
@@ -1492,7 +1494,16 @@ function pokazWynikCzarownicy(sukces, numerProby) {
         nazwaCzarownicy.textContent =
             "✨ ELIKSIR NIEWIDZIALNOŚCI!";
 
-        przyciskPowrotCzarownicy.style.display = "block";
+        odtworzGlosCzarownicy(
+            "czarownica_eliksir.mp3",
+            () => {
+
+                losowanieCzarownicyTrwa = false;
+
+                przyciskPowrotCzarownicy.style.display = "block";
+
+            }
+        );
 
         return;
 
@@ -1510,7 +1521,16 @@ function pokazWynikCzarownicy(sukces, numerProby) {
         nazwaCzarownicy.textContent =
             "🧙‍♀️ Nie tym razem! Masz jeszcze jedną szansę!";
 
-        przyciskPonow.style.display = "block";
+        odtworzGlosCzarownicy(
+            "czarownica_pudlo1.mp3",
+            () => {
+
+                losowanieCzarownicyTrwa = false;
+
+                przyciskPonow.style.display = "block";
+
+            }
+        );
 
         return;
 
@@ -1521,7 +1541,16 @@ function pokazWynikCzarownicy(sukces, numerProby) {
     nazwaCzarownicy.textContent =
         "💀 Niestety, magia czarownicy dziś zawiodła!";
 
-    przyciskPowrotCzarownicy.style.display = "block";
+    odtworzGlosCzarownicy(
+        "czarownica_pudlo2.mp3",
+        () => {
+
+            losowanieCzarownicyTrwa = false;
+
+            przyciskPowrotCzarownicy.style.display = "block";
+
+        }
+    );
 
 }
 
