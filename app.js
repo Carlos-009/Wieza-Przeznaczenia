@@ -5274,6 +5274,8 @@ function odblokujSmoka() {
 
     przyciskSmoka.disabled = false;
     przyciskSmoka.style.opacity = "1";
+    document.getElementById("powrot-finalu").disabled = false;
+    document.getElementById("powrot-finalu").style.opacity = "1";
 }
 
 // AWARYJNY LIMIT NARRACJI NASTĘPNEJ RUNDY
