@@ -1594,7 +1594,8 @@ function pokazWynikCzarownicy(sukces, numerProby) {
 
     przyciskPonow.style.display = "none";
     przyciskPowrotCzarownicy.style.display = "none";
-
+    document.getElementById("odbierz-eliksir-czarownicy")
+    .style.display = "none";
     obrazCzarownicy.style.display = "block";
 
     losowanieCzarownicyTrwa = true;
