@@ -1666,8 +1666,36 @@ function pokazWynikCzarownicy(sukces, numerProby) {
 
         }
     );
-
 }
+
+// OBSŁUGA PRZYCISKU ODBIORU ELIKSIRU
+
+document.getElementById("odbierz-eliksir-czarownicy")
+    .addEventListener("click", () => {
+
+        if (
+            losowanieCzarownicyTrwa ||
+            glosCzarownicy ||
+            !ekranCzarownicy.classList.contains("aktywny")
+        ) {
+            return;
+        }
+
+        const kolor = wybranyRycerzCzarownicy;
+
+        if (!potwierdzOdbiorEliksiru(kolor)) {
+            return;
+        }
+
+        document.getElementById("odbierz-eliksir-czarownicy")
+            .style.display = "none";
+
+        nazwaCzarownicy.textContent =
+            "✨ Eliksir odebrany! Ruszaj dalej, dzielny rycerzu!";
+
+        przyciskPowrotCzarownicy.style.display = "block";
+
+    });
 
 // DRUGIE LOSOWANIE U CZAROWNICY
 
