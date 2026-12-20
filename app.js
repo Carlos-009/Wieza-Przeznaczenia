@@ -1309,6 +1309,30 @@ function resetujGre(automatyczny = false) {
 
 localStorage.removeItem("wieza_transakcja_startowa");
 
+    // RESET PAMIĘCI WIZYT U CZAROWNICY
+
+try {
+
+    localStorage.removeItem(kluczWizytCzarownicy);
+
+} catch (error) {
+
+    console.log("Błąd resetowania wizyt czarownicy:", error);
+
+    alert(
+        "Nie udało się zresetować wizyt czarownicy. " +
+        "Spróbuj ponownie."
+    );
+
+    return;
+
+}
+
+wizytyCzarownicy = {};
+wybranyRycerzCzarownicy = null;
+losowanieCzarownicyTrwa = false;
+bladPamieciCzarownicy = false;
+    
 // RESET CYFROWEGO BANKU PRZEDMIOTÓW
 
 bankPrzedmiotow = { ...bankPoczatkowy };
