@@ -1407,6 +1407,62 @@ audioPrzedmiotu.play().catch(error => {
 }
 // LOSOWANIE Z ANIMACJĄ
 
+// WYŚWIETLANIE WYNIKU LOSOWANIA U CZAROWNICY
+
+function pokazWynikCzarownicy(sukces, numerProby) {
+
+    const przyciskPonow = document.getElementById(
+        "ponow-losowanie-czarownicy"
+    );
+
+    przyciskPonow.style.display = "none";
+    przyciskPowrotCzarownicy.style.display = "none";
+
+    obrazCzarownicy.style.display = "block";
+
+    // ZDOBYCIE ELIKSIRU
+
+    if (sukces) {
+
+        obrazCzarownicy.src =
+            "https://wieza.bajkodruk3d-gry.pl/czarownica/eliksir.jpg";
+
+        nazwaCzarownicy.textContent =
+            "✨ ELIKSIR NIEWIDZIALNOŚCI!";
+
+        przyciskPowrotCzarownicy.style.display = "block";
+
+        return;
+
+    }
+
+    // NIEUDANE LOSOWANIE
+
+    obrazCzarownicy.src =
+        "https://wieza.bajkodruk3d-gry.pl/czarownica/pudlo.jpg";
+
+    // PIERWSZA NIEUDANA PRÓBA
+
+    if (numerProby === 1) {
+
+        nazwaCzarownicy.textContent =
+            "🧙‍♀️ Nie tym razem! Masz jeszcze jedną szansę!";
+
+        przyciskPonow.style.display = "block";
+
+        return;
+
+    }
+
+    // DRUGA NIEUDANA PRÓBA
+
+    nazwaCzarownicy.textContent =
+        "💀 Niestety, magia czarownicy dziś zawiodła!";
+
+    przyciskPowrotCzarownicy.style.display = "block";
+
+}
+
 // LOSOWANIE U CZAROWNICY Z FILMEM
 
 // ROZPOCZĘCIE I KONTYNUACJA WIZYTY U CZAROWNICY
