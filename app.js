@@ -169,6 +169,58 @@ try {
         return false;
 
     }
+}
+
+// BEZPIECZNE POTWIERDZENIE ODBIORU ELIKSIRU
+
+function potwierdzOdbiorEliksiru(kolor) {
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladPamieciCzarownicy ||
+        !wybraniRycerze.includes(kolor) ||
+        stanWizytyCzarownicy(kolor) !== "do_odebrania"
+    ) {
+        return false;
+    }
+
+    const noweWizyty = {
+        ...wizytyCzarownicy,
+
+        [kolor]: {
+            ...wizytyCzarownicy[kolor],
+            eliksirOdebrany: true
+        }
+    };
+
+    if (!sprawdzWizytyCzarownicy(noweWizyty)) {
+        return false;
+    }
+
+    try {
+
+        localStorage.setItem(
+            kluczWizytCzarownicy,
+            JSON.stringify(noweWizyty)
+        );
+
+        wizytyCzarownicy = noweWizyty;
+
+        return true;
+
+    } catch (error) {
+
+        console.log("Błąd zapisu odbioru eliksiru:", error);
+
+        alert(
+            "Nie udało się zapisać odbioru eliksiru. " +
+            "Spróbuj ponownie."
+        );
+
+        return false;
+
+    }
 
 }
 
