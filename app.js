@@ -1629,8 +1629,9 @@ function losujCzarownice() {
     const sukces = Math.random() < 0.2;
 
     const wizyta = {
-        wyniki: [...poprzednieWyniki, sukces]
-    };
+    wyniki: [...poprzednieWyniki, sukces],
+    eliksirOdebrany: false
+};
 
     // ZAPIS WYNIKU PRZED ODTWORZENIEM FILMU
 
