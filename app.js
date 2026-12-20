@@ -5458,26 +5458,58 @@ document.getElementById("losuj-sile-rycerza-final")
         video.muted = false;
         video.classList.add("odtwarzanie");
 
-        video.onended = () => {
+        // BEZPIECZNE ZAKOŃCZENIE FILMU RYCERZA
 
-            video.classList.remove("odtwarzanie");
-            video.pause();
-            video.removeAttribute("src");
-            video.load();
+let filmRycerzaZakonczony = false;
 
-            document.getElementById("wynik-finalu").innerHTML =
-                "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
-                "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
-                "<hr>" +
-                "<p>Teraz smok przygotowuje ognisty atak!</p>";
+function zakonczFilmRycerza() {
 
-            document.getElementById("losuj-ogien-smoka")
-                .style.display = "block";
-        };
+    if (filmRycerzaZakonczony) {
+        return;
+    }
 
-        video.play().catch(error => {
-            console.log("Błąd filmu rycerza w finale:", error);
-        });
+    filmRycerzaZakonczony = true;
+
+    clearTimeout(limitFilmuRycerza);
+
+    if (video.onended !== zakonczFilmRycerza) {
+        return;
+    }
+
+    zatrzymajVideo();
+
+    document.getElementById("wynik-finalu").innerHTML =
+        "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
+        "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
+        "<hr>" +
+        "<p>Teraz smok przygotowuje ognisty atak!</p>";
+
+    document.getElementById("losuj-ogien-smoka")
+        .style.display = "block";
+
+}
+
+// AWARYJNY LIMIT FILMU RYCERZA
+
+const limitFilmuRycerza = setTimeout(() => {
+
+    console.log("Przekroczono czas filmu rycerza.");
+
+    zakonczFilmRycerza();
+
+}, 30000);
+
+video.onended = zakonczFilmRycerza;
+
+video.onerror = zakonczFilmRycerza;
+
+video.play().catch(error => {
+
+    console.log("Błąd filmu rycerza w finale:", error);
+
+    zakonczFilmRycerza();
+
+});
 
     });
 
