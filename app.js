@@ -1405,7 +1405,69 @@ audioPrzedmiotu.play().catch(error => {
 
 });
 }
+
 // LOSOWANIE Z ANIMACJĄ
+// OBSŁUGA NARRACJI CZAROWNICY
+
+let glosCzarownicy = null;
+
+function odtworzGlosCzarownicy(plik, poZakonczeniu) {
+
+    if (glosCzarownicy) {
+        return;
+    }
+
+    const audio = new Audio(adresDzwieku(plik));
+
+    glosCzarownicy = audio;
+
+    let zakonczono = false;
+    let limitCzasu;
+
+    function zakonczNarracje() {
+
+        if (zakonczono) {
+            return;
+        }
+
+        zakonczono = true;
+
+        clearTimeout(limitCzasu);
+
+        audio.onended = null;
+        audio.onerror = null;
+
+        audio.pause();
+
+        if (glosCzarownicy !== audio) {
+            return;
+        }
+
+        glosCzarownicy = null;
+
+        if (
+            ekranCzarownicy.classList.contains("aktywny") &&
+            typeof poZakonczeniu === "function"
+        ) {
+            poZakonczeniu();
+        }
+
+    }
+
+    audio.onended = zakonczNarracje;
+    audio.onerror = zakonczNarracje;
+
+    limitCzasu = setTimeout(zakonczNarracje, 30000);
+
+    audio.play().catch(error => {
+
+        console.log("Błąd narracji czarownicy:", error);
+
+        zakonczNarracje();
+
+    });
+
+}
 
 // WYŚWIETLANIE WYNIKU LOSOWANIA U CZAROWNICY
 
