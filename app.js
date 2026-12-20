@@ -1195,27 +1195,67 @@ document.getElementById("powrot-z-banku")
 
 function zwrocWykorzystaneZetony(zetony) {
 
-    zetony.forEach(zeton => {
+    const poprzedniBank = { ...bankPrzedmiotow };
+    const nowyBank = { ...bankPrzedmiotow };
+
+    for (const zeton of zetony) {
 
         let id = null;
 
         if (zeton.typ === "atak") {
+
             id = "miecz" + zeton.wartosc;
 
         } else if (zeton.typ === "obrona") {
+
             id = "tarcza" + zeton.wartosc;
 
         } else if (zeton.typ === "atak_x2") {
+
             id = "atak_plus4";
 
         } else if (zeton.typ === "obrona_x2") {
+
             id = "obrona_plus4";
+
         }
 
-        if (id !== null) {
-            zwrocZeton(id);
+        if (
+            id !== null &&
+            Object.hasOwn(bankPoczatkowy, id) &&
+            nowyBank[id] < bankPoczatkowy[id]
+        ) {
+            nowyBank[id]++;
         }
-    });
+
+    }
+
+    bankPrzedmiotow = nowyBank;
+
+    try {
+
+        zapiszBank();
+
+        return true;
+
+    } catch (error) {
+
+        bankPrzedmiotow = poprzedniBank;
+
+        console.log(
+            "Błąd zwrotu wykorzystanych żetonów:",
+            error
+        );
+
+        alert(
+            "Nie udało się zapisać zwrotu żetonów. " +
+            "Spróbuj ponownie zatwierdzić wynik walki."
+        );
+
+        return false;
+
+    }
+
 }
 
 // PRAWDOPODOBIEŃSTWO LOSOWANIA PRZEDMIOTÓW
