@@ -299,7 +299,16 @@ przycisk.addEventListener("click", () => {
             przycisk.classList.add("rozpoczeta");
 
         }
+        
+// ELIKSIR OCZEKUJE NA ODBIÓR
 
+if (stan === "do_odebrania") {
+
+    opis = "✨ Eliksir do odebrania";
+
+    przycisk.classList.add("rozpoczeta");
+
+}
         if (stan === "zakonczona") {
 
             opis = "🔒 Wizyta wykorzystana";
