@@ -264,6 +264,29 @@ function stanWizytyCzarownicy(kolor) {
 
 }
 
+// SPRAWDZANIE POSIADANIA ELIKSIRU
+
+function czyRycerzMaEliksir(kolor) {
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladPamieciCzarownicy ||
+        !wybraniRycerze.includes(kolor)
+    ) {
+        return false;
+    }
+
+    const wizyta = wizytyCzarownicy[kolor];
+
+    return (
+        !!wizyta &&
+        wizyta.wyniki.includes(true) &&
+        wizyta.eliksirOdebrany === true
+    );
+
+}
+
 // GENEROWANIE PRZYCISKÓW RYCERZY U CZAROWNICY
 
 function pokazWyborRycerzaCzarownicy() {
