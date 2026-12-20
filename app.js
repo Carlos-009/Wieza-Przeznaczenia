@@ -176,8 +176,24 @@ try {
 
 function stanWizytyCzarownicy(kolor) {
 
-    const wyniki =
-        wizytyCzarownicy[kolor]?.wyniki || [];
+    const wizyta = wizytyCzarownicy[kolor];
+
+    if (!wizyta) {
+        return "dostepna";
+    }
+
+    const wyniki = wizyta.wyniki;
+
+    // ELIKSIR OCZEKUJE NA ODBIÓR
+
+    if (
+        wyniki.includes(true) &&
+        !wizyta.eliksirOdebrany
+    ) {
+        return "do_odebrania";
+    }
+
+    // WIZYTA ZAKOŃCZONA
 
     if (
         wyniki.includes(true) ||
@@ -185,6 +201,8 @@ function stanWizytyCzarownicy(kolor) {
     ) {
         return "zakonczona";
     }
+
+    // DRUGA PRÓBA DOSTĘPNA
 
     if (wyniki.length === 1) {
         return "rozpoczeta";
