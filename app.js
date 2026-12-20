@@ -2497,8 +2497,9 @@ if (graZakonczona) {
     if (!nowaGra) {
         return;
     }
-
-    resetujGre(true);
+if (!resetujGre(true)) {
+    return;
+}
 }
 
     // Zatrzymanie muzyki menu
