@@ -1463,6 +1463,32 @@ function pokazWynikCzarownicy(sukces, numerProby) {
 
 }
 
+// DRUGIE LOSOWANIE U CZAROWNICY
+
+document.getElementById("ponow-losowanie-czarownicy")
+    .addEventListener("click", () => {
+
+        const kolor = wybranyRycerzCzarownicy;
+
+        if (
+            graZakonczona ||
+            !przygodaRozpoczeta ||
+            bladPamieciCzarownicy ||
+            losowanieCzarownicyTrwa ||
+            !wybraniRycerze.includes(kolor) ||
+            !ekranCzarownicy.classList.contains("aktywny")
+        ) {
+            return;
+        }
+
+        if (stanWizytyCzarownicy(kolor) !== "rozpoczeta") {
+            return;
+        }
+
+        losujCzarownice();
+
+    });
+
 // LOSOWANIE U CZAROWNICY Z FILMEM
 
 // ROZPOCZĘCIE I KONTYNUACJA WIZYTY U CZAROWNICY
