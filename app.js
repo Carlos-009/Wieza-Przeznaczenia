@@ -5447,6 +5447,8 @@ function odblokujLosowanieSmoka() {
 
     przyciskLosowaniaSmoka.disabled = false;
     przyciskLosowaniaSmoka.style.opacity = "1";
+document.getElementById("powrot-finalu").disabled = false;
+document.getElementById("powrot-finalu").style.opacity = "1";
 }
 
 // AWARYJNY LIMIT NARRACJI ROZPOCZĘCIA FINAŁU
