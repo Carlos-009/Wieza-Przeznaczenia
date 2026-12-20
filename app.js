@@ -289,29 +289,6 @@ function pokazWyborRycerzaCzarownicy() {
         "wybor-rycerza-czarownicy"
     );
     
-// OBSŁUGA WYBORU RYCERZA
-
-przycisk.addEventListener("click", () => {
-
-    if (
-        graZakonczona ||
-        !przygodaRozpoczeta ||
-        bladPamieciCzarownicy ||
-        losowanieCzarownicyTrwa ||
-        !wybraniRycerze.includes(kolor) ||
-        stanWizytyCzarownicy(kolor) === "zakonczona" ||
-        !document.getElementById("ekran-wyboru-czarownicy")
-            .classList.contains("aktywny")
-    ) {
-        return;
-    }
-
-    wybranyRycerzCzarownicy = kolor;
-
-    rozpocznijWizyteCzarownicy();
-
-});
-    
     kontener.innerHTML = "";
 
     wybranyRycerzCzarownicy = null;
@@ -372,7 +349,28 @@ if (stan === "do_odebrania") {
         przycisk.innerHTML =
             "<span>🛡️ " + nazwy[kolor] + " RYCERZ</span>" +
             "<small>" + opis + "</small>";
+// OBSŁUGA WYBORU RYCERZA
 
+przycisk.addEventListener("click", () => {
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladPamieciCzarownicy ||
+        losowanieCzarownicyTrwa ||
+        !wybraniRycerze.includes(kolor) ||
+        stanWizytyCzarownicy(kolor) === "zakonczona" ||
+        !document.getElementById("ekran-wyboru-czarownicy")
+            .classList.contains("aktywny")
+    ) {
+        return;
+    }
+
+    wybranyRycerzCzarownicy = kolor;
+
+    rozpocznijWizyteCzarownicy();
+
+});
         kontener.appendChild(przycisk);
 
     });
