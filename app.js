@@ -5153,7 +5153,58 @@ document.getElementById("powrot-eliksiru")
 document.getElementById("wybierz-final-smok")
     .addEventListener("click", () => {
         pokazEkran("ekran-finalu");
-// WYŚWIETLANIE TYLKO UCZESTNIKÓW ROZGRYWKI
+
+        // RESET STANU POPRZEDNIEGO FINAŁU
+
+punktyRycerzaFinal = 0;
+punktySmokaFinal = 0;
+numerRundyFinal = 1;
+
+silaSmoka = 0;
+silaRycerzaFinal = 0;
+ogienSmoka = 0;
+
+rundaFinaluRozliczona = false;
+
+// RESET TABLICY PUNKTÓW
+
+document.getElementById("punkty-rycerza")
+    .textContent = "0";
+
+document.getElementById("punkty-smoka")
+    .textContent = "0";
+
+document.getElementById("numer-rundy")
+    .textContent = "1";
+
+// PRZYWRÓCENIE WYBORU RYCERZA
+
+document.getElementById("wybor-koloru-rycerza")
+    .style.display = "block";
+
+// UKRYCIE PRZYCISKÓW POPRZEDNIEJ WALKI
+
+[
+    "rozpocznij-walke-smokiem",
+    "losuj-sile-smoka",
+    "losuj-sile-rycerza-final",
+    "losuj-ogien-smoka",
+    "przejdz-do-zetonow-finalu",
+    "nastepna-runda-finalu",
+    "zakoncz-przegrana-finalu",
+    "zakonczenie-gry-finalu"
+].forEach(id => {
+
+    const przycisk = document.getElementById(id);
+
+    przycisk.style.display = "none";
+    przycisk.disabled = false;
+    przycisk.style.opacity = "1";
+    przycisk.style.cursor = "pointer";
+
+});
+        
+        // WYŚWIETLANIE TYLKO UCZESTNIKÓW ROZGRYWKI
 
 wybranyKolorRycerza = null;
 
