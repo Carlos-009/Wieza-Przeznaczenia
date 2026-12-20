@@ -5253,7 +5253,9 @@ const przyciskSmoka =
 
 przyciskSmoka.disabled = true;
 przyciskSmoka.style.opacity = "0.4";
-
+document.getElementById("powrot-finalu").disabled = true;
+document.getElementById("powrot-finalu").style.opacity = "0.4";
+        
 // ODBLOKOWANIE PO ZAKOŃCZENIU NARRACJI
 
 let narracjaRundyZakonczona = false;
