@@ -5705,7 +5705,8 @@ function zakonczFilmOgnia() {
 
             przyciskZetonow.disabled = true;
             przyciskZetonow.style.opacity = "0.4";
-
+            document.getElementById("powrot-finalu").disabled = true;
+            document.getElementById("powrot-finalu").style.opacity = "0.4";
             let narracjaOgniaZakonczona = false;
 
             function odblokujZetony() {
@@ -5722,6 +5723,8 @@ function zakonczFilmOgnia() {
 
                 przyciskZetonow.disabled = false;
                 przyciskZetonow.style.opacity = "1";
+                document.getElementById("powrot-finalu").disabled = false;
+                document.getElementById("powrot-finalu").style.opacity = "1";
             }
 
             // AWARYJNY LIMIT NARRACJI OGNIA SMOKA
