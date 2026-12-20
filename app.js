@@ -4920,19 +4920,40 @@ document.getElementById("mam-eliksir")
         // Reset wyboru rycerza
         wybranyKolorEliksiru = null;
 
-        // WYŚWIETLANIE TYLKO UCZESTNIKÓW ROZGRYWKI
+        // WYŚWIETLANIE RYCERZY I KONTROLA ELIKSIRU
 
 document.querySelectorAll("[data-eliksir]")
     .forEach(przycisk => {
 
         const kolor = przycisk.dataset.eliksir;
 
+        const uczestnik =
+            wybraniRycerze.includes(kolor);
+
+        const maEliksir =
+            czyRycerzMaEliksir(kolor);
+
         przycisk.style.display =
-            wybraniRycerze.includes(kolor)
-                ? ""
-                : "none";
+            uczestnik ? "" : "none";
+
+        przycisk.disabled = !maEliksir;
+
+        przycisk.style.opacity =
+            maEliksir ? "1" : "0.4";
+
+        przycisk.style.cursor =
+            maEliksir ? "pointer" : "not-allowed";
 
         przycisk.classList.remove("wybrany-rycerz");
+
+        const nazwa = dostepniRycerze[kolor].nazwa;
+
+        przycisk.textContent =
+            maEliksir
+                ? "✨ " + nazwa.toUpperCase() +
+                  " – POSIADA ELIKSIR"
+                : "🔒 " + nazwa.toUpperCase() +
+                  " – BRAK ELIKSIRU";
 
     });
 
