@@ -441,6 +441,21 @@ function rozpocznijWizyteCzarownicy() {
 
     przyciskPowrotCzarownicy.style.display = "none";
 
+    // ODZYSKIWANIE NIEODEBRANEGO ELIKSIRU
+
+if (stan === "do_odebrania") {
+
+    const numerProby =
+        wizytyCzarownicy[kolor].wyniki.length;
+
+    pokazEkran("ekran-czarownicy");
+
+    pokazWynikCzarownicy(true, numerProby);
+
+    return;
+
+}
+    
     // PIERWSZA WIZYTA
 
     if (stan === "dostepna") {
