@@ -1756,7 +1756,9 @@ function losujCzarownice() {
         bladPamieciCzarownicy ||
         losowanieCzarownicyTrwa ||
         !wybraniRycerze.includes(kolor) ||
-        stanWizytyCzarownicy(kolor) === "zakonczona"
+        !["dostepna", "rozpoczeta"].includes(
+    stanWizytyCzarownicy(kolor)
+)
     ) {
         return;
     }
