@@ -1434,8 +1434,6 @@ if (glosWyposazeniaStartowego) {
 
 // USUNIĘCIE ZAPISANEGO STANU GRACZY
 
-localStorage.removeItem("wieza_stan_graczy");
-
 aktualizujWyborRycerzy();
     
     // USUNIĘCIE STAREJ PAMIĘCI ŻETONÓW
