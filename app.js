@@ -1582,7 +1582,119 @@ document.getElementById("ponow-losowanie-czarownicy")
 
 // LOSOWANIE U CZAROWNICY Z FILMEM
 
-// ROZPOCZĘCIE I KONTYNUACJA WIZYTY U CZAROWNICY
+function losujCzarownice() {
+
+    const kolor = wybranyRycerzCzarownicy;
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladPamieciCzarownicy ||
+        losowanieCzarownicyTrwa ||
+        !wybraniRycerze.includes(kolor) ||
+        stanWizytyCzarownicy(kolor) === "zakonczona"
+    ) {
+        return;
+    }
+
+    const poprzednieWyniki =
+        wizytyCzarownicy[kolor]?.wyniki || [];
+
+    const numerProby = poprzednieWyniki.length + 1;
+
+    // LOSOWANIE – 20% SZANS NA ELIKSIR
+
+    const sukces = Math.random() < 0.2;
+
+    const wizyta = {
+        wyniki: [...poprzednieWyniki, sukces]
+    };
+
+    // ZAPIS WYNIKU PRZED ODTWORZENIEM FILMU
+
+    if (!zapiszWizyteCzarownicy(kolor, wizyta)) {
+        return;
+    }
+
+    losowanieCzarownicyTrwa = true;
+
+    pokazEkran("ekran-czarownicy");
+
+    document.getElementById("ponow-losowanie-czarownicy")
+        .style.display = "none";
+
+    przyciskPowrotCzarownicy.style.display = "none";
+
+    const panelCzarownicy =
+        ekranCzarownicy.querySelector(".panel");
+
+    panelCzarownicy.classList.remove("magiczne-wejscie");
+
+    nazwaCzarownicy.textContent =
+        "🧙‍♀️ Czarownica warzy eliksir... " +
+        "Próba " + numerProby + " z 2";
+
+    obrazCzarownicy.style.display = "none";
+
+    // ODTWARZANIE FILMU
+
+    zatrzymajVideo();
+
+    video.src =
+        "https://wieza.bajkodruk3d-gry.pl/czarownica/czarownica_czaruje.mp4";
+
+    video.loop = false;
+    video.controls = false;
+    video.muted = false;
+
+    video.classList.add("odtwarzanie");
+
+    let zakonczono = false;
+    let limitCzasu;
+
+    function zakonczFilmCzarownicy() {
+
+        if (zakonczono) {
+            return;
+        }
+
+        zakonczono = true;
+
+        clearTimeout(limitCzasu);
+
+        if (video.onended !== zakonczFilmCzarownicy) {
+            return;
+        }
+
+        zatrzymajVideo();
+
+        void panelCzarownicy.offsetWidth;
+
+        panelCzarownicy.classList.add("magiczne-wejscie");
+
+        losowanieCzarownicyTrwa = false;
+
+        pokazWynikCzarownicy(sukces, numerProby);
+
+    }
+
+    video.onended = zakonczFilmCzarownicy;
+    video.onerror = zakonczFilmCzarownicy;
+
+    limitCzasu = setTimeout(
+        zakonczFilmCzarownicy,
+        30000
+    );
+
+    video.play().catch(error => {
+
+        console.log("Błąd filmu czarownicy:", error);
+
+        zakonczFilmCzarownicy();
+
+    });
+
+}
 
 przyciskPowrotCzarownicy.addEventListener("click", () => {
     zatrzymajVideo();
