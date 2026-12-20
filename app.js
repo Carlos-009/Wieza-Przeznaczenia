@@ -1718,11 +1718,36 @@ function losujCzarownice() {
 
 }
 
+// POWRÓT PO ZAKOŃCZENIU WIZYTY U CZAROWNICY
+
 przyciskPowrotCzarownicy.addEventListener("click", () => {
+
+    if (
+        losowanieCzarownicyTrwa ||
+        glosCzarownicy ||
+        bladPamieciCzarownicy ||
+        !wybraniRycerze.includes(wybranyRycerzCzarownicy) ||
+        !ekranCzarownicy.classList.contains("aktywny")
+    ) {
+        return;
+    }
+
+    if (
+        stanWizytyCzarownicy(wybranyRycerzCzarownicy)
+            !== "zakonczona"
+    ) {
+        return;
+    }
+
     zatrzymajVideo();
-    video.onended = null;
-    video.onerror = null;
+
+    wybranyRycerzCzarownicy = null;
+
     pokazEkran("ekran-gry");
+
+    wynik.textContent =
+        "🟢 NFC aktywne — przyłóż kolejny tag.";
+
 });
 
 function losujPrzedmiot(startowe = false) {
