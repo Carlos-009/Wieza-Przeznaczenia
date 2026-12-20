@@ -1666,6 +1666,12 @@ function odtworzGlosCzarownicy(plik, poZakonczeniu) {
 
 function pokazWynikCzarownicy(sukces, numerProby) {
 
+    // ZAPEWNIENIE WIDOCZNOŚCI PANELU CZAROWNICY
+
+const panelCzarownicy =
+    ekranCzarownicy.querySelector(".panel");
+
+panelCzarownicy.classList.add("magiczne-wejscie");
     const przyciskPonow = document.getElementById(
         "ponow-losowanie-czarownicy"
     );
