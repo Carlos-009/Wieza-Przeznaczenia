@@ -1611,15 +1611,20 @@ function pokazWynikCzarownicy(sukces, numerProby) {
             "✨ ELIKSIR NIEWIDZIALNOŚCI!";
 
         odtworzGlosCzarownicy(
-            "czarownica_eliksir.mp3",
-            () => {
+    "czarownica_eliksir.mp3",
+    () => {
 
-                losowanieCzarownicyTrwa = false;
+        losowanieCzarownicyTrwa = false;
 
-                przyciskPowrotCzarownicy.style.display = "block";
+        nazwaCzarownicy.textContent =
+            "✨ ELIKSIR NIEWIDZIALNOŚCI! " +
+            "Pobierz żeton i potwierdź jego odbiór.";
 
-            }
-        );
+        document.getElementById("odbierz-eliksir-czarownicy")
+            .style.display = "block";
+
+    }
+);
 
         return;
 
