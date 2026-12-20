@@ -4068,15 +4068,39 @@ for (const record of message.records) {
     pokazWyborRycerzaCzarownicy();
 
 } else if (tekst === "walka") {
-    pokazEkran("ekran-wyboru-walki");
-    wynik.textContent = "Wybierz, jaką walkę teraz stoczysz.";
 
-    odtworzGlosPojedynku("wybor_walki", [
+    const dostepnyEliksir =
+        wybraniRycerze.some(kolor =>
+            czyRycerzMaEliksir(kolor)
+        );
+
+    const przyciskEliksiru =
+        document.getElementById("mam-eliksir");
+
+    przyciskEliksiru.disabled = !dostepnyEliksir;
+
+    przyciskEliksiru.style.opacity =
+        dostepnyEliksir ? "1" : "0.4";
+
+    pokazEkran("ekran-wyboru-walki");
+
+    wynik.textContent =
+        "Wybierz, jaką walkę teraz stoczysz.";
+
+    const przyciskiWalki = [
         "wybierz-walke-rycerzy",
         "wybierz-final-smok",
-        "mam-eliksir",
         "powrot-z-walki"
-    ]);
+    ];
+
+    if (dostepnyEliksir) {
+        przyciskiWalki.push("mam-eliksir");
+    }
+
+    odtworzGlosPojedynku(
+        "wybor_walki",
+        przyciskiWalki
+    );
 
 } else {
     wynik.textContent = "Nieznany tag: " + tekst;
