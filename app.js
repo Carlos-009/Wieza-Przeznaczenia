@@ -3816,7 +3816,7 @@ for (const record of message.records) {
     losujPrzedmiot();
 
 } else if (tekst === "czarownica") {
-    losujCzarownice();
+    pokazWyborRycerzaCzarownicy();
 
 } else if (tekst === "walka") {
     pokazEkran("ekran-wyboru-walki");
