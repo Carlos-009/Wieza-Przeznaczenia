@@ -1507,6 +1507,7 @@ bladOdzyskiwaniaTransakcji = false;
     if (!automatyczny) {
         alert("Gra została zresetowana! Cyfrowy bank przedmiotów jest pełny. Można rozpocząć nową rozgrywkę.");
     }
+return true;
 }
 
 // AKTUALNIE WYLOSOWANY PRZEDMIOT
