@@ -1367,38 +1367,46 @@ function resetujGre(automatyczny = false) {
         }
     }
 
-// USUNIĘCIE NIEDOKOŃCZONEJ TRANSAKCJI
-
-localStorage.removeItem("wieza_transakcja_startowa");
-
-    // RESET PAMIĘCI WIZYT U CZAROWNICY
+// BEZPIECZNY RESET PAMIĘCI GRY
 
 try {
 
+    localStorage.setItem(
+        "wieza_bank",
+        JSON.stringify(bankPoczatkowy)
+    );
+
+    localStorage.removeItem("wieza_transakcja_startowa");
     localStorage.removeItem(kluczWizytCzarownicy);
+    localStorage.removeItem("wieza_stan_graczy");
+    localStorage.removeItem("wieza_specjalne");
+    localStorage.removeItem("wieza_gra_zakonczona");
 
 } catch (error) {
 
-    console.log("Błąd resetowania wizyt czarownicy:", error);
+    bladOdzyskiwaniaTransakcji = true;
+
+    console.error("Błąd resetowania gry:", error);
 
     alert(
-        "Nie udało się zresetować wizyt czarownicy. " +
-        "Spróbuj ponownie."
+        "Nie udało się całkowicie zresetować gry. " +
+        "Spróbuj ponownie wykonać reset."
     );
 
-    return;
+    return false;
 
 }
+
+// RESET PAMIĘCI WIZYT U CZAROWNICY
 
 wizytyCzarownicy = {};
 wybranyRycerzCzarownicy = null;
 losowanieCzarownicyTrwa = false;
 bladPamieciCzarownicy = false;
-    
+
 // RESET CYFROWEGO BANKU PRZEDMIOTÓW
 
 bankPrzedmiotow = { ...bankPoczatkowy };
-zapiszBank();
     
 // RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
 
