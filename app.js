@@ -1438,12 +1438,9 @@ aktualizujWyborRycerzy();
     
     // USUNIĘCIE STAREJ PAMIĘCI ŻETONÓW
 
-    localStorage.removeItem("wieza_specjalne");
-
     // ODBLOKOWANIE NOWEJ ROZGRYWKI
 
     graZakonczona = false;
-    localStorage.removeItem("wieza_gra_zakonczona");
 
     // RESET WYNIKÓW WALKI ZE SMOKIEM
 
