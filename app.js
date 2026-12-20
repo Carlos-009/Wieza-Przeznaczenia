@@ -5014,12 +5014,13 @@ if (!czyRycerzMaEliksir(button.dataset.eliksir)) {
 document.getElementById("uzyj-eliksiru")
     .addEventListener("click", () => {
 
-        // KONTROLA UCZESTNIKA ROZGRYWKI
+        // KONTROLA UPRAWNIEŃ DO UŻYCIA ELIKSIRU
 
 if (
-    graZakonczona ||
     !wybranyKolorEliksiru ||
-    !wybraniRycerze.includes(wybranyKolorEliksiru)
+    !czyRycerzMaEliksir(wybranyKolorEliksiru) ||
+    !document.getElementById("ekran-eliksiru")
+        .classList.contains("aktywny")
 ) {
     return;
 }
