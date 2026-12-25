@@ -1427,28 +1427,68 @@
 </section>
     
     <section id="ekran-gry" class="ekran">
-        <div class="panel">
-            <h1>⚔️ ROZGRYWKA</h1>
-            <div id="wynik">Przyłóż tag NFC</div>
-            <button class="menu-przycisk" id="skanuj">
-                📡 AKTYWUJ NFC
-            </button>
-          <button class="menu-przycisk"
-        id="sprawdz-kolejnosc-graczy">
-          👑 KOLEJNOŚĆ GRACZY
-          </button>
-            <!-- PRZYCISK OBSŁUGI PUŁAPKI -->
-          <button class="menu-przycisk" id="otworz-pulapke">
-           ⊗ PUŁAPKA
-          </button>
-            <button class="menu-przycisk" id="otworz-bank">
-                🏰 BANK PRZEDMIOTÓW
-            </button>
-            <button class="maly-przycisk" id="powrot-menu">
-                ← POWRÓT DO MENU
-            </button>
+
+    <!-- INFORMACJA O AKTUALNEJ TURZE -->
+
+    <div id="panel-aktualnej-tury">
+
+        <div id="numer-rundy-gry">
+            RUNDA 1
         </div>
-    </section>
+
+        <div id="aktualny-rycerz-gry">
+            Oczekiwanie na rozpoczęcie gry
+        </div>
+
+        <div id="nastepny-rycerz-gry"></div>
+
+    </div>
+
+    <div class="panel">
+
+        <h1>⚔️ ROZGRYWKA</h1>
+
+        <div id="wynik">Przyłóż tag NFC</div>
+
+        <button class="menu-przycisk" id="skanuj">
+            📡 AKTYWUJ NFC
+        </button>
+
+        <!-- STARY PRZYCISK KOLEJNOŚCI GRACZY -->
+
+        <button class="menu-przycisk"
+                id="sprawdz-kolejnosc-graczy"
+                style="display:none !important;">
+            👑 KOLEJNOŚĆ GRACZY
+        </button>
+
+        <!-- OBSŁUGA PUŁAPKI -->
+
+        <button class="menu-przycisk" id="otworz-pulapke">
+            ⊗ PUŁAPKA
+        </button>
+
+        <!-- BANK PRZEDMIOTÓW -->
+
+        <button class="menu-przycisk" id="otworz-bank">
+            🏰 BANK PRZEDMIOTÓW
+        </button>
+
+        <!-- ZAKOŃCZENIE TURY -->
+
+        <button class="menu-przycisk"
+                id="zakoncz-ture"
+                disabled>
+            ZAKOŃCZ TURĘ ➜
+        </button>
+
+        <button class="maly-przycisk" id="powrot-menu">
+            ← POWRÓT DO MENU
+        </button>
+
+    </div>
+
+</section>
     
     <!-- EKRAN BANKU PRZEDMIOTÓW -->
 
