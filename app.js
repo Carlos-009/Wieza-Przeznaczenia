@@ -1347,7 +1347,7 @@ function wylosujZBanku(startowe = false) {
 
 // WERSJONOWANIE PLIKÓW DŹWIĘKOWYCH
 
-const wersjaDzwiekow = 1;
+const wersjaDzwiekow = 2;
 
 const adresDzwieku = nazwa =>
     "https://wieza.bajkodruk3d-gry.pl/dzwieki/" +
