@@ -2945,6 +2945,46 @@ function pobierzNastepnegoRycerza() {
     return kolejnoscGraczy[nastepnyIndeks] || null;
 }
 
+// WYŚWIETLANIE AKTUALNEJ TURY
+
+function aktualizujPanelTury() {
+
+    const panel = document.getElementById("panel-aktualnej-tury");
+    const numer = document.getElementById("numer-rundy-gry");
+    const aktualny = document.getElementById("aktualny-rycerz-gry");
+    const nastepny = document.getElementById("nastepny-rycerz-gry");
+    const przycisk = document.getElementById("zakoncz-ture");
+
+    const kolorAktualnego = pobierzAktualnegoRycerza();
+    const kolorNastepnego = pobierzNastepnegoRycerza();
+
+    numer.textContent = "RUNDA " + numerRundyGry;
+
+    if (!kolorAktualnego || !kolorNastepnego) {
+
+        aktualny.textContent = "Oczekiwanie na rozpoczęcie gry";
+        nastepny.textContent = "";
+        przycisk.disabled = true;
+
+        panel.style.setProperty("--kolor-tury", "#d8b565");
+
+        return;
+    }
+
+    const rycerz = dostepniRycerze[kolorAktualnego];
+    const kolejnyRycerz = dostepniRycerze[kolorNastepnego];
+
+    panel.style.setProperty("--kolor-tury", rycerz.kolor);
+
+    aktualny.textContent =
+        "🛡️ " + rycerz.nazwa.toUpperCase() + " RYCERZ";
+
+    nastepny.textContent =
+        "Następny: " + kolejnyRycerz.nazwa + " rycerz";
+
+    przycisk.disabled = graZakonczona;
+}
+
 // AKTUALIZACJA WYBORU RYCERZY
 
 function aktualizujWyborRycerzy() {
