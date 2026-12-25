@@ -2210,6 +2210,26 @@ function odblokujEkranStartowy() {
     videoStartowe.style.display = "none";
 
     przyciskStart.style.display = "block";
+
+    // KOMUNIKAT O POZIOMYM USTAWIENIU TELEFONU
+
+    const komunikatOrientacji = document.getElementById(
+        "komunikat-orientacji-start"
+    );
+
+    let pierwszeUruchomienie = false;
+
+    try {
+        pierwszeUruchomienie =
+            localStorage.getItem("wieza_intro_pokazane") !== "tak";
+    } catch (error) {
+        console.log("Brak dostępu do pamięci Intro:", error);
+    }
+
+    if (komunikatOrientacji) {
+        komunikatOrientacji.style.display =
+            pierwszeUruchomienie ? "block" : "none";
+    }
 }
 
 // MAKSYMALNY CZAS OCZEKIWANIA NA FILM
