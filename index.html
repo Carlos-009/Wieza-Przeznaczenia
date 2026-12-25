@@ -1008,6 +1008,57 @@
     font-size: 17px;
     line-height: 1.5;
 }
+      /* PANEL AKTUALNEJ TURY */
+
+#panel-aktualnej-tury {
+    --kolor-tury: #d8b565;
+
+    width: 100%;
+    max-width: 600px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    margin: 0 auto 15px;
+    padding: 14px 10px;
+    border: 2px solid var(--kolor-tury);
+    border-radius: 16px;
+    background: rgba(25, 20, 35, 0.95);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+#numer-rundy-gry {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff0bd;
+    margin-bottom: 6px;
+}
+
+#aktualny-rycerz-gry {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--kolor-tury);
+    margin-bottom: 8px;
+}
+
+#nastepny-rycerz-gry {
+    font-size: 15px;
+    color: #d8cbb5;
+}
+
+/* PRZYCISK ZAKOŃCZENIA TURY */
+
+#zakoncz-ture {
+    background: linear-gradient(145deg, #354b2c, #22351c);
+    border: 2px solid #93bc69;
+    color: #fff0bd;
+    box-shadow: 0 0 12px rgba(130, 180, 90, 0.3);
+}
+
+#zakoncz-ture:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+}
         
     </style>
 </head>
