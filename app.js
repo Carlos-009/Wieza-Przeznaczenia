@@ -2913,6 +2913,38 @@ let wybraniRycerze = [];
 let kolejnoscGraczy = [];
 
 let indeksWyposazeniaStartowego = 0;
+
+// SYSTEM RUND I TUR GRACZY
+
+let numerRundyGry = 1;
+let indeksAktualnegoRycerza = 0;
+let systemTurAktywny = false;
+
+// ROZPOZNAWANIE AKTUALNEGO RYCERZA
+
+function pobierzAktualnegoRycerza() {
+
+    if (!systemTurAktywny || kolejnoscGraczy.length < 2) {
+        return null;
+    }
+
+    return kolejnoscGraczy[indeksAktualnegoRycerza] || null;
+}
+
+// ROZPOZNAWANIE NASTĘPNEGO RYCERZA
+
+function pobierzNastepnegoRycerza() {
+
+    if (!systemTurAktywny || kolejnoscGraczy.length < 2) {
+        return null;
+    }
+
+    const nastepnyIndeks =
+        (indeksAktualnegoRycerza + 1) % kolejnoscGraczy.length;
+
+    return kolejnoscGraczy[nastepnyIndeks] || null;
+}
+
 // AKTUALIZACJA WYBORU RYCERZY
 
 function aktualizujWyborRycerzy() {
