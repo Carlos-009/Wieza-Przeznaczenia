@@ -2984,6 +2984,57 @@ function aktualizujPanelTury() {
 
     przycisk.disabled = graZakonczona;
 }
+// ZABEZPIECZENIE PRZED PODWÓJNYM ZAKOŃCZENIEM TURY
+
+let ostatnieZakonczenieTury = -Infinity;
+
+// PRZEJŚCIE DO NASTĘPNEGO RYCERZA
+
+function zakonczTureRycerza() {
+
+    if (!systemTurAktywny || graZakonczona) {
+        return;
+    }
+
+    if (kolejnoscGraczy.length < 2) {
+        return;
+    }
+
+    if (!document.getElementById("ekran-gry")
+        .classList.contains("aktywny")) {
+        return;
+    }
+
+    if (video.classList.contains("odtwarzanie")) {
+        return;
+    }
+
+    const teraz = performance.now();
+
+    if (teraz - ostatnieZakonczenieTury < 1000) {
+        return;
+    }
+
+    ostatnieZakonczenieTury = teraz;
+
+    indeksAktualnegoRycerza++;
+
+    // ZAKOŃCZENIE PEŁNEJ RUNDY
+
+    if (indeksAktualnegoRycerza >= kolejnoscGraczy.length) {
+
+        indeksAktualnegoRycerza = 0;
+        numerRundyGry++;
+
+    }
+
+    aktualizujPanelTury();
+}
+
+// OBSŁUGA PRZYCISKU ZAKOŃCZENIA TURY
+
+document.getElementById("zakoncz-ture")
+    .addEventListener("click", zakonczTureRycerza);
 
 // AKTUALIZACJA WYBORU RYCERZY
 
