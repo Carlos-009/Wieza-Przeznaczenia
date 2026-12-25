@@ -3904,9 +3904,16 @@ document.getElementById("rozpocznij-przygode")
             return;
         }
 
-        // ZAPIS ROZPOCZĘCIA PRZYGODY
+                // ZAPIS ROZPOCZĘCIA PRZYGODY
 
         przygodaRozpoczeta = true;
+
+        // URUCHOMIENIE SYSTEMU TUR
+
+        numerRundyGry = 1;
+        indeksAktualnegoRycerza = 0;
+        systemTurAktywny = true;
+        ostatnieZakonczenieTury = -Infinity;
 
         try {
 
@@ -3915,6 +3922,7 @@ document.getElementById("rozpocznij-przygode")
         } catch (error) {
 
             przygodaRozpoczeta = false;
+            systemTurAktywny = false;
 
             console.log(
                 "Błąd zapisu rozpoczęcia przygody:",
@@ -3929,6 +3937,8 @@ document.getElementById("rozpocznij-przygode")
         }
 
         trybLosowaniaStartowego = false;
+
+        aktualizujPanelTury();
 
         pokazEkran("ekran-gry");
 
