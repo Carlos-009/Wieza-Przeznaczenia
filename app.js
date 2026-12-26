@@ -3028,13 +3028,42 @@ function zakonczTureRycerza() {
 
     }
 
-        // ZAPIS AKTUALNEJ RUNDY I TURY
+            // ZAPIS AKTUALNEJ RUNDY I TURY
 
     try {
 
         zapiszStanGraczy();
 
     } catch (error) {
+
+        // COFNIĘCIE ZMIANY TURY W RAZIE BŁĘDU
+
+        if (indeksAktualnegoRycerza === 0) {
+
+            indeksAktualnegoRycerza =
+                kolejnoscGraczy.length - 1;
+
+            numerRundyGry--;
+
+        } else {
+
+            indeksAktualnegoRycerza--;
+
+        }
+
+        ostatnieZakonczenieTury = -Infinity;
+
+        aktualizujPanelTury();
+
+        console.log("Błąd zapisu tury:", error);
+
+        alert("Nie udało się zapisać tury. Spróbuj ponownie.");
+
+        return;
+    }
+
+    aktualizujPanelTury();
+}
 
         // PRZYWRÓCENIE POPRZEDN
 
