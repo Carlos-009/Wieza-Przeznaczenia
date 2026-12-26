@@ -3410,7 +3410,51 @@ if (
 
 narracjaStartowaOdtworzona =
     zapis.narracjaStartowaOdtworzona === true;
-       // ODZYSKANIE STANU RUND I TUR GRACZY
+     
+        // ODZYSKANIE EKWIPUNKÓW RYCERZY
+
+if (Object.hasOwn(zapis, "ekwipunkiRycerzy")) {
+
+    if (!czyEkwipunkiSpojneZBankiem(
+        bankPrzedmiotow,
+        zapis.ekwipunkiRycerzy,
+        kolejnoscGraczy
+    )) {
+
+        bladOdzyskiwaniaTransakcji = true;
+
+        console.error(
+            "Niezgodność zapisanych ekwipunków z bankiem."
+        );
+
+        return;
+    }
+
+    ekwipunkiRycerzy = zapis.ekwipunkiRycerzy;
+
+} else {
+
+    // ZABEZPIECZENIE STARSZYCH ZAPISÓW GRY
+
+    if (
+        indeksWyposazeniaStartowego > 0 ||
+        przygodaRozpoczeta ||
+        Object.keys(bankPoczatkowy).some(id =>
+            bankPrzedmiotow[id] !== bankPoczatkowy[id]
+        )
+    ) {
+
+        bladOdzyskiwaniaTransakcji = true;
+
+        console.warn(
+            "Starszy zapis gry bez ekwipunków. Wymagany reset."
+        );
+
+        return;
+    }
+}
+        
+        // ODZYSKANIE STANU RUND I TUR GRACZY
 
 numerRundyGry = 1;
 indeksAktualnegoRycerza = 0;
