@@ -3843,7 +3843,35 @@ if (zapis.oczekujacyPrzedmiotGry != null) {
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
+// ODZYSKANIE UTRACONYCH TUR RYCERZY
 
+utraconeTuryRycerzy = {
+    niebieski: 0,
+    czerwony: 0,
+    zloty: 0,
+    srebrny: 0
+};
+
+for (const kolor of kolejnoscGraczy) {
+
+    if (zapis.utraconeTuryRycerzy?.[kolor] === 1) {
+
+        utraconeTuryRycerzy[kolor] = 1;
+
+    }
+}
+
+// ODZYSKANIE ETAPU OBSŁUGI PUŁAPKI
+
+const zapisanyEtapPulapki = zapis.etapPulapkiTury;
+
+etapPulapkiTury = (
+    systemTurAktywny &&
+    przygodaRozpoczeta &&
+    ["wybor", "kostka", "rozliczona"]
+        .includes(zapisanyEtapPulapki)
+) ? zapisanyEtapPulapki : null;
+        
         console.log("Błąd odczytu stanu graczy:", error);
 
     }
