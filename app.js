@@ -1234,37 +1234,6 @@ document.getElementById("otworz-pulapke")
 
     });
 
-        document.getElementById("powrot-z-pulapki")
-            .style.display = "block";
-
-        document.getElementById("powrot-z-pulapki")
-            .disabled = false;
-
-        pokazEkran("ekran-pulapki");
-// BLOKADA PRZYCISKÓW PODCZAS NARRACJI
-
-document.querySelectorAll(".przycisk-pulapki")
-    .forEach(przycisk => {
-        przycisk.disabled = true;
-    });
-
-document.getElementById("powrot-z-pulapki")
-    .disabled = true;
-
-// NARRACJA OTWIERAJĄCA PUŁAPKĘ
-
-aktualizujWyborPulapki(false);
-
-odtworzGlosPulapki("pulapka_start.mp3", () => {
-
-    aktualizujWyborPulapki(true);
-
-    document.getElementById("powrot-z-pulapki")
-        .disabled = false;
-
-});
-    });
-
 // POWRÓT Z EKRANU PUŁAPKI
 
 function powrotZPulapki() {
