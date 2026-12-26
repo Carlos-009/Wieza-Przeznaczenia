@@ -1420,6 +1420,15 @@ trybLosowaniaStartowego = false;
 oczekujacyPrzedmiotStartowy = null;
 narracjaStartowaOdtworzona = false;
 
+// RESET SYSTEMU RUND I TUR GRACZY
+
+numerRundyGry = 1;
+indeksAktualnegoRycerza = 0;
+systemTurAktywny = false;
+ostatnieZakonczenieTury = -Infinity;
+
+aktualizujPanelTury();
+
 // ZATRZYMANIE NARRACJI STARTOWEJ
 
 if (glosWyposazeniaStartowego) {
