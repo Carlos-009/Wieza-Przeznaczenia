@@ -2930,6 +2930,15 @@ let numerRundyGry = 1;
 let indeksAktualnegoRycerza = 0;
 let systemTurAktywny = false;
 
+// INDYWIDUALNY EKWIPUNEK RYCERZY
+
+let ekwipunkiRycerzy = {
+    niebieski: {},
+    czerwony: {},
+    zloty: {},
+    srebrny: {}
+};
+
 // ROZPOZNAWANIE AKTUALNEGO RYCERZA
 
 function pobierzAktualnegoRycerza() {
