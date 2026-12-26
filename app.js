@@ -1495,6 +1495,15 @@ bladPamieciCzarownicy = false;
 // RESET CYFROWEGO BANKU PRZEDMIOTÓW
 
 bankPrzedmiotow = { ...bankPoczatkowy };
+  
+    // RESET INDYWIDUALNYCH EKWIPUNKÓW RYCERZY
+
+ekwipunkiRycerzy = {
+    niebieski: {},
+    czerwony: {},
+    zloty: {},
+    srebrny: {}
+};
     
 // RESET UCZESTNIKÓW I WYPOSAŻENIA STARTOWEGO
 
