@@ -794,10 +794,106 @@ function zapiszBank() {
         JSON.stringify(bankPrzedmiotow)
     );
 }
+
 // SPRAWDZANIE DOSTĘPNOŚCI ŻETONU
 
 function czyZetonDostepny(id) {
     return (bankPrzedmiotow[id] || 0) > 0;
+}
+
+// ZMIANA EKWIPUNKU WYBRANEGO RYCERZA
+
+function zmienEkwipunekRycerza(kolor, id, zmiana) {
+
+    if (
+        !systemTurAktywny ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        !kolejnoscGraczy.includes(kolor) ||
+        !Object.hasOwn(bankPoczatkowy, id) ||
+        ![1, -1].includes(zmiana)
+    ) {
+        return false;
+    }
+
+    const nowyBank = { ...bankPrzedmiotow };
+
+    const noweEkwipunki = {
+
+        ...ekwipunkiRycerzy,
+
+        [kolor]: {
+            ...ekwipunkiRycerzy[kolor]
+        }
+
+    };
+
+    const posiadane =
+        noweEkwipunki[kolor][id] || 0;
+
+    // SPRAWDZENIE DOSTĘPNOŚCI
+
+    if (zmiana === 1 && nowyBank[id] <= 0) {
+        return false;
+    }
+
+    if (zmiana === -1 && posiadane <= 0) {
+        return false;
+    }
+
+    // PRZENIESIENIE ŻETONU
+
+    nowyBank[id] -= zmiana;
+
+    noweEkwipunki[kolor][id] = posiadane + zmiana;
+
+    if (noweEkwipunki[kolor][id] === 0) {
+
+        delete noweEkwipunki[kolor][id];
+
+    }
+
+    // KONTROLA ZGODNOŚCI BANKU
+
+    if (!czyEkwipunkiSpojneZBankiem(
+        nowyBank,
+        noweEkwipunki,
+        kolejnoscGraczy
+    )) {
+
+        alert("Wykryto niezgodność banku z ekwipunkiem.");
+
+        return false;
+    }
+
+    // BEZPIECZNY ZAPIS TRANSAKCJI
+
+    try {
+
+        const nowyStan = utworzStanGraczy({
+            ekwipunkiRycerzy: noweEkwipunki
+        });
+
+        zapiszTransakcjeStartowa(nowyBank, nowyStan);
+
+    } catch (error) {
+
+        bladOdzyskiwaniaTransakcji = true;
+
+        console.error("Błąd zapisu ekwipunku:", error);
+
+        alert(
+            "Błąd zapisu. Uruchom ponownie aplikację, " +
+            "aby odzyskać stan gry."
+        );
+
+        return false;
+    }
+
+    bankPrzedmiotow = nowyBank;
+    ekwipunkiRycerzy = noweEkwipunki;
+
+    return true;
 }
 
 // POBIERANIE ŻETONU Z BANKU
