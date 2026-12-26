@@ -1752,7 +1752,7 @@ let dzwiekPrzedmiotu = null;
 
 // POWRÓT DO GŁÓWNEGO LOSOWANIA
 
-function powrotDoLosowania() {∆
+function powrotDoLosowania() {
 
     // ZABEZPIECZENIE NIEODEBRANEGO PRZEDMIOTU
 
@@ -1788,7 +1788,6 @@ function powrotDoLosowania() {∆
         ? "🟢 NFC aktywne — przyłóż tag."
         : "📡 Aktywuj NFC, aby kontynuować grę.";
 }
-
 // WYŚWIETLENIE WYLOSOWANEGO PRZEDMIOTU
 
 function pokazWylosowanyPrzedmiot(przedmiot) {
