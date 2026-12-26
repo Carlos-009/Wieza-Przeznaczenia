@@ -1115,7 +1115,35 @@ function pokazBankPrzedmiotow() {
 let pulapkaRozliczona = false;
 
 // OTWIERANIE EKRANU PUŁAPKI
+// KONTROLA EKWIPUNKU RYCERZA W PUŁAPCE
 
+function aktualizujWyborPulapki(odblokuj = false) {
+
+    const kolor = pobierzAktualnegoRycerza();
+
+    const ekwipunek = ekwipunkiRycerzy[kolor] || {};
+
+    const liczbaLin = ekwipunek.lina || 0;
+    const liczbaDrabin = ekwipunek.drabina || 0;
+
+    const lina = document.getElementById("pulapka-lina");
+    const drabina = document.getElementById("pulapka-drabina");
+    const kostka = document.getElementById("pulapka-kostka");
+
+    lina.querySelector("span").textContent =
+        "LINA (" + liczbaLin + ")";
+
+    drabina.querySelector("span").textContent =
+        "DRABINA (" + liczbaDrabin + ")";
+
+    lina.disabled =
+        !odblokuj || !kolor || liczbaLin === 0;
+
+    drabina.disabled =
+        !odblokuj || !kolor || liczbaDrabin === 0;
+
+    kostka.disabled = !odblokuj || !kolor;
+}
 document.getElementById("otworz-pulapke")
     .addEventListener("click", () => {
 
