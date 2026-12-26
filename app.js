@@ -6826,6 +6826,13 @@ function wznowTrwajacaRozgrywke() {
         ? "🟢 NFC aktywne — przyłóż tag."
         : "📡 Aktywuj NFC, aby kontynuować grę.";
 
+    // PRZYWRÓCENIE NIEODEBRANEGO PRZEDMIOTU
+
+if (oczekujacyPrzedmiotGry) {
+
+    losujPrzedmiot(false);
+
+}
 }
 
 // SPRAWDZENIE STANU PRZY URUCHOMIENIU APLIKACJI
