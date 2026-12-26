@@ -3472,16 +3472,122 @@ if (oczekujacyPrzedmiotGry || losowanieTrwa) {
 
         if (indeksAktualnegoRycerza === 0) {
 
-            indeksAktualnegoRycerza =
-                kolejnoscGraczy.length - 1;
+            indeksAktufunction zakonczTureRycerza() {
 
-            numerRundyGry--;
+    if (
+        !systemTurAktywny ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji
+    ) {
+        return;
+    }
+
+    if (oczekujacyPrzedmiotGry || losowanieTrwa) {
+
+        alert("Najpierw odbierz wylosowany przedmiot.");
+
+        return;
+    }
+
+    // BLOKADA NIEDOKOŃCZONEJ PUŁAPKI
+
+    if (
+        etapPulapkiTury === "wybor" ||
+        etapPulapkiTury === "kostka"
+    ) {
+
+        alert("Najpierw rozstrzygnij pułapkę.");
+
+        return;
+    }
+
+    if (kolejnoscGraczy.length < 2) {
+        return;
+    }
+
+    if (!document.getElementById("ekran-gry")
+        .classList.contains("aktywny")) {
+        return;
+    }
+
+    if (video.classList.contains("odtwarzanie")) {
+        return;
+    }
+
+    const teraz = performance.now();
+
+    if (teraz - ostatnieZakonczenieTury < 1000) {
+        return;
+    }
+
+    ostatnieZakonczenieTury = teraz;
+
+    // ZABEZPIECZENIE POPRZEDNIEGO STANU
+
+    const poprzedniIndeks = indeksAktualnegoRycerza;
+    const poprzedniaRunda = numerRundyGry;
+
+    const poprzednieKary = {
+        ...utraconeTuryRycerzy
+    };
+
+    const poprzedniEtapPulapki = etapPulapkiTury;
+
+    const pominieciRycerze = [];
+
+    // WYZNACZENIE NASTĘPNEGO RYCERZA
+
+    do {
+
+        indeksAktualnegoRycerza++;
+
+        if (
+            indeksAktualnegoRycerza >=
+            kolejnoscGraczy.length
+        ) {
+
+            indeksAktualnegoRycerza = 0;
+            numerRundyGry++;
+
+        }
+
+        const kolor =
+            kolejnoscGraczy[indeksAktualnegoRycerza];
+
+        // POMINIĘCIE RYCERZA Z KARĄ
+
+        if (utraconeTuryRycerzy[kolor] > 0) {
+
+            utraconeTuryRycerzy[kolor]--;
+
+            pominieciRycerze.push(
+                dostepniRycerze[kolor].nazwa
+            );
 
         } else {
 
-            indeksAktualnegoRycerza--;
+            break;
 
         }
+
+    } while (true);
+
+    // NOWA TURA BEZ AKTYWNEJ PUŁAPKI
+
+    etapPulapkiTury = null;
+
+    // ZAPIS STANU ROZGRYWKI
+
+    try {
+
+        zapiszStanGraczy();
+
+    } catch (error) {
+
+        indeksAktualnegoRycerza = poprzedniIndeks;
+        numerRundyGry = poprzedniaRunda;
+        utraconeTuryRycerzy = poprzednieKary;
+        etapPulapkiTury = poprzedniEtapPulapki;
 
         ostatnieZakonczenieTury = -Infinity;
 
@@ -3489,12 +3595,28 @@ if (oczekujacyPrzedmiotGry || losowanieTrwa) {
 
         console.log("Błąd zapisu tury:", error);
 
-        alert("Nie udało się zapisać tury. Spróbuj ponownie.");
+        alert(
+            "Nie udało się zapisać tury. Spróbuj ponownie."
+        );
 
         return;
     }
 
     aktualizujPanelTury();
+
+    // INFORMACJA O POMINIĘTYCH RYCERZACH
+
+    if (pominieciRycerze.length > 0) {
+
+        alert(
+            "⊗ KARA ZA PUŁAPKĘ\n\n" +
+            pominieciRycerze.map(nazwa =>
+                nazwa + " rycerz traci kolejkę."
+            ).join("\n") +
+            "\n\nRozgrywka trwa dalej!"
+        );
+
+    }
 }
 
         // PRZYWRÓCENIE POPRZEDN
