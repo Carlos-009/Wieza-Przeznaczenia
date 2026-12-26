@@ -3441,7 +3441,9 @@ function utworzStanGraczy(zmiany = {}) {
 
         ekwipunkiRycerzy: ekwipunkiRycerzy,
 
-        ...zmiany
+        oczekujacyPrzedmiotGry: oczekujacyPrzedmiotGry,
+
+...zmiany
 
     };
 }
