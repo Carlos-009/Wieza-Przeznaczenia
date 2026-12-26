@@ -1611,6 +1611,7 @@ wyposazenieStartoweZakonczone = false;
 przygodaRozpoczeta = false;
 trybLosowaniaStartowego = false;
 oczekujacyPrzedmiotStartowy = null;
+oczekujacyPrzedmiotGry = null;
 narracjaStartowaOdtworzona = false;
 
 // RESET SYSTEMU RUND I TUR GRACZY
