@@ -3282,13 +3282,15 @@ function zapiszTransakcjeStartowa(nowyBank, nowyStan) {
 
 // ZAPIS STANU UCZESTNIKÓW ROZGRYWKI
 
-function zapiszStanGraczy() {
+// TWORZENIE KOMPLETNEGO STANU GRACZY
 
-    const stanGraczy = {
+function utworzStanGraczy(zmiany = {}) {
 
-        wybraniRycerze: wybraniRycerze,
+    return {
 
-        kolejnoscGraczy: kolejnoscGraczy,
+        wybraniRycerze: [...wybraniRycerze],
+
+        kolejnoscGraczy: [...kolejnoscGraczy],
 
         indeksWyposazeniaStartowego:
             indeksWyposazeniaStartowego,
@@ -3304,20 +3306,27 @@ function zapiszStanGraczy() {
         narracjaStartowaOdtworzona:
             narracjaStartowaOdtworzona,
 
-        // PAMIĘĆ RUND I TUR GRACZY
-
         numerRundyGry: numerRundyGry,
 
         indeksAktualnegoRycerza:
             indeksAktualnegoRycerza,
 
-        systemTurAktywny: systemTurAktywny
+        systemTurAktywny: systemTurAktywny,
+
+        ekwipunkiRycerzy: ekwipunkiRycerzy,
+
+        ...zmiany
 
     };
+}
+
+// ZAPIS KOMPLETNEGO STANU GRACZY
+
+function zapiszStanGraczy() {
 
     localStorage.setItem(
         "wieza_stan_graczy",
-        JSON.stringify(stanGraczy)
+        JSON.stringify(utworzStanGraczy())
     );
 }
 
