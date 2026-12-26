@@ -2932,10 +2932,11 @@ przyciskDostepny.addEventListener("click", () => {
     // PRZYPISANIE PRZEDMIOTU DO EKWIPUNKU
 
     if (!zmienEkwipunekRycerza(
-        kolor,
-        aktualnyPrzedmiot.id,
-        1
-    )) {
+    kolor,
+    aktualnyPrzedmiot.id,
+    1,
+    true
+)) {
 
         if (bladOdzyskiwaniaTransakcji) {
             przyciskDostepny.disabled = true;
