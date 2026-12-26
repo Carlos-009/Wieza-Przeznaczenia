@@ -1246,21 +1246,44 @@ function uzyjPrzedmiotuWPulapce(id) {
         return;
     }
 
-    // KONTROLA STANU BANKU
+    // ROZPOZNANIE RYCERZA W PUŁAPCE
 
-    if (bankPrzedmiotow[id] >= bankPoczatkowy[id]) {
+    const kolor = pobierzAktualnegoRycerza();
+
+    if (!kolor) {
+        return;
+    }
+
+    if (document.getElementById("pulapka-" + id).disabled) {
+        return;
+    }
+
+    // KONTROLA EKWIPUNKU RYCERZA
+
+    if (!(ekwipunkiRycerzy[kolor][id] > 0)) {
 
         alert(
-            "Wszystkie żetony tego rodzaju są już w banku. " +
-            "Sprawdź wyposażenie rycerza."
+            "Ten rycerz nie posiada wybranego przedmiotu."
         );
+
+        aktualizujWyborPulapki(true);
 
         return;
     }
 
-    // BEZPIECZNY ZWROT PRZEDMIOTU
+    // BEZPIECZNY ZWROT PRZEDMIOTU Z EKWIPUNKU
 
-    if (!zwrocZeton(id)) {
+    if (!zmienEkwipunekRycerza(kolor, id, -1)) {
+
+        if (bladOdzyskiwaniaTransakcji) {
+
+            aktualizujWyborPulapki(false);
+
+            document.getElementById("powrot-z-pulapki")
+                .disabled = true;
+
+        }
+
         return;
     }
 
