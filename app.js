@@ -2220,7 +2220,32 @@ function losujPrzedmiot(startowe = false) {
     // WYBÓR WYNIKU LOSOWANIA
 
     let wynikLosowania = null;
+    
+// PRZYWRÓCENIE NIEODEBRANEGO PRZEDMIOTU Z GRY
 
+if (!trybLosowaniaStartowego && oczekujacyPrzedmiotGry) {
+
+    wynikLosowania = dostepne.find(p =>
+        p.id === oczekujacyPrzedmiotGry.id
+    );
+
+    if (
+        !wynikLosowania ||
+        oczekujacyPrzedmiotGry.kolor !==
+            pobierzAktualnegoRycerza()
+    ) {
+
+        alert("Nieprawidłowy stan oczekującego przedmiotu.");
+
+        return;
+    }
+
+    pokazEkran("ekran-przedmiotow");
+
+    pokazWylosowanyPrzedmiot(wynikLosowania);
+
+    return;
+}
     if (
         trybLosowaniaStartowego &&
         oczekujacyPrzedmiotStartowy
