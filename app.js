@@ -682,12 +682,46 @@ if (
     stan.wyposazenieStartoweZakonczone !==
         (indeks === stan.kolejnoscGraczy.length) ||
     stan.oczekujacyPrzedmiotStartowy !== null ||
-    stan.przygodaRozpoczeta !== false
+    typeof stan.przygodaRozpoczeta !== "boolean"
 ) {
-
     throw new Error(
         "Nieprawidłowy postęp wyposażenia startowego."
     );
+}
+
+// WALIDACJA TRWAJĄCEJ ROZGRYWKI
+
+if (stan.przygodaRozpoczeta) {
+
+    if (
+        !stan.wyposazenieStartoweZakonczone ||
+        stan.systemTurAktywny !== true ||
+        !Number.isSafeInteger(stan.numerRundyGry) ||
+        stan.numerRundyGry < 1 ||
+        !Number.isInteger(stan.indeksAktualnegoRycerza) ||
+        stan.indeksAktualnegoRycerza < 0 ||
+        stan.indeksAktualnegoRycerza >= stan.kolejnoscGraczy.length ||
+        !stan.ekwipunkiRycerzy
+    ) {
+        throw new Error(
+            "Nieprawidłowy stan trwającej rozgrywki."
+        );
+    }
+}
+
+// WALIDACJA EKWIPUNKÓW RYCERZY
+
+if (Object.hasOwn(stan, "ekwipunkiRycerzy")) {
+
+    if (!czyEkwipunkiSpojneZBankiem(
+        transakcja.bank,
+        stan.ekwipunkiRycerzy,
+        stan.kolejnoscGraczy
+    )) {
+        throw new Error(
+            "Niezgodność ekwipunków rycerzy z bankiem."
+        );
+    }
 }
 
     localStorage.setItem(
