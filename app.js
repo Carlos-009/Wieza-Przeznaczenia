@@ -2191,8 +2191,21 @@ const filmy = {
 const ekrany = document.querySelectorAll(".ekran");
 
 function pokazEkran(id) {
-    ekrany.forEach(ekran => ekran.classList.remove("aktywny"));
-    document.getElementById(id).classList.add("aktywny");
+
+    ekrany.forEach(ekran =>
+        ekran.classList.remove("aktywny")
+    );
+
+    document.getElementById(id)
+        .classList.add("aktywny");
+
+    // AUTOMATYCZNA AKTUALIZACJA PANELU TURY
+
+    if (id === "ekran-gry") {
+
+        aktualizujPanelTury();
+
+    }
 }
 
 // OBSŁUGA EKRANU STARTOWEGO
