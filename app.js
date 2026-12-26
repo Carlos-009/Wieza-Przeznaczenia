@@ -3309,6 +3309,18 @@ let systemTurAktywny = false;
 // OCZEKUJĄCY PRZEDMIOT Z LOSOWANIA NFC
 
 let oczekujacyPrzedmiotGry = null;
+// PAMIĘĆ UTRACONYCH TUR RYCERZY
+
+let utraconeTuryRycerzy = {
+    niebieski: 0,
+    czerwony: 0,
+    zloty: 0,
+    srebrny: 0
+};
+
+// STAN PUŁAPKI W AKTUALNEJ TURZE
+
+let etapPulapkiTury = null;
 
 // INDYWIDUALNY EKWIPUNEK RYCERZY
 
