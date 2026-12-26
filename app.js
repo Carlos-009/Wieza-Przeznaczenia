@@ -2183,7 +2183,14 @@ przyciskPowrotCzarownicy.addEventListener("click", () => {
 
 function losujPrzedmiot(startowe = false) {
 
-    if (losowanieTrwa) return;
+    if (
+    losowanieTrwa ||
+    bladOdzyskiwaniaTransakcji ||
+    graZakonczona ||
+    (startowe !== true && !pobierzAktualnegoRycerza())
+) {
+    return;
+    }
 
     trybLosowaniaStartowego = startowe === true;
 
