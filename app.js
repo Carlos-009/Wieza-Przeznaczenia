@@ -3978,6 +3978,8 @@ function odbierzPrzedmiotStartowy() {
 
     bankPrzedmiotow = nowyBank;
 
+    ekwipunkiRycerzy = noweEkwipunki;
+    
     indeksWyposazeniaStartowego = nowyIndeks;
 
     wyposazenieStartoweZakonczone = zakonczone;
