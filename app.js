@@ -3631,6 +3631,10 @@ function utworzStanGraczy(zmiany = {}) {
 
         oczekujacyPrzedmiotGry: oczekujacyPrzedmiotGry,
 
+utraconeTuryRycerzy: utraconeTuryRycerzy,
+
+etapPulapkiTury: etapPulapkiTury,
+
 ...zmiany
 
     };
