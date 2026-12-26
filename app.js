@@ -3028,8 +3028,15 @@ function zakonczTureRycerza() {
 
     }
 
-    aktualizujPanelTury();
-}
+        // ZAPIS AKTUALNEJ RUNDY I TURY
+
+    try {
+
+        zapiszStanGraczy();
+
+    } catch (error) {
+
+        // PRZYWRÓCENIE POPRZEDN
 
 // OBSŁUGA PRZYCISKU ZAKOŃCZENIA TURY
 
