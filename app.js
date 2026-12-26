@@ -550,6 +550,60 @@ const bankPoczatkowy = Object.freeze({
     obrona_plus4: 4
 });
 
+// KONTROLA ZGODNOŚCI EKWIPUNKÓW Z BANKIEM
+
+function czyEkwipunkiSpojneZBankiem(bank, ekwipunki, kolejnosc) {
+
+    const kolory = [
+        "niebieski",
+        "czerwony",
+        "zloty",
+        "srebrny"
+    ];
+
+    if (!ekwipunki || typeof ekwipunki !== "object") {
+        return false;
+    }
+
+    for (const kolor of kolory) {
+
+        const ekwipunek = ekwipunki[kolor];
+
+        if (
+            !ekwipunek ||
+            typeof ekwipunek !== "object" ||
+            Array.isArray(ekwipunek)
+        ) {
+            return false;
+        }
+
+        for (const [id, liczba] of Object.entries(ekwipunek)) {
+
+            if (
+                !Object.hasOwn(bankPoczatkowy, id) ||
+                !Number.isInteger(liczba) ||
+                liczba < 0 ||
+                liczba > bankPoczatkowy[id] ||
+                (!kolejnosc.includes(kolor) && liczba > 0)
+            ) {
+                return false;
+            }
+        }
+    }
+
+    return Object.keys(bankPoczatkowy).every(id => {
+
+        const sumaEkwipunkow = kolory.reduce(
+            (suma, kolor) =>
+                suma + (ekwipunki[kolor][id] || 0),
+            0
+        );
+
+        return bank[id] + sumaEkwipunkow === bankPoczatkowy[id];
+
+    });
+}
+
 // ODZYSKIWANIE NIEDOKOŃCZONEJ TRANSAKCJI STARTOWEJ
 
 function odzyskajTransakcjeStartowa() {
