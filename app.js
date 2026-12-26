@@ -3294,6 +3294,30 @@ if (
 
 narracjaStartowaOdtworzona =
     zapis.narracjaStartowaOdtworzona === true;
+       // ODZYSKANIE STANU RUND I TUR GRACZY
+
+numerRundyGry = 1;
+indeksAktualnegoRycerza = 0;
+systemTurAktywny = przygodaRozpoczeta;
+ostatnieZakonczenieTury = -Infinity;
+
+if (systemTurAktywny) {
+
+    if (
+        Number.isSafeInteger(zapis.numerRundyGry) &&
+        zapis.numerRundyGry >= 1 &&
+        Number.isInteger(zapis.indeksAktualnegoRycerza) &&
+        zapis.indeksAktualnegoRycerza >= 0 &&
+        zapis.indeksAktualnegoRycerza < kolejnoscGraczy.length
+    ) {
+
+        numerRundyGry = zapis.numerRundyGry;
+
+        indeksAktualnegoRycerza =
+            zapis.indeksAktualnegoRycerza;
+
+    }
+}
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
