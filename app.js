@@ -2812,23 +2812,40 @@ przyciskDostepny.addEventListener("click", () => {
         return;
     }
 
-    // ZWYKŁY ODBIÓR PRZEDMIOTU NFC
+        // ZWYKŁY ODBIÓR PRZEDMIOTU NFC
+
+    const kolor = pobierzAktualnegoRycerza();
+
+    if (!kolor) {
+
+        alert("Nie rozpoznano aktualnego rycerza.");
+
+        return;
+    }
 
     // SPRAWDZENIE DOSTĘPNOŚCI PRZEDMIOTU
 
-if (!czyZetonDostepny(aktualnyPrzedmiot.id)) {
+    if (!czyZetonDostepny(aktualnyPrzedmiot.id)) {
 
-    alert("Tego żetonu nie ma już w banku.");
+        alert("Tego żetonu nie ma już w banku.");
 
-    return;
-}
+        return;
+    }
 
-// BEZPIECZNE POBRANIE PRZEDMIOTU
+    // PRZYPISANIE PRZEDMIOTU DO EKWIPUNKU
 
-if (!pobierzZeton(aktualnyPrzedmiot.id)) {
+    if (!zmienEkwipunekRycerza(
+        kolor,
+        aktualnyPrzedmiot.id,
+        1
+    )) {
 
-    return;
-}
+        if (bladOdzyskiwaniaTransakcji) {
+            przyciskDostepny.disabled = true;
+        }
+
+        return;
+    }
 
     aktualnyPrzedmiot = null;
 
