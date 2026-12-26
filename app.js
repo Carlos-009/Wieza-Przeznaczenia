@@ -3671,6 +3671,37 @@ if (systemTurAktywny) {
 
     }
 }
+       // ODZYSKANIE OCZEKUJĄCEGO PRZEDMIOTU Z GRY
+
+oczekujacyPrzedmiotGry = null;
+
+if (zapis.oczekujacyPrzedmiotGry != null) {
+
+    const oczekujacy = zapis.oczekujacyPrzedmiotGry;
+
+    if (
+        !systemTurAktywny ||
+        oczekujacy.kolor !== pobierzAktualnegoRycerza() ||
+        !Object.hasOwn(bankPoczatkowy, oczekujacy.id) ||
+        !czyZetonDostepny(oczekujacy.id) ||
+        !przedmioty.some(p => p.id === oczekujacy.id)
+    ) {
+
+        bladOdzyskiwaniaTransakcji = true;
+        systemTurAktywny = false;
+
+        console.error(
+            "Nieprawidłowy zapis oczekującego przedmiotu."
+        );
+
+        return;
+    }
+
+    oczekujacyPrzedmiotGry = {
+        kolor: oczekujacy.kolor,
+        id: oczekujacy.id
+    };
+}
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
