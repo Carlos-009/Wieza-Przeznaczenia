@@ -2305,7 +2305,40 @@ if (!trybLosowaniaStartowego && oczekujacyPrzedmiotGry) {
         return;
     }
 }
+    
+// ZAPIS WYNIKU ZWYKŁEGO LOSOWANIA
 
+if (!trybLosowaniaStartowego) {
+
+    oczekujacyPrzedmiotGry = {
+
+        kolor: pobierzAktualnegoRycerza(),
+
+        id: wynikLosowania.id
+
+    };
+
+    try {
+
+        zapiszStanGraczy();
+
+    } catch (error) {
+
+        oczekujacyPrzedmiotGry = null;
+
+        console.error(
+            "Błąd zapisu wyniku losowania:",
+            error
+        );
+
+        alert(
+            "Nie udało się zapisać wyniku. Spróbuj ponownie."
+        );
+
+        return;
+    }
+}
+    
     // ROZPOCZĘCIE ANIMACJI
 
     losowanieTrwa = true;
