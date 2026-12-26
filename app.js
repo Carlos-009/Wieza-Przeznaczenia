@@ -1144,34 +1144,95 @@ function aktualizujWyborPulapki(odblokuj = false) {
 
     kostka.disabled = !odblokuj || !kolor;
 }
-document.getElementById("otworz-pulapke")
-    .addEventListener("click", () => {
+// OTWIERANIE EKRANU PUŁAPKI
 
-        if (
-            graZakonczona ||
-            !przygodaRozpoczeta ||
-            video.classList.contains("odtwarzanie")
-        ) {
+function otworzEkranPulapki(wznowienie = false) {
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladOdzyskiwaniaTransakcji ||
+        !pobierzAktualnegoRycerza() ||
+        oczekujacyPrzedmiotGry ||
+        losowanieTrwa ||
+        video.classList.contains("odtwarzanie")
+    ) {
+        return;
+    }
+
+    // ZABEZPIECZENIE PRZED PONOWNYM WEJŚCIEM
+
+    if (wznowienie) {
+
+        if (etapPulapkiTury !== "wybor") {
             return;
         }
 
-        pulapkaRozliczona = false;
+    } else {
 
-        document.getElementById("opis-pulapki")
-            .textContent =
-                "Dzielny rycerzu, wpadłeś w pułapkę! " +
-                "Wybierz sposób, w jaki chcesz się z niej wydostać.";
+        if (etapPulapkiTury !== null) {
+            return;
+        }
 
-        document.getElementById("wynik-pulapki")
-            .textContent = "";
+        etapPulapkiTury = "wybor";
 
-        document.getElementById("wybor-wyjscia-z-pulapki")
-            .style.display = "grid";
+        try {
 
-        document.querySelectorAll(".przycisk-pulapki")
-            .forEach(przycisk => {
-                przycisk.disabled = false;
-            });
+            zapiszStanGraczy();
+
+        } catch (error) {
+
+            etapPulapkiTury = null;
+
+            alert("Nie udało się zapisać pułapki.");
+
+            return;
+        }
+    }
+
+    pulapkaRozliczona = false;
+
+    document.getElementById("opis-pulapki")
+        .textContent =
+            "Dzielny rycerzu, wpadłeś w pułapkę! " +
+            "Wybierz sposób, w jaki chcesz się z niej wydostać.";
+
+    document.getElementById("wynik-pulapki")
+        .textContent = "";
+
+    document.getElementById("wynik-kostki-pulapki")
+        .style.display = "none";
+
+    document.getElementById("wybor-wyjscia-z-pulapki")
+        .style.display = "grid";
+
+    document.getElementById("powrot-z-pulapki")
+        .style.display = "none";
+
+    document.getElementById("powrot-z-pulapki")
+        .disabled = true;
+
+    pokazEkran("ekran-pulapki");
+
+    aktualizujWyborPulapki(false);
+
+    // NARRACJA OTWIERAJĄCA PUŁAPKĘ
+
+    odtworzGlosPulapki("pulapka_start.mp3", () => {
+
+        aktualizujWyborPulapki(true);
+
+    });
+}
+
+// OBSŁUGA PRZYCISKU PUŁAPKI
+
+document.getElementById("otworz-pulapke")
+    .addEventListener("click", () => {
+
+        otworzEkranPulapki();
+
+    });
 
         document.getElementById("powrot-z-pulapki")
             .style.display = "block";
