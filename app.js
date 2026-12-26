@@ -1415,52 +1415,112 @@ document.getElementById("pulapka-drabina")
 
 // WYJŚCIE Z PUŁAPKI ZA POMOCĄ KOSTKI
 
-document.getElementById("pulapka-kostka")
-    .addEventListener("click", () => {
+function pokazRzutyWPulapce(wznowienie = false) {
+
+    if (
+        graZakonczona ||
+        !przygodaRozpoczeta ||
+        bladOdzyskiwaniaTransakcji ||
+        !pobierzAktualnegoRycerza()
+    ) {
+        return;
+    }
+
+    if (wznowienie) {
+
+        if (etapPulapkiTury !== "kostka") {
+            return;
+        }
+
+    } else {
 
         if (
-            pulapkaRozliczona ||
-            graZakonczona ||
-            !przygodaRozpoczeta ||
+            etapPulapkiTury !== "wybor" ||
+            document.getElementById("pulapka-kostka").disabled ||
             !document.getElementById("ekran-pulapki")
                 .classList.contains("aktywny")
         ) {
             return;
         }
 
-        pulapkaRozliczona = true;
+        etapPulapkiTury = "kostka";
 
-        // BLOKADA PONOWNEGO WYBORU
+        try {
 
-        document.querySelectorAll(".przycisk-pulapki")
-            .forEach(przycisk => {
-                przycisk.disabled = true;
-            });
+            zapiszStanGraczy();
 
-        document.getElementById("powrot-z-pulapki")
-            .disabled = true;
+        } catch (error) {
 
-        // INSTRUKCJA RZUTU KOSTKĄ
+            etapPulapkiTury = "wybor";
 
-        document.getElementById("opis-pulapki")
-            .textContent =
-                "Masz trzy szanse na wydostanie się z pułapki!";
+            alert("Nie udało się zapisać wyboru kostki.");
 
-        document.getElementById("wynik-pulapki")
-            .innerHTML =
-                "<h2>🎲 RZUĆ KOSTKĄ!</h2>" +
-                "<p>Masz maksymalnie trzy próby.</p>" +
-                "<p>Wyrzuć 4 lub 5 oczek.</p>" +
-                "<p>Jeśli ci się uda, w następnej kolejce ruszysz dalej.</p>" +
-                "<p>Jeśli nie, tracisz następną kolejkę.</p>";
+            return;
+        }
+    }
 
-        // NARRACJA INSTRUKCJI RZUTU KOSTKĄ
+    pulapkaRozliczona = false;
 
-odtworzGlosPulapki("pulapka_kostka.mp3", () => {
+    pokazEkran("ekran-pulapki");
 
-    powrotZPulapki();
+    document.getElementById("wybor-wyjscia-z-pulapki")
+        .style.display = "none";
 
-});
+    document.getElementById("powrot-z-pulapki")
+        .style.display = "none";
+
+    document.getElementById("powrot-z-pulapki")
+        .disabled = true;
+
+    document.getElementById("wynik-kostki-pulapki")
+        .style.display = "none";
+
+    // INSTRUKCJA RZUTÓW
+
+    document.getElementById("opis-pulapki")
+        .textContent =
+            "Masz trzy szanse na wydostanie się z pułapki!";
+
+    document.getElementById("wynik-pulapki")
+        .innerHTML =
+            "<h2>🎲 RZUĆ KOSTKĄ!</h2>" +
+            "<p>Masz maksymalnie trzy próby.</p>" +
+            "<p>Wyrzuć 4 lub 5 oczek.</p>" +
+            "<p>Jeśli ci się uda, ruszysz w następnej kolejce.</p>" +
+            "<p>Jeśli nie, tracisz następną kolejkę.</p>";
+
+    function pokazPrzyciskiWyniku() {
+
+        if (etapPulapkiTury !== "kostka") {
+            return;
+        }
+
+        document.getElementById("wynik-kostki-pulapki")
+            .style.display = "block";
+
+    }
+
+    if (wznowienie) {
+
+        pokazPrzyciskiWyniku();
+
+    } else {
+
+        odtworzGlosPulapki(
+            "pulapka_kostka.mp3",
+            pokazPrzyciskiWyniku
+        );
+
+    }
+}
+
+// WYBÓR KOSTKI
+
+document.getElementById("pulapka-kostka")
+    .addEventListener("click", () => {
+
+        pokazRzutyWPulapce();
+
     });
 
 // OBSŁUGA NARRACJI PUŁAPEK
