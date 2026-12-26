@@ -3906,24 +3906,56 @@ function odbierzPrzedmiotStartowy() {
     const zakonczone =
         nowyIndeks >= kolejnoscGraczy.length;
 
-    const nowyStan = {
+        // PRZYPISANIE PRZEDMIOTU DO RYCERZA
 
-        wybraniRycerze: [...wybraniRycerze],
+    const kolor =
+        kolejnoscGraczy[indeksWyposazeniaStartowego];
 
-        kolejnoscGraczy: [...kolejnoscGraczy],
+    const noweEkwipunki = {
+
+        ...ekwipunkiRycerzy,
+
+        [kolor]: {
+            ...ekwipunkiRycerzy[kolor]
+        }
+
+    };
+
+    noweEkwipunki[kolor][id] =
+        (noweEkwipunki[kolor][id] || 0) + 1;
+
+    // TWORZENIE NOWEGO STANU GRACZY
+
+    const nowyStan = utworzStanGraczy({
 
         indeksWyposazeniaStartowego: nowyIndeks,
 
         wyposazenieStartoweZakonczone: zakonczone,
-        
+
         przygodaRozpoczeta: false,
-        
+
         oczekujacyPrzedmiotStartowy: null,
 
-        narracjaStartowaOdtworzona:
-            narracjaStartowaOdtworzona
+        ekwipunkiRycerzy: noweEkwipunki
 
-    };
+    });
+
+    // KONTROLA ZGODNOŚCI PRZEDMIOTÓW
+
+    if (!czyEkwipunkiSpojneZBankiem(
+        nowyBank,
+        noweEkwipunki,
+        kolejnoscGraczy
+    )) {
+
+        przyciskDostepny.disabled = false;
+
+        alert(
+            "Wykryto niezgodność banku z ekwipunkiem rycerzy."
+        );
+
+        return false;
+    }
 
     // BEZPIECZNY ZAPIS TRANSAKCJI
 
