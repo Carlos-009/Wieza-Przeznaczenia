@@ -1752,7 +1752,20 @@ let dzwiekPrzedmiotu = null;
 
 // POWRÓT DO GŁÓWNEGO LOSOWANIA
 
-function powrotDoLosowania() {
+function powrotDoLosowania() {∆
+
+    // ZABEZPIECZENIE NIEODEBRANEGO PRZEDMIOTU
+
+    if (
+        oczekujacyPrzedmiotGry ||
+        oczekujacyPrzedmiotStartowy
+    ) {
+
+        alert("Najpierw odbierz wylosowany przedmiot.");
+
+        return;
+    }
+
     if (dzwiekPrzedmiotu) {
         dzwiekPrzedmiotu.pause();
         dzwiekPrzedmiotu = null;
@@ -1764,10 +1777,16 @@ function powrotDoLosowania() {
     przyciskBrak.style.display = "none";
     przyciskPowrotLosowania.style.display = "none";
 
-    nazwaPrzedmiotu.textContent = "Przyłóż tag NFC, aby losować.";
+    nazwaPrzedmiotu.textContent =
+        "Przyłóż tag NFC, aby losować.";
+
     pokazEkran("ekran-gry");
 
-    wynik.textContent = "🟢 NFC aktywne — przyłóż tag przedmiotu.";
+    // AKTUALNY STAN NFC
+
+    wynik.textContent = nfcAktywne
+        ? "🟢 NFC aktywne — przyłóż tag."
+        : "📡 Aktywuj NFC, aby kontynuować grę.";
 }
 
 // WYŚWIETLENIE WYLOSOWANEGO PRZEDMIOTU
