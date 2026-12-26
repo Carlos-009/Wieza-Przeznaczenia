@@ -1557,29 +1557,6 @@ function pokazWylosowanyPrzedmiot(przedmiot) {
 
     nazwaPrzedmiotu.textContent = przedmiot.nazwa;
 
-    // DOSTOSOWANIE PRZYCISKÓW DO TRYBU LOSOWANIA
-
-    przyciskDostepny.style.display = "block";
-
-    if (trybLosowaniaStartowego) {
-
-        przyciskDostepny.textContent =
-            "✅ ODEBRAŁEM PRZEDMIOT";
-
-        przyciskBrak.style.display = "none";
-
-        przyciskPowrotLosowania.style.display = "none";
-
-    } else {
-
-        przyciskDostepny.textContent =
-            "✅ PRZEDMIOT DOSTĘPNY";
-
-        przyciskBrak.style.display = "block";
-
-        przyciskPowrotLosowania.style.display = "block";
-    }
-
     // ODTWARZANIE DŹWIĘKU PRZEDMIOTU
 
     if (dzwiekPrzedmiotu) {
