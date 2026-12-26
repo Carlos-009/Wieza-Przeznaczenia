@@ -3140,6 +3140,10 @@ let numerRundyGry = 1;
 let indeksAktualnegoRycerza = 0;
 let systemTurAktywny = false;
 
+// OCZEKUJĄCY PRZEDMIOT Z LOSOWANIA NFC
+
+let oczekujacyPrzedmiotGry = null;
+
 // INDYWIDUALNY EKWIPUNEK RYCERZY
 
 let ekwipunkiRycerzy = {
