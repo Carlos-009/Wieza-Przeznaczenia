@@ -889,8 +889,15 @@ if (odbiorLosowania) {
     try {
 
         const nowyStan = utworzStanGraczy({
-            ekwipunkiRycerzy: noweEkwipunki
-        });
+
+    ekwipunkiRycerzy: noweEkwipunki,
+
+    oczekujacyPrzedmiotGry:
+        odbiorLosowania
+            ? null
+            : oczekujacyPrzedmiotGry
+
+});
 
         zapiszTransakcjeStartowa(nowyBank, nowyStan);
 
@@ -908,10 +915,16 @@ if (odbiorLosowania) {
         return false;
     }
 
-    bankPrzedmiotow = nowyBank;
-    ekwipunkiRycerzy = noweEkwipunki;
+bankPrzedmiotow = nowyBank;
+ekwipunkiRycerzy = noweEkwipunki;
 
-    return true;
+if (odbiorLosowania) {
+
+    oczekujacyPrzedmiotGry = null;
+
+}
+
+return true;
 }
 
 // POBIERANIE ŻETONU Z BANKU
