@@ -1238,25 +1238,21 @@ document.getElementById("otworz-pulapke")
 
 function powrotZPulapki() {
 
+    // BLOKADA POWROTU PRZED ROZLICZENIEM PUŁAPKI
+
+    if (etapPulapkiTury !== "rozliczona") {
+        return;
+    }
+
+    document.getElementById("wynik-kostki-pulapki")
+        .style.display = "none";
+
     pokazEkran("ekran-gry");
 
     wynik.textContent =
-        "🟢 NFC aktywne — przyłóż kolejny tag.";
+        "⊗ Pułapka rozliczona — zakończ turę rycerza.";
 
 }
-
-// RĘCZNY POWRÓT PRZED DOKONANIEM WYBORU
-
-document.getElementById("powrot-z-pulapki")
-    .addEventListener("click", () => {
-
-        if (pulapkaRozliczona) {
-            return;
-        }
-
-        powrotZPulapki();
-
-    });
 
 // WYJŚCIE Z PUŁAPKI ZA POMOCĄ PRZEDMIOTU
 
