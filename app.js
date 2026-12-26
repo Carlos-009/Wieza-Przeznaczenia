@@ -803,7 +803,7 @@ function czyZetonDostepny(id) {
 
 // ZMIANA EKWIPUNKU WYBRANEGO RYCERZA
 
-function zmienEkwipunekRycerza(kolor, id, zmiana) {
+function zmienEkwipunekRycerza(kolor, id, zmiana, odbiorLosowania = false) {
 
     if (
         !systemTurAktywny ||
@@ -815,7 +815,25 @@ function zmienEkwipunekRycerza(kolor, id, zmiana) {
     ) {
         return false;
     }
+// KONTROLA ODBIORU WYLOSOWANEGO PRZEDMIOTU
 
+if (odbiorLosowania) {
+
+    if (
+        zmiana !== 1 ||
+        !oczekujacyPrzedmiotGry ||
+        oczekujacyPrzedmiotGry.kolor !== kolor ||
+        oczekujacyPrzedmiotGry.id !== id ||
+        kolor !== pobierzAktualnegoRycerza()
+    ) {
+        return false;
+    }
+
+} else if (oczekujacyPrzedmiotGry) {
+
+    return false;
+
+}
     const nowyBank = { ...bankPrzedmiotow };
 
     const noweEkwipunki = {
