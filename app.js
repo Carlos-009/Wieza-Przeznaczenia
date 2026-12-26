@@ -803,7 +803,13 @@ function czyZetonDostepny(id) {
 
 // ZMIANA EKWIPUNKU WYBRANEGO RYCERZA
 
-function zmienEkwipunekRycerza(kolor, id, zmiana, odbiorLosowania = false) {
+function zmienEkwipunekRycerza(
+    kolor,
+    id,
+    zmiana,
+    odbiorLosowania = false,
+    rozliczeniePulapki = false
+) {
 
     if (
         !systemTurAktywny ||
@@ -815,25 +821,48 @@ function zmienEkwipunekRycerza(kolor, id, zmiana, odbiorLosowania = false) {
     ) {
         return false;
     }
-// KONTROLA ODBIORU WYLOSOWANEGO PRZEDMIOTU
 
-if (odbiorLosowania) {
+    // KONTROLA ROZLICZENIA PUŁAPKI
 
-    if (
-        zmiana !== 1 ||
-        !oczekujacyPrzedmiotGry ||
-        oczekujacyPrzedmiotGry.kolor !== kolor ||
-        oczekujacyPrzedmiotGry.id !== id ||
-        kolor !== pobierzAktualnegoRycerza()
-    ) {
+    if (rozliczeniePulapki) {
+
+        if (
+            etapPulapkiTury !== "wybor" ||
+            kolor !== pobierzAktualnegoRycerza() ||
+            zmiana !== -1 ||
+            !["lina", "drabina"].includes(id) ||
+            odbiorLosowania ||
+            oczekujacyPrzedmiotGry
+        ) {
+            return false;
+        }
+
+    } else if (etapPulapkiTury !== null) {
+
         return false;
+
     }
 
-} else if (oczekujacyPrzedmiotGry) {
+    // KONTROLA ODBIORU WYLOSOWANEGO PRZEDMIOTU
 
-    return false;
+    if (odbiorLosowania) {
 
-}
+        if (
+            zmiana !== 1 ||
+            !oczekujacyPrzedmiotGry ||
+            oczekujacyPrzedmiotGry.kolor !== kolor ||
+            oczekujacyPrzedmiotGry.id !== id ||
+            kolor !== pobierzAktualnegoRycerza()
+        ) {
+            return false;
+        }
+
+    } else if (oczekujacyPrzedmiotGry) {
+
+        return false;
+
+    }
+
     const nowyBank = { ...bankPrzedmiotow };
 
     const noweEkwipunki = {
@@ -890,14 +919,19 @@ if (odbiorLosowania) {
 
         const nowyStan = utworzStanGraczy({
 
-    ekwipunkiRycerzy: noweEkwipunki,
+            ekwipunkiRycerzy: noweEkwipunki,
 
-    oczekujacyPrzedmiotGry:
-        odbiorLosowania
-            ? null
-            : oczekujacyPrzedmiotGry
+            oczekujacyPrzedmiotGry:
+                odbiorLosowania
+                    ? null
+                    : oczekujacyPrzedmiotGry,
 
-});
+            etapPulapkiTury:
+                rozliczeniePulapki
+                    ? "rozliczona"
+                    : etapPulapkiTury
+
+        });
 
         zapiszTransakcjeStartowa(nowyBank, nowyStan);
 
@@ -915,16 +949,22 @@ if (odbiorLosowania) {
         return false;
     }
 
-bankPrzedmiotow = nowyBank;
-ekwipunkiRycerzy = noweEkwipunki;
+    bankPrzedmiotow = nowyBank;
+    ekwipunkiRycerzy = noweEkwipunki;
 
-if (odbiorLosowania) {
+    if (odbiorLosowania) {
 
-    oczekujacyPrzedmiotGry = null;
+        oczekujacyPrzedmiotGry = null;
 
-}
+    }
 
-return true;
+    if (rozliczeniePulapki) {
+
+        etapPulapkiTury = "rozliczona";
+
+    }
+
+    return true;
 }
 
 // POBIERANIE ŻETONU Z BANKU
