@@ -3323,10 +3323,20 @@ let ostatnieZakonczenieTury = -Infinity;
 
 function zakonczTureRycerza() {
 
-    if (!systemTurAktywny || graZakonczona) {
-        return;
-    }
+ if (
+    !systemTurAktywny ||
+    graZakonczona ||
+    bladOdzyskiwaniaTransakcji
+) {
+    return;
+}
 
+if (oczekujacyPrzedmiotGry || losowanieTrwa) {
+
+    alert("Najpierw odbierz wylosowany przedmiot.");
+
+    return;
+}
     if (kolejnoscGraczy.length < 2) {
         return;
     }
