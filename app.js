@@ -6362,3 +6362,43 @@ document.getElementById("zakonczenie-gry-eliksir")
 
         odtworzFilm(adresFilmu, "zakonczenie-eliksir");
     });
+
+// AUTOMATYCZNE WZNOWIENIE TRWAJĄCEJ ROZGRYWKI
+
+function wznowTrwajacaRozgrywke() {
+
+    if (
+        !przygodaRozpoczeta ||
+        !systemTurAktywny ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        bladPamieciCzarownicy ||
+        kolejnoscGraczy.length < 2
+    ) {
+        return;
+    }
+
+    // ZATRZYMANIE EKRANU STARTOWEGO
+
+    clearTimeout(limitFilmuStartowego);
+
+    videoStartowe.pause();
+    videoStartowe.style.display = "none";
+
+    muzykaMenu.pause();
+
+    trybLosowaniaStartowego = false;
+
+    // BEZPOŚREDNI POWRÓT DO ROZGRYWKI
+
+    pokazEkran("ekran-gry");
+
+    wynik.textContent = nfcAktywne
+        ? "🟢 NFC aktywne — przyłóż tag."
+        : "📡 Aktywuj NFC, aby kontynuować grę.";
+
+}
+
+// SPRAWDZENIE STANU PRZY URUCHOMIENIU APLIKACJI
+
+wznowTrwajacaRozgrywke();
