@@ -1693,6 +1693,17 @@ przygodaRozpoczeta = false;
 trybLosowaniaStartowego = false;
 oczekujacyPrzedmiotStartowy = null;
 oczekujacyPrzedmiotGry = null;
+
+    // RESET PAMIĘCI PUŁAPEK I UTRACONYCH TUR
+
+utraconeTuryRycerzy = {
+    niebieski: 0,
+    czerwony: 0,
+    zloty: 0,
+    srebrny: 0
+};
+
+etapPulapkiTury = null;
 narracjaStartowaOdtworzona = false;
 
 // RESET SYSTEMU RUND I TUR GRACZY
