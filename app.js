@@ -1556,7 +1556,18 @@ function pokazWylosowanyPrzedmiot(przedmiot) {
         przedmiot.obraz;
 
     nazwaPrzedmiotu.textContent = przedmiot.nazwa;
+  
+    // PRZYCISK ODBIORU WYLOSOWANEGO PRZEDMIOTU
 
+    przyciskDostepny.style.display = "block";
+
+    przyciskDostepny.textContent =
+        "✅ ODBIERZ PRZEDMIOT";
+
+    przyciskBrak.style.display = "none";
+
+    przyciskPowrotLosowania.style.display = "none";
+    
     // ODTWARZANIE DŹWIĘKU PRZEDMIOTU
 
     if (dzwiekPrzedmiotu) {
