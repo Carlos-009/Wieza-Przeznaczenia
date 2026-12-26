@@ -1339,7 +1339,7 @@ function uzyjPrzedmiotuWPulapce(id) {
 
     // BEZPIECZNY ZWROT PRZEDMIOTU Z EKWIPUNKU
 
-    if (!zmienEkwipunekRycerza(kolor, id, -1)) {
+    if (!zmienEkwipunekRycerza(kolor, id, -1, false, true)) {
 
         if (bladOdzyskiwaniaTransakcji) {
 
