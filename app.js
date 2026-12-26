@@ -3152,14 +3152,23 @@ function zapiszStanGraczy() {
 
         wyposazenieStartoweZakonczone:
             wyposazenieStartoweZakonczone,
-        
+
         przygodaRozpoczeta: przygodaRozpoczeta,
-      
+
         oczekujacyPrzedmiotStartowy:
             oczekujacyPrzedmiotStartowy,
 
         narracjaStartowaOdtworzona:
-            narracjaStartowaOdtworzona
+            narracjaStartowaOdtworzona,
+
+        // PAMIĘĆ RUND I TUR GRACZY
+
+        numerRundyGry: numerRundyGry,
+
+        indeksAktualnegoRycerza:
+            indeksAktualnegoRycerza,
+
+        systemTurAktywny: systemTurAktywny
 
     };
 
