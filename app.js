@@ -1192,12 +1192,11 @@ document.getElementById("powrot-z-pulapki")
 
 // NARRACJA OTWIERAJĄCA PUŁAPKĘ
 
+aktualizujWyborPulapki(false);
+
 odtworzGlosPulapki("pulapka_start.mp3", () => {
 
-    document.querySelectorAll(".przycisk-pulapki")
-        .forEach(przycisk => {
-            przycisk.disabled = false;
-        });
+    aktualizujWyborPulapki(true);
 
     document.getElementById("powrot-z-pulapki")
         .disabled = false;
