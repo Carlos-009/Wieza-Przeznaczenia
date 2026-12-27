@@ -6746,15 +6746,53 @@ document.getElementById("powrot-z-zetonow-pojedynku")
 document.getElementById("powrot-pojedynku")
     .addEventListener("click", () => {
 
+        // POTWIERDZENIE ZAPISANEGO WYNIKU POJEDYNKU
+
+        if (wynikPojedynkuDoPotwierdzenia !== null) {
+
+            const poprzedniWynik =
+                wynikPojedynkuDoPotwierdzenia;
+
+            wynikPojedynkuDoPotwierdzenia = null;
+
+            try {
+
+                zapiszStanGraczy();
+
+            } catch (error) {
+
+                wynikPojedynkuDoPotwierdzenia =
+                    poprzedniWynik;
+
+                alert(
+                    "Nie udało się potwierdzić wyniku. " +
+                    "Spróbuj ponownie."
+                );
+
+                return;
+            }
+        }
+
         zatrzymajVideo();
+
         video.onended = null;
         video.onerror = null;
 
-        document.getElementById("kolej-przeciwnika").style.display = "none";
-        document.getElementById("oblicz-pojedynek").style.display = "none";
+        document.getElementById("kolej-przeciwnika")
+            .style.display = "none";
+
+        document.getElementById("oblicz-pojedynek")
+            .style.display = "none";
+
+        document.getElementById("powrot-pojedynku")
+            .textContent = "📡 POWRÓT DO GRY";
 
         pokazEkran("ekran-gry");
-        wynik.textContent = "🟢 NFC aktywne — przyłóż kolejny tag.";
+
+        wynik.textContent = nfcAktywne
+            ? "🟢 NFC aktywne — przyłóż kolejny tag."
+            : "📡 Aktywuj NFC, aby kontynuować grę.";
+
     });
 
 // POWRÓT Z WYBORU WALKI
