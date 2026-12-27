@@ -1172,7 +1172,9 @@ function pokazBankPrzedmiotow() {
 
     document.getElementById("bank-zapelnienie").style.width =
         (suma / maksimum * 100) + "%";
-
+  
+    pokazRycerzyBanku();
+    
     for (const [kategoria, przedmiotyBanku] of Object.entries(kategorieBanku)) {
 
         const kontener = document.getElementById(kategoria);
