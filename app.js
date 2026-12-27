@@ -4481,6 +4481,57 @@ etapPulapkiTury = (
     ["wybor", "kostka", "rozliczona"]
         .includes(zapisanyEtapPulapki)
 ) ? zapisanyEtapPulapki : null;  
+       
+        // ODZYSKANIE ROZLICZONEGO WYNIKU POJEDYNKU
+
+wynikPojedynkuDoPotwierdzenia = null;
+
+const zapisanyPojedynek =
+    zapis.wynikPojedynkuDoPotwierdzenia;
+
+if (zapisanyPojedynek != null) {
+
+    const poprawnyPojedynek =
+        systemTurAktywny &&
+        przygodaRozpoczeta &&
+        etapPulapkiTury === null &&
+        !oczekujacyPrzedmiotGry &&
+
+        zapisanyPojedynek.runda === numerRundyGry &&
+
+        zapisanyPojedynek.atakujacy ===
+            kolejnoscGraczy[indeksAktualnegoRycerza] &&
+
+        kolejnoscGraczy.includes(zapisanyPojedynek.broniacy) &&
+
+        zapisanyPojedynek.atakujacy !==
+            zapisanyPojedynek.broniacy &&
+
+        [1, 2, 3, 4, 5].includes(
+            zapisanyPojedynek.silaAtakujacego
+        ) &&
+
+        [1, 2, 3, 4, 5].includes(
+            zapisanyPojedynek.silaBroniacego
+        ) &&
+
+        Array.isArray(zapisanyPojedynek.zetonyAtakujacego) &&
+        Array.isArray(zapisanyPojedynek.zetonyBroniacego) &&
+
+        Number.isInteger(zapisanyPojedynek.wynikAtakujacego) &&
+        Number.isInteger(zapisanyPojedynek.wynikBroniacego);
+
+    if (!poprawnyPojedynek) {
+
+        bladOdzyskiwaniaTransakcji = true;
+
+        console.error("Nieprawidłowy zapis pojedynku.");
+
+        return;
+    }
+
+    wynikPojedynkuDoPotwierdzenia = zapisanyPojedynek;
+}
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
