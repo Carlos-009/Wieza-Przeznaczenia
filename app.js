@@ -3606,12 +3606,16 @@ function pobierzNastepnegoRycerza() {
 // WYŚWIETLANIE AKTUALNEJ TURY
 
 function aktualizujPanelTury() {
+function aktualizujPanelTury() {
 
     const panel = document.getElementById("panel-aktualnej-tury");
     const numer = document.getElementById("numer-rundy-gry");
     const aktualny = document.getElementById("aktualny-rycerz-gry");
     const nastepny = document.getElementById("nastepny-rycerz-gry");
     const przycisk = document.getElementById("zakoncz-ture");
+
+    const przyciskPulapki =
+        document.getElementById("otworz-pulapke");
 
     const kolorAktualnego = pobierzAktualnegoRycerza();
     const kolorNastepnego = pobierzNastepnegoRycerza();
@@ -3623,6 +3627,7 @@ function aktualizujPanelTury() {
         aktualny.textContent = "Oczekiwanie na rozpoczęcie gry";
         nastepny.textContent = "";
         przycisk.disabled = true;
+        przyciskPulapki.disabled = true;
 
         panel.style.setProperty("--kolor-tury", "#d8b565");
 
@@ -3640,8 +3645,31 @@ function aktualizujPanelTury() {
     nastepny.textContent =
         "Następny: " + kolejnyRycerz.nazwa + " rycerz";
 
-    przycisk.disabled = graZakonczona;
+    // BLOKADA ZAKOŃCZENIA NIEDOKOŃCZONEJ TURY
+
+    przycisk.disabled =
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        etapPulapkiTury === "wybor" ||
+        etapPulapkiTury === "kostka";
+
+    // BLOKADA PONOWNEGO WEJŚCIA DO PUŁAPKI
+
+    przyciskPulapki.disabled =
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        etapPulapkiTury !== null;
+
+    // KOMUNIKAT PO ROZLICZENIU PUŁAPKI
+
+    if (etapPulapkiTury === "rozliczona") {
+
+        wynik.textContent =
+            "⊗ Pułapka rozliczona — zakończ turę rycerza.";
+
+    }
 }
+    
 // ZABEZPIECZENIE PRZED PODWÓJNYM ZAKOŃCZENIEM TURY
 
 let ostatnieZakonczenieTury = -Infinity;
