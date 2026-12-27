@@ -1851,7 +1851,8 @@ function rozliczZetonyRycerzy(
         graZakonczona ||
         bladOdzyskiwaniaTransakcji ||
         oczekujacyPrzedmiotGry ||
-        etapPulapkiTury !== null
+        etapPulapkiTury !== null ||
+        wynikPojedynkuDoPotwierdzenia !== null
     ) {
         return false;
     }
