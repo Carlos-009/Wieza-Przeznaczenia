@@ -1839,6 +1839,131 @@ document.getElementById("powrot-z-banku")
 
     });
 
+// WSPÓLNE ROZLICZANIE EKWIPUNKÓW RYCERZY
+
+function rozliczZetonyRycerzy(uczestnicy) {
+
+    if (
+        !systemTurAktywny ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        oczekujacyPrzedmiotGry ||
+        etapPulapkiTury !== null
+    ) {
+        return false;
+    }
+
+    const nowyBank = { ...bankPrzedmiotow };
+
+    const noweEkwipunki = { ...ekwipunkiRycerzy };
+
+    const rozliczeniRycerze = new Set();
+
+    // KONTROLA WYPOSAŻENIA UCZESTNIKÓW WALKI
+
+    for (const uczestnik of uczestnicy) {
+
+        const kolor = uczestnik.kolor;
+        const zetony = uczestnik.zetony;
+
+        if (
+            !kolejnoscGraczy.includes(kolor) ||
+            rozliczeniRycerze.has(kolor) ||
+            !Array.isArray(zetony)
+        ) {
+            return false;
+        }
+
+        rozliczeniRycerze.add(kolor);
+
+        noweEkwipunki[kolor] = {
+            ...ekwipunkiRycerzy[kolor]
+        };
+
+        // ZWROT WYKORZYSTANYCH ŻETONÓW
+
+        for (const zeton of zetony) {
+
+            const id = pobierzIdZetonu(
+                zeton.typ,
+                zeton.wartosc
+            );
+
+            if (
+                !id ||
+                !Object.hasOwn(bankPoczatkowy, id) ||
+                (noweEkwipunki[kolor][id] || 0) <= 0 ||
+                nowyBank[id] >= bankPoczatkowy[id]
+            ) {
+
+                alert(
+                    "Rycerz nie posiada wybranego żetonu " +
+                    "lub wykryto niezgodność banku."
+                );
+
+                return false;
+            }
+
+            noweEkwipunki[kolor][id]--;
+
+            nowyBank[id]++;
+
+            if (noweEkwipunki[kolor][id] === 0) {
+
+                delete noweEkwipunki[kolor][id];
+
+            }
+        }
+    }
+
+    // KONTROLA SPÓJNOŚCI WSZYSTKICH EKWIPUNKÓW
+
+    if (!czyEkwipunkiSpojneZBankiem(
+        nowyBank,
+        noweEkwipunki,
+        kolejnoscGraczy
+    )) {
+
+        alert("Wykryto niezgodność banku z ekwipunkami.");
+
+        return false;
+    }
+
+    // ZAPIS WSPÓLNEJ TRANSAKCJI
+
+    try {
+
+        const nowyStan = utworzStanGraczy({
+
+            ekwipunkiRycerzy: noweEkwipunki
+
+        });
+
+        zapiszTransakcjeStartowa(nowyBank, nowyStan);
+
+    } catch (error) {
+
+        bladOdzyskiwaniaTransakcji = true;
+
+        console.error("Błąd rozliczenia żetonów:", error);
+
+        alert(
+            "Nie udało się rozliczyć wyposażenia. " +
+            "Uruchom ponownie aplikację."
+        );
+
+        return false;
+    }
+
+    // AKTUALIZACJA DANYCH W PAMIĘCI
+
+    bankPrzedmiotow = nowyBank;
+
+    ekwipunkiRycerzy = noweEkwipunki;
+
+    return true;
+}
+
 // AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
 
 function zwrocWykorzystaneZetony(zetony) {
