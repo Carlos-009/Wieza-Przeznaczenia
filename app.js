@@ -5833,6 +5833,8 @@ function pokazZetonyPojedynku() {
 
 function pokazZetonyFinalu() {
 
+    const kolor = wybranyKolorRycerza || "";
+
     const atak = document.getElementById("zetony-ataku");
     const obrona = document.getElementById("zetony-obrony");
     const specjalne = document.getElementById("zetony-specjalne");
@@ -5846,12 +5848,40 @@ function pokazZetonyFinalu() {
     specjalne.innerHTML = "";
 
     for (let i = 1; i <= 5; i++) {
-        dodajZeton(atak, "miecz" + i + ".jpg", "atak", i);
-        dodajZeton(obrona, "tarcza" + i + ".jpg", "obrona", i);
+
+        dodajZeton(
+            atak,
+            "miecz" + i + ".jpg",
+            "atak",
+            i,
+            kolor
+        );
+
+        dodajZeton(
+            obrona,
+            "tarcza" + i + ".jpg",
+            "obrona",
+            i,
+            kolor
+        );
+
     }
 
-    dodajZeton(specjalne, "atak_plus4.jpg", "atak_x2", 4);
-    dodajZeton(specjalne, "obrona_plus4.jpg", "obrona_x2", 4);
+    dodajZeton(
+        specjalne,
+        "atak_plus4.jpg",
+        "atak_x2",
+        4,
+        kolor
+    );
+
+    dodajZeton(
+        specjalne,
+        "obrona_plus4.jpg",
+        "obrona_x2",
+        4,
+        kolor
+    );
 }
             // IDENTYFIKACJA ŻETONU W BANKU I EKWIPUNKU
 
