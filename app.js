@@ -6343,7 +6343,10 @@ const uczestnicyPojedynku = [
 
 ];
 
-if (!rozliczZetonyRycerzy(uczestnicyPojedynku)) {
+if (!rozliczZetonyRycerzy(
+    uczestnicyPojedynku,
+    zapisWynikuPojedynku
+)) {
 
     if (bladOdzyskiwaniaTransakcji) {
 
