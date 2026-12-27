@@ -7043,8 +7043,24 @@ document.getElementById("powrot-eliksiru")
 
 document.getElementById("wybierz-final-smok")
     .addEventListener("click", () => {
-        pokazEkran("ekran-finalu");
 
+        const kolorAktualnego =
+            pobierzAktualnegoRycerza();
+
+        if (
+            !kolorAktualnego ||
+            graZakonczona ||
+            bladOdzyskiwaniaTransakcji ||
+            oczekujacyPrzedmiotGry ||
+            losowanieTrwa ||
+            etapPulapkiTury !== null ||
+            wynikPojedynkuDoPotwierdzenia !== null
+        ) {
+            return;
+        }
+
+        pokazEkran("ekran-finalu");
+        
         // RESET STANU POPRZEDNIEGO FINAŁU
 
 punktyRycerzaFinal = 0;
