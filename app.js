@@ -4097,8 +4097,6 @@ wynik.textContent = nfcAktywne
     }
 }
 
-        // PRZYWRÓCENIE POPRZEDN
-
 // OBSŁUGA PRZYCISKU ZAKOŃCZENIA TURY
 
 document.getElementById("zakoncz-ture")
