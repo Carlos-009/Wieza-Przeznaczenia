@@ -3818,6 +3818,10 @@ let utraconeTuryRycerzy = {
 
 let etapPulapkiTury = null;
 
+// PAMIĘĆ WYNIKU ROZLICZONEGO POJEDYNKU
+
+let wynikPojedynkuDoPotwierdzenia = null;
+
 // INDYWIDUALNY EKWIPUNEK RYCERZY
 
 let ekwipunkiRycerzy = {
