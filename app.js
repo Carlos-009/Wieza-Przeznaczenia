@@ -6359,22 +6359,45 @@ document.getElementById("zatwierdz-wybor-pojedynku")
 document.getElementById("rozpocznij-wybor-drugiego")
     .addEventListener("click", () => {
 
+        if (
+            aktualnyWyborRycerza !== 2 ||
+            !kolorBroniacegoPojedynek
+        ) {
+            return;
+        }
+
+        const rycerz =
+            dostepniRycerze[kolorBroniacegoPojedynek];
+
+        // WYŚWIETLENIE EKWIPUNKU BRONIĄCEGO SIĘ
+
+        pokazZetonyPojedynku();
+
         document.getElementById("wynik-zetonow-pojedynku").innerHTML =
-            "<h2>WYBÓR ŻETONÓW — RYCERZ BRONIĄCY SIĘ</h2>" +
+
+            "<h2 style='color:" + rycerz.kolor + "'>" +
+            "🛡️ " + rycerz.nazwa.toUpperCase() +
+            " RYCERZ</h2>" +
+
+            "<h3>WYBÓR ŻETONÓW — OBRONA</h3>" +
+
             "<p>Siła atakującego: <strong>" +
             silaPierwszegoRycerza + "</strong></p>" +
+
             "<p>Twoja siła: <strong>" +
             silaDrugiegoRycerza + "</strong></p>" +
+
             "<hr>" +
+
             "<p>Teraz wybierz swoje żetony.</p>";
 
-        document.getElementById("zatwierdz-wybor-pojedynku").style.display =
-            "block";
+        document.getElementById("zatwierdz-wybor-pojedynku")
+            .style.display = "block";
 
-        document.getElementById("rezygnuje-z-zetonow-pojedynku").style.display =
-            "block";
+        document.getElementById("rezygnuje-z-zetonow-pojedynku")
+            .style.display = "block";
 
-                pokazEkran("ekran-zetonow-pojedynku");
+        pokazEkran("ekran-zetonow-pojedynku");
 
         odtworzGlosPojedynku("zetony_obrona", [
             "zatwierdz-wybor-pojedynku",
