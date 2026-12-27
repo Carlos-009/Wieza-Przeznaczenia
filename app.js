@@ -7308,13 +7308,40 @@ function wznowTrwajacaRozgrywke() {
         ? "🟢 NFC aktywne — przyłóż tag."
         : "📡 Aktywuj NFC, aby kontynuować grę.";
 
+    // ODZYSKANIE WYBORU WYJŚCIA Z PUŁAPKI
+
+    if (etapPulapkiTury === "wybor") {
+
+        otworzEkranPulapki(true);
+
+        return;
+    }
+
+    // ODZYSKANIE OCZEKIWANIA NA WYNIK KOSTKI
+
+    if (etapPulapkiTury === "kostka") {
+
+        pokazRzutyWPulapce(true);
+
+        return;
+    }
+
+    // ODZYSKANIE ROZLICZONEJ PUŁAPKI
+
+    if (etapPulapkiTury === "rozliczona") {
+
+        powrotZPulapki();
+
+        return;
+    }
+
     // PRZYWRÓCENIE NIEODEBRANEGO PRZEDMIOTU
 
-if (oczekujacyPrzedmiotGry) {
+    if (oczekujacyPrzedmiotGry) {
 
-    losujPrzedmiot(false);
+        losujPrzedmiot(false);
 
-}
+    }
 }
 
 // SPRAWDZENIE STANU PRZY URUCHOMIENIU APLIKACJI
