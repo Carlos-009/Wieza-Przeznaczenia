@@ -6443,7 +6443,25 @@ function opiszZetonyRycerza(zetony) {
 // ZATWIERDZANIE WYBORU ŻETONÓW
 
 function zatwierdzWyborPojedynku() {
+   
+    // KONTROLA STANU POJEDYNKU
 
+    if (
+        pojedynekRozliczony ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        !kolorAtakujacegoPojedynek ||
+        !kolorBroniacegoPojedynek ||
+        kolorAtakujacegoPojedynek !== pobierzAktualnegoRycerza() ||
+        !document.getElementById("ekran-zetonow-pojedynku")
+            .classList.contains("aktywny") ||
+        document.getElementById("zatwierdz-wybor-pojedynku")
+            .disabled ||
+        document.getElementById("zatwierdz-wybor-pojedynku")
+            .style.display === "none"
+    ) {
+        return;
+    }
     const wybrane = Array.from(
         document.querySelectorAll(
             "#ekran-zetonow-pojedynku .wybrany"
