@@ -1823,6 +1823,8 @@ function odtworzGlosPulapki(plik, poZakonczeniu) {
 document.getElementById("otworz-bank")
     .addEventListener("click", () => {
 
+        wybranyRycerzBanku = pobierzAktualnegoRycerza();
+
         pokazBankPrzedmiotow();
         pokazEkran("ekran-banku");
 
