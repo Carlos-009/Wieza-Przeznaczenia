@@ -1175,60 +1175,122 @@ function pokazBankPrzedmiotow() {
   
     pokazRycerzyBanku();
     
-    for (const [kategoria, przedmiotyBanku] of Object.entries(kategorieBanku)) {
+for (const [kategoria, przedmiotyBanku] of Object.entries(kategorieBanku)) {
 
-        const kontener = document.getElementById(kategoria);
+    const kontener = document.getElementById(kategoria);
 
-        kontener.innerHTML = "";
+    kontener.innerHTML = "";
 
-        przedmiotyBanku.forEach(([id, nazwa]) => {
+    przedmiotyBanku.forEach(([id, nazwa]) => {
 
-            const stan = bankPrzedmiotow[id];
-            const maks = bankPoczatkowy[id];
+        const stan = bankPrzedmiotow[id];
+        const maks = bankPoczatkowy[id];
 
-            const wiersz = document.createElement("div");
-            wiersz.className = "bank-wiersz";
+        const kolor = wybranyRycerzBanku;
 
-            const etykieta = document.createElement("span");
-            etykieta.className = "bank-nazwa";
-            etykieta.textContent = nazwa;
+        const posiadane =
+            ekwipunkiRycerzy[kolor]?.[id] || 0;
 
-            const minus = document.createElement("button");
-            minus.className = "bank-przycisk";
-            minus.textContent = "−";
-            minus.disabled = stan <= 0;
+        const moznaKorygowac =
+            systemTurAktywny &&
+            !graZakonczona &&
+            !bladOdzyskiwaniaTransakcji &&
+            kolejnoscGraczy.includes(kolor) &&
+            !oczekujacyPrzedmiotGry &&
+            !losowanieTrwa &&
+            etapPulapkiTury === null;
 
-            const licznik = document.createElement("span");
-            licznik.className = "bank-stan";
-            licznik.textContent = stan + "/" + maks;
+        const wiersz = document.createElement("div");
+        wiersz.className = "bank-wiersz";
 
-            if (stan === 0) {
-                licznik.classList.add("pusty");
+        const etykieta = document.createElement("span");
+        etykieta.className = "bank-nazwa";
+        etykieta.textContent = nazwa;
+
+        // WYPOSAŻENIE WYBRANEGO RYCERZA
+
+        const ekwipunek = document.createElement("span");
+        ekwipunek.className = "bank-posiadane";
+
+        ekwipunek.textContent =
+            "Rycerz posiada: " + posiadane;
+
+        etykieta.appendChild(ekwipunek);
+
+        // POBRANIE ŻETONU Z BANKU
+
+        const minus = document.createElement("button");
+        minus.className = "bank-przycisk";
+        minus.textContent = "−";
+
+        minus.disabled =
+            !moznaKorygowac || stan <= 0;
+
+        // LICZNIK BANKU
+
+        const licznik = document.createElement("span");
+        licznik.className = "bank-stan";
+        licznik.textContent = stan + "/" + maks;
+
+        if (stan === 0) {
+            licznik.classList.add("pusty");
+        }
+
+        // ZWROT ŻETONU DO BANKU
+
+        const plus = document.createElement("button");
+        plus.className = "bank-przycisk";
+        plus.textContent = "+";
+
+        plus.disabled =
+            !moznaKorygowac ||
+            stan >= maks ||
+            posiadane <= 0;
+
+        // POTWIERDZENIE RĘCZNEJ KOREKTY
+
+        function wykonajKorekte(zmiana) {
+
+            const rycerz = dostepniRycerze[kolor].nazwa;
+
+            const komunikat = zmiana === 1
+                ? "Pobierz żeton z banku: "
+                : "Zwróć żeton do banku: ";
+
+            const potwierdzenie = confirm(
+                komunikat + nazwa +
+                "\nRycerz: " + rycerz +
+                "\n\nPotwierdzasz korektę ekwipunku?"
+            );
+
+            if (!potwierdzenie) {
+                return;
             }
 
-            const plus = document.createElement("button");
-            plus.className = "bank-przycisk";
-            plus.textContent = "+";
-            plus.disabled = stan >= maks;
+            zmienEkwipunekRycerza(kolor, id, zmiana);
 
-            minus.addEventListener("click", () => {
-                if (pobierzZeton(id)) {
-                    pokazBankPrzedmiotow();
-                }
-            });
+            pokazBankPrzedmiotow();
+        }
 
-            plus.addEventListener("click", () => {
-                if (zwrocZeton(id)) {
-                    pokazBankPrzedmiotow();
-                }
-            });
+        minus.addEventListener("click", () => {
 
-            wiersz.append(etykieta, minus, licznik, plus);
+            wykonajKorekte(1);
 
-            kontener.appendChild(wiersz);
         });
-    }
-} 
+
+        plus.addEventListener("click", () => {
+
+            wykonajKorekte(-1);
+
+        });
+
+        wiersz.append(etykieta, minus, licznik, plus);
+
+        kontener.appendChild(wiersz);
+
+    });
+}
+}
 
 // OBSŁUGA PUŁAPEK
 
