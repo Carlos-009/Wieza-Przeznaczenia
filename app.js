@@ -1939,9 +1939,12 @@ function rozliczZetonyRycerzy(
 
         const nowyStan = utworzStanGraczy({
 
-            ekwipunkiRycerzy: noweEkwipunki
+    ekwipunkiRycerzy: noweEkwipunki,
 
-        });
+    wynikPojedynkuDoPotwierdzenia:
+        wynikPojedynku
+
+});
 
         zapiszTransakcjeStartowa(nowyBank, nowyStan);
 
