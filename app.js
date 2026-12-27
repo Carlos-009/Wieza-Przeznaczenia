@@ -5658,6 +5658,11 @@ let aktualnyWyborRycerza = 1;
 // TWORZENIE PRZYCISKÓW ŻETONÓW POJEDYNKU
 
 function pokazZetonyPojedynku() {
+
+    const kolor = aktualnyWyborRycerza === 1
+        ? kolorAtakujacegoPojedynek
+        : kolorBroniacegoPojedynek;
+
     const atak = document.getElementById("atak-pojedynku");
     const obrona = document.getElementById("obrona-pojedynku");
     const specjalne = document.getElementById("specjalne-pojedynku");
@@ -5671,12 +5676,29 @@ function pokazZetonyPojedynku() {
     specjalne.innerHTML = "";
 
     for (let i = 1; i <= 5; i++) {
-        dodajZeton(atak, "miecz" + i + ".jpg", "atak", i);
-        dodajZeton(obrona, "tarcza" + i + ".jpg", "obrona", i);
+
+        dodajZeton(atak, "miecz" + i + ".jpg", "atak", i, kolor || "");
+
+        dodajZeton(obrona, "tarcza" + i + ".jpg", "obrona", i, kolor || "");
+
     }
 
-    dodajZeton(specjalne, "atak_plus4.jpg", "atak_x2", 4);
-    dodajZeton(specjalne, "obrona_plus4.jpg", "obrona_x2", 4);}
+    dodajZeton(
+        specjalne,
+        "atak_plus4.jpg",
+        "atak_x2",
+        4,
+        kolor || ""
+    );
+
+    dodajZeton(
+        specjalne,
+        "obrona_plus4.jpg",
+        "obrona_x2",
+        4,
+        kolor || ""
+    );
+}
 
 // WYŚWIETLANIE ŻETONÓW W WALCE ZE SMOKIEM
 
