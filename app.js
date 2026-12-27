@@ -6431,22 +6431,46 @@ pojedynekRozliczony = true;
 
     pokazEkran("ekran-pojedynku");
 
-    document.getElementById("wynik-pojedynku").innerHTML =
+    const atakujacy =
+    dostepniRycerze[kolorAtakujacegoPojedynek];
 
-        "<h2>RYCERZ ATAKUJĄCY</h2>" +
-        "Wylosowana siła ataku: " + silaPierwszegoRycerza + "<br>" +
-        opisPierwszego +
-        "<strong>WYNIK: " + wynikPierwszego + "</strong>" +
+const broniacy =
+    dostepniRycerze[kolorBroniacegoPojedynek];
 
-        "<hr>" +
+document.getElementById("wynik-pojedynku").innerHTML =
 
-        "<h2>RYCERZ BRONIĄCY SIĘ</h2>" +
-        "Wylosowana siła ataku: " + silaDrugiegoRycerza + "<br>" +
-        opisDrugiego +
-        "<strong>WYNIK: " + wynikDrugiego + "</strong>" +
+    "<h2 style='color:" + atakujacy.kolor + "'>" +
+    "⚔️ " + atakujacy.nazwa.toUpperCase() +
+    " RYCERZ — ATAK</h2>" +
 
-        "<hr>" +
-        rezultat;
+    "Wylosowana siła: " + silaPierwszegoRycerza + "<br>" +
+    opisPierwszego +
+    "<strong>WYNIK: " + wynikPierwszego + "</strong>" +
+
+    "<hr>" +
+
+    "<h2 style='color:" + broniacy.kolor + "'>" +
+    "🛡️ " + broniacy.nazwa.toUpperCase() +
+    " RYCERZ — OBRONA</h2>" +
+
+    "Wylosowana siła: " + silaDrugiegoRycerza + "<br>" +
+    opisDrugiego +
+    "<strong>WYNIK: " + wynikDrugiego + "</strong>" +
+
+    "<hr>" +
+
+    rezultat +
+
+    (
+        wyborPierwszegoRycerza.length +
+        wyborDrugiegoRycerza.length > 0
+
+        ? "<hr><p style='color:#dcb54d'>" +
+          "🏰 Oddajcie wykorzystane żetony do banku. " +
+          "Cyfrowy bank został zaktualizowany.</p>"
+
+        : ""
+    );
 
     let typGlosu;
 
