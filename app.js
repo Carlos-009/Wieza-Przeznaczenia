@@ -1841,7 +1841,10 @@ document.getElementById("powrot-z-banku")
 
 // WSPÓLNE ROZLICZANIE EKWIPUNKÓW RYCERZY
 
-function rozliczZetonyRycerzy(uczestnicy) {
+function rozliczZetonyRycerzy(
+    uczestnicy,
+    wynikPojedynku = null
+) {
 
     if (
         !systemTurAktywny ||
