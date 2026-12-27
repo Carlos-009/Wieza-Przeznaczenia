@@ -6374,7 +6374,55 @@ if (!rozliczZetonyRycerzy(
 // POTWIERDZENIE PRAWIDŁOWEGO ROZLICZENIA
 
 pojedynekRozliczony = true;
-    
+
+pokazWynikRozliczonegoPojedynku();
+
+}
+
+// WYŚWIETLANIE ZAPISANEGO WYNIKU POJEDYNKU
+
+function pokazWynikRozliczonegoPojedynku() {
+
+    const zapis = wynikPojedynkuDoPotwierdzenia;
+
+    if (!zapis) {
+        return;
+    }
+
+    pojedynekRozliczony = true;
+
+    const kolorAtakujacegoPojedynek = zapis.atakujacy;
+    const kolorBroniacegoPojedynek = zapis.broniacy;
+
+    const silaPierwszegoRycerza = zapis.silaAtakujacego;
+    const silaDrugiegoRycerza = zapis.silaBroniacego;
+
+    const wyborPierwszegoRycerza = zapis.zetonyAtakujacego;
+    const wyborDrugiegoRycerza = zapis.zetonyBroniacego;
+
+    const wynikPierwszego = zapis.wynikAtakujacego;
+    const wynikDrugiego = zapis.wynikBroniacego;
+
+    const opisPierwszego =
+        opiszZetonyRycerza(wyborPierwszegoRycerza);
+
+    const opisDrugiego =
+        opiszZetonyRycerza(wyborDrugiegoRycerza);
+
+    // PRZYGOTOWANIE EKRANU WYNIKU
+
+    document.getElementById("kolej-przeciwnika")
+        .style.display = "none";
+
+    document.getElementById("oblicz-pojedynek")
+        .style.display = "none";
+
+    document.getElementById("powrot-pojedynku")
+        .style.display = "block";
+
+    document.getElementById("powrot-pojedynku")
+        .disabled = false;
+
     let rezultat = "";
 
     if (wynikPierwszego > wynikDrugiego) {
