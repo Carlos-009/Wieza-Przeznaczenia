@@ -6354,21 +6354,43 @@ function rozstrzygnijPojedynek() {
         wyborDrugiegoRycerza
     );
     
-// WSPÓLNY ZWROT ŻETONÓW OBU RYCERZY
+// WSPÓLNE ROZLICZENIE EKWIPUNKÓW OBU RYCERZY
 
-const wszystkieZetony = [
-    ...wyborPierwszegoRycerza,
-    ...wyborDrugiegoRycerza
+const uczestnicyPojedynku = [
+
+    {
+        kolor: kolorAtakujacegoPojedynek,
+        zetony: wyborPierwszegoRycerza
+    },
+
+    {
+        kolor: kolorBroniacegoPojedynek,
+        zetony: wyborDrugiegoRycerza
+    }
+
 ];
 
-if (!zwrocWykorzystaneZetony(wszystkieZetony)) {
+if (!rozliczZetonyRycerzy(uczestnicyPojedynku)) {
 
-    document.getElementById("zatwierdz-wybor-pojedynku")
-        .style.display = "block";
+    if (bladOdzyskiwaniaTransakcji) {
 
-    document.getElementById("wynik-zetonow-pojedynku")
-        .textContent =
-            "Błąd zapisu banku. Ponownie zatwierdź wybór.";
+        document.getElementById("wynik-zetonow-pojedynku")
+            .textContent =
+                "Błąd zapisu. Uruchom ponownie aplikację.";
+
+        document.getElementById("zatwierdz-wybor-pojedynku")
+            .style.display = "none";
+
+    } else {
+
+        document.getElementById("zatwierdz-wybor-pojedynku")
+            .style.display = "block";
+
+        document.getElementById("wynik-zetonow-pojedynku")
+            .textContent =
+                "Nie udało się rozliczyć żetonów. Sprawdź wybór.";
+
+    }
 
     return;
 }
