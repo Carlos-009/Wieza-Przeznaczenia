@@ -3946,66 +3946,6 @@ let ostatnieZakonczenieTury = -Infinity;
 
 function zakonczTureRycerza() {
 
- if (
-    !systemTurAktywny ||
-    graZakonczona ||
-    bladOdzyskiwaniaTransakcji
-) {
-    return;
-}
-
-if (oczekujacyPrzedmiotGry || losowanieTrwa) {
-
-    alert("Najpierw odbierz wylosowany przedmiot.");
-
-    return;
-}
-    if (kolejnoscGraczy.length < 2) {
-        return;
-    }
-
-    if (!document.getElementById("ekran-gry")
-        .classList.contains("aktywny")) {
-        return;
-    }
-
-    if (video.classList.contains("odtwarzanie")) {
-        return;
-    }
-
-    const teraz = performance.now();
-
-    if (teraz - ostatnieZakonczenieTury < 1000) {
-        return;
-    }
-
-    ostatnieZakonczenieTury = teraz;
-
-    indeksAktualnegoRycerza++;
-
-    // ZAKOŃCZENIE PEŁNEJ RUNDY
-
-    if (indeksAktualnegoRycerza >= kolejnoscGraczy.length) {
-
-        indeksAktualnegoRycerza = 0;
-        numerRundyGry++;
-
-    }
-
-            // ZAPIS AKTUALNEJ RUNDY I TURY
-
-    try {
-
-        zapiszStanGraczy();
-
-    } catch (error) {
-
-        // COFNIĘCIE ZMIANY TURY W RAZIE BŁĘDU
-
-        if (indeksAktualnegoRycerza === 0) {
-
-            indeksAktufunction zakonczTureRycerza() {
-
     if (
         !systemTurAktywny ||
         graZakonczona ||
