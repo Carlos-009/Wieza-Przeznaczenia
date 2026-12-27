@@ -5187,7 +5187,18 @@ if (!document.getElementById("ekran-gry")
 if (video.classList.contains("odtwarzanie")) {
     return;
 }
+            
+// BLOKADA NFC PODCZAS OBSŁUGI PUŁAPKI
 
+if (etapPulapkiTury !== null) {
+
+    wynik.textContent =
+        etapPulapkiTury === "rozliczona"
+            ? "⊗ Pułapka rozliczona — zakończ turę rycerza."
+            : "⊗ Najpierw rozstrzygnij pułapkę.";
+
+    return;
+}
 for (const record of message.records) {
     if (record.recordType === "text") {
         const decoder = new TextDecoder(record.encoding);
