@@ -2189,6 +2189,7 @@ utraconeTuryRycerzy = {
 };
 
 etapPulapkiTury = null;
+wynikPojedynkuDoPotwierdzenia = null;
 narracjaStartowaOdtworzona = false;
 
 // RESET SYSTEMU RUND I TUR GRACZY
