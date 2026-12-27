@@ -3577,10 +3577,30 @@ function pobierzNastepnegoRycerza() {
         return null;
     }
 
-    const nastepnyIndeks =
-        (indeksAktualnegoRycerza + 1) % kolejnoscGraczy.length;
+    let indeks = indeksAktualnegoRycerza;
 
-    return kolejnoscGraczy[nastepnyIndeks] || null;
+    const kary = { ...utraconeTuryRycerzy };
+
+    // WYSZUKIWANIE NASTĘPNEGO UPRAWNIONEGO RYCERZA
+
+    for (let i = 0; i <= kolejnoscGraczy.length * 2; i++) {
+
+        indeks = (indeks + 1) % kolejnoscGraczy.length;
+
+        const kolor = kolejnoscGraczy[indeks];
+
+        if (kary[kolor] > 0) {
+
+            kary[kolor]--;
+
+        } else {
+
+            return kolor;
+
+        }
+    }
+
+    return null;
 }
 
 // WYŚWIETLANIE AKTUALNEJ TURY
