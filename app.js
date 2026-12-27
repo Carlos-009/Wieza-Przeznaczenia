@@ -1079,6 +1079,84 @@ const kategorieBanku = {
     ]
 };
 
+// WYBRANY RYCERZ DO KOREKTY EKWIPUNKU
+
+let wybranyRycerzBanku = null;
+
+// WYŚWIETLANIE RYCERZY W BANKU
+
+function pokazRycerzyBanku() {
+
+    const kontener = document.getElementById(
+        "wybor-rycerza-banku"
+    );
+
+    const informacja = document.getElementById(
+        "informacja-rycerza-banku"
+    );
+
+    kontener.innerHTML = "";
+
+    // DOMYŚLNY WYBÓR AKTUALNEGO RYCERZA
+
+    if (!kolejnoscGraczy.includes(wybranyRycerzBanku)) {
+
+        wybranyRycerzBanku = pobierzAktualnegoRycerza();
+
+    }
+
+    // TWORZENIE PRZYCISKÓW UCZESTNIKÓW GRY
+
+    kolejnoscGraczy.forEach(kolor => {
+
+        const rycerz = dostepniRycerze[kolor];
+
+        const przycisk = document.createElement("button");
+
+        przycisk.className = "rycerz-banku";
+
+        przycisk.textContent =
+            "🛡️ " + rycerz.nazwa;
+
+        przycisk.style.setProperty(
+            "--kolor-rycerza",
+            rycerz.kolor
+        );
+
+        przycisk.classList.toggle(
+            "wybrany",
+            kolor === wybranyRycerzBanku
+        );
+
+        przycisk.addEventListener("click", () => {
+
+            wybranyRycerzBanku = kolor;
+
+            pokazBankPrzedmiotow();
+
+        });
+
+        kontener.appendChild(przycisk);
+
+    });
+
+    // INFORMACJA O WYBRANYM RYCERZU
+
+    if (wybranyRycerzBanku) {
+
+        informacja.textContent =
+            "Ekwipunek: " +
+            dostepniRycerze[wybranyRycerzBanku].nazwa +
+            " rycerz";
+
+    } else {
+
+        informacja.textContent =
+            "Brak aktywnego rycerza.";
+
+    }
+}
+
 // WYŚWIETLANIE CYFROWEGO BANKU
 
 function pokazBankPrzedmiotow() {
