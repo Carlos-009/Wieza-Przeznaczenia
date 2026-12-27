@@ -6507,9 +6507,7 @@ document.getElementById("powrot-z-zetonow-pojedynku")
         document.getElementById("wynik-zetonow-pojedynku").textContent =
             "Wybory obu rycerzy zostały zapisane!";
 
-        setTimeout(() => {
-            rozstrzygnijPojedynek();
-        }, 1500);
+        rozstrzygnijPojedynek();
     }
 }
 
