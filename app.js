@@ -1968,7 +1968,9 @@ function rozliczZetonyRycerzy(
 
     ekwipunkiRycerzy = noweEkwipunki;
 
-    return true;
+wynikPojedynkuDoPotwierdzenia = wynikPojedynku;
+
+return true;
 }
 
 // AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
