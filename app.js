@@ -7110,28 +7110,34 @@ document.getElementById("wybor-koloru-rycerza")
     przycisk.style.cursor = "pointer";
 
 });
-        
-        // WYŚWIETLANIE TYLKO UCZESTNIKÓW ROZGRYWKI
+        // AUTOMATYCZNY WYBÓR AKTUALNEGO RYCERZA
 
-wybranyKolorRycerza = null;
+wybranyKolorRycerza = kolorAktualnego;
+
+const rycerz = dostepniRycerze[wybranyKolorRycerza];
+
+document.getElementById("wybor-koloru-rycerza")
+    .style.display = "none";
 
 document.querySelectorAll("[data-rycerz]")
     .forEach(przycisk => {
 
-        const kolor = przycisk.dataset.rycerz;
-
-        przycisk.style.display =
-            wybraniRycerze.includes(kolor)
-                ? ""
-                : "none";
-
         przycisk.classList.remove("wybrany-rycerz");
+
     });
 
+document.getElementById("wynik-finalu").innerHTML =
+
+    "<h2 style='color:" + rycerz.kolor + "'>" +
+    "🛡️ " + rycerz.nazwa.toUpperCase() +
+    " RYCERZ</h2>" +
+
+    "<p>Dotarłeś do finału swojej przygody!</p>" +
+    "<p>Przygotuj się do walki ze smokiem.</p>";
+
 document.getElementById("rozpocznij-walke-smokiem")
-    .style.display = "none";
-        document.getElementById("wynik-finalu").textContent =
-            "Wybierz kolor swojego rycerza.";
+    .style.display = "block";
+        
    // ODBLOKOWANIE POWROTU PRZY NOWEJ WALCE
 
 const przyciskPowrot =
