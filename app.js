@@ -5724,6 +5724,29 @@ function pokazZetonyFinalu() {
     dodajZeton(specjalne, "atak_plus4.jpg", "atak_x2", 4);
     dodajZeton(specjalne, "obrona_plus4.jpg", "obrona_x2", 4);
 }
+            // IDENTYFIKACJA ŻETONU W BANKU I EKWIPUNKU
+
+function pobierzIdZetonu(typ, wartosc) {
+
+    if (typ === "atak") {
+        return "miecz" + wartosc;
+    }
+
+    if (typ === "obrona") {
+        return "tarcza" + wartosc;
+    }
+
+    if (typ === "atak_x2") {
+        return "atak_plus4";
+    }
+
+    if (typ === "obrona_x2") {
+        return "obrona_plus4";
+    }
+
+    return null;
+}
+            
 function dodajZeton(kontener, plik, typ, wartosc) {
     const przycisk = document.createElement("button");
     przycisk.className = "zeton-wyboru";
