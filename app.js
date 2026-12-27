@@ -3832,6 +3832,9 @@ let etapPulapkiTury = null;
 
 let wynikPojedynkuDoPotwierdzenia = null;
 
+// PAMIĘĆ PRZEBIEGU WALKI ZE SMOKIEM
+
+let stanFinaluDoWznowienia = null;
 // INDYWIDUALNY EKWIPUNEK RYCERZY
 
 let ekwipunkiRycerzy = {
