@@ -1523,6 +1523,96 @@ document.getElementById("pulapka-kostka")
 
     });
 
+// ROZLICZENIE WYNIKU KOSTKI W PUŁAPCE
+
+function rozliczKostkePulapki(sukces) {
+
+    if (
+        pulapkaRozliczona ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji ||
+        etapPulapkiTury !== "kostka" ||
+        !document.getElementById("ekran-pulapki")
+            .classList.contains("aktywny")
+    ) {
+        return;
+    }
+
+    const kolor = pobierzAktualnegoRycerza();
+
+    if (!kolor) {
+        return;
+    }
+
+    const poprzedniaKara = utraconeTuryRycerzy[kolor];
+
+    // ZAPIS KARY PO NIEUDANYCH RZUTACH
+
+    if (!sukces) {
+
+        utraconeTuryRycerzy[kolor] = 1;
+
+    }
+
+    etapPulapkiTury = "rozliczona";
+
+    // BEZPIECZNY ZAPIS WYNIKU PUŁAPKI
+
+    try {
+
+        zapiszStanGraczy();
+
+    } catch (error) {
+
+        utraconeTuryRycerzy[kolor] = poprzedniaKara;
+
+        etapPulapkiTury = "kostka";
+
+        alert("Nie udało się zapisać wyniku. Spróbuj ponownie.");
+
+        return;
+    }
+
+    pulapkaRozliczona = true;
+
+    document.getElementById("wynik-kostki-pulapki")
+        .style.display = "none";
+
+    powrotZPulapki();
+
+    // KOMUNIKAT O WYNIKU
+
+    if (sukces) {
+
+        wynik.textContent =
+            "✅ Rycerz wydostał się z pułapki! Zakończ turę.";
+
+    } else {
+
+        wynik.textContent =
+            "⊗ Rycerz traci następną kolejkę. Zakończ turę.";
+
+    }
+}
+
+// UDANE WYJŚCIE Z PUŁAPKI
+
+document.getElementById("pulapka-kostka-sukces")
+    .addEventListener("click", () => {
+
+        rozliczKostkePulapki(true);
+
+    });
+
+// NIEUDANE WYJŚCIE Z PUŁAPKI
+
+document.getElementById("pulapka-kostka-porazka")
+    .addEventListener("click", () => {
+
+        rozliczKostkePulapki(false);
+
+    });
+
 // OBSŁUGA NARRACJI PUŁAPEK
 
 let glosPulapki = null;
