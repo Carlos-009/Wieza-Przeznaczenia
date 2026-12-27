@@ -1059,7 +1059,63 @@
     cursor: not-allowed;
     box-shadow: none;
 }
-        
+    /* PANEL KOREKTY EKWIPUNKU RYCERZY */
+
+#panel-korekty-banku {
+    margin: 20px 0;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid #b89a56;
+    border-radius: 14px;
+}
+
+#wybor-rycerza-banku {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+}
+
+.rycerz-banku {
+    padding: 12px 6px;
+    border: 2px solid var(--kolor-rycerza);
+    border-radius: 10px;
+    background: #302438;
+    color: var(--kolor-rycerza);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    opacity: 0.65;
+}
+
+.rycerz-banku.wybrany {
+    opacity: 1;
+    background: #49364f;
+    box-shadow: 0 0 10px var(--kolor-rycerza);
+}
+
+#informacja-rycerza-banku {
+    color: #fff0bd;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.instrukcja-korekty-banku {
+    color: #c9bbd1;
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0;
+}
+
+.bank-posiadane {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #c9bbd1;
+    margin-top: 4px;
+}    
     </style>
 </head>
 
