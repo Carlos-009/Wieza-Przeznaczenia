@@ -6307,6 +6307,26 @@ function rozstrzygnijPojedynek() {
         wyborDrugiegoRycerza
     );
     
+    // PRZYGOTOWANIE WYNIKU POJEDYNKU DO ZAPISU
+
+const zapisWynikuPojedynku = {
+
+    runda: numerRundyGry,
+
+    atakujacy: kolorAtakujacegoPojedynek,
+    broniacy: kolorBroniacegoPojedynek,
+
+    silaAtakujacego: silaPierwszegoRycerza,
+    silaBroniacego: silaDrugiegoRycerza,
+
+    zetonyAtakujacego: [...wyborPierwszegoRycerza],
+    zetonyBroniacego: [...wyborDrugiegoRycerza],
+
+    wynikAtakujacego: wynikPierwszego,
+    wynikBroniacego: wynikDrugiego
+
+};
+    
 // WSPÓLNE ROZLICZENIE EKWIPUNKÓW OBU RYCERZY
 
 const uczestnicyPojedynku = [
