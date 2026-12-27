@@ -6116,29 +6116,61 @@ document.getElementById("wybierz-walke-rycerzy")
 // ROZPOCZĘCIE WYBORU ŻETONÓW
 
 function rozpocznijWyborZetonow() {
+
+    if (
+        !kolorAtakujacegoPojedynek ||
+        !kolorBroniacegoPojedynek ||
+        kolorAtakujacegoPojedynek !== pobierzAktualnegoRycerza() ||
+        kolorAtakujacegoPojedynek === kolorBroniacegoPojedynek ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji
+    ) {
+        return;
+    }
+
     wyborPierwszegoRycerza = [];
     wyborDrugiegoRycerza = [];
+
     aktualnyWyborRycerza = 1;
     pojedynekRozliczony = false;
+
+    const rycerz =
+        dostepniRycerze[kolorAtakujacegoPojedynek];
+
     pokazZetonyPojedynku();
 
-    // PRZYWRÓCENIE PRZYCISKU POWROTU
+    // PRZYWRÓCENIE PRZYCISKÓW
 
-document.getElementById("powrot-z-zetonow-pojedynku")
-    .disabled = false;
-    document.getElementById("zatwierdz-wybor-pojedynku").style.display = "block";
-    document.getElementById("rezygnuje-z-zetonow-pojedynku").style.display = "block";
+    document.getElementById("powrot-z-zetonow-pojedynku")
+        .disabled = false;
+
+    document.getElementById("zatwierdz-wybor-pojedynku")
+        .style.display = "block";
+
+    document.getElementById("rezygnuje-z-zetonow-pojedynku")
+        .style.display = "block";
+
+    // INFORMACJA O ATAKUJĄCYM RYCERZU
 
     document.getElementById("wynik-zetonow-pojedynku").innerHTML =
-    "<h2>WYBÓR ŻETONÓW — RYCERZ ATAKUJĄCY</h2>" +
-    "<p>Siła atakującego: <strong>" +
-    silaPierwszegoRycerza + "</strong></p>" +
-    "<p>Siła broniącego się: <strong>" +
-    silaDrugiegoRycerza + "</strong></p>" +
-    "<hr>" +
-    "<p>Wybierz swoje żetony.</p>";
 
-        pokazEkran("ekran-zetonow-pojedynku");
+        "<h2 style='color:" + rycerz.kolor + "'>" +
+        "⚔️ " + rycerz.nazwa.toUpperCase() +
+        " RYCERZ</h2>" +
+
+        "<h3>WYBÓR ŻETONÓW — ATAK</h3>" +
+
+        "<p>Twoja siła: <strong>" +
+        silaPierwszegoRycerza + "</strong></p>" +
+
+        "<p>Siła broniącego się: <strong>" +
+        silaDrugiegoRycerza + "</strong></p>" +
+
+        "<hr>" +
+
+        "<p>Wybierz swoje żetony.</p>";
+
+    pokazEkran("ekran-zetonow-pojedynku");
 
     odtworzGlosPojedynku("zetony_atak", [
         "zatwierdz-wybor-pojedynku",
