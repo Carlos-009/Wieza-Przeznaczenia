@@ -6473,7 +6473,8 @@ function pokazWynikRozliczonegoPojedynku() {
 
     document.getElementById("powrot-pojedynku")
         .disabled = false;
-
+document.getElementById("powrot-pojedynku")
+    .textContent = "✅ POTWIERDŹ WYNIK I WRÓĆ DO GRY";
     let rezultat = "";
 
     if (wynikPierwszego > wynikDrugiego) {
