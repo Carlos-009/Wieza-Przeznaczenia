@@ -8000,6 +8000,15 @@ function wznowTrwajacaRozgrywke() {
         ? "🟢 NFC aktywne — przyłóż tag."
         : "📡 Aktywuj NFC, aby kontynuować grę.";
 
+    // ODZYSKANIE ROZLICZONEGO POJEDYNKU
+
+if (wynikPojedynkuDoPotwierdzenia !== null) {
+
+    pokazWynikRozliczonegoPojedynku();
+
+    return;
+}
+    
     // ODZYSKANIE WYBORU WYJŚCIA Z PUŁAPKI
 
     if (etapPulapkiTury === "wybor") {
