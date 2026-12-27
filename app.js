@@ -7314,20 +7314,26 @@ button.classList.add("wybrany-rycerz");
 document.getElementById("rozpocznij-walke-smokiem")
     .addEventListener("click", () => {
 
-        // KONTROLA UCZESTNIKA ROZGRYWKI
+        // KONTROLA UCZESTNIKA I STANU ROZGRYWKI
 
 if (
+    !systemTurAktywny ||
     graZakonczona ||
+    bladOdzyskiwaniaTransakcji ||
     !wybranyKolorRycerza ||
-    !wybraniRycerze.includes(wybranyKolorRycerza)
+    !kolejnoscGraczy.includes(wybranyKolorRycerza) ||
+    wybranyKolorRycerza !== pobierzAktualnegoRycerza() ||
+    oczekujacyPrzedmiotGry ||
+    losowanieTrwa ||
+    etapPulapkiTury !== null ||
+    wynikPojedynkuDoPotwierdzenia !== null ||
+    !document.getElementById("ekran-finalu")
+        .classList.contains("aktywny") ||
+    document.getElementById("rozpocznij-walke-smokiem")
+        .style.display === "none"
 ) {
     return;
 }
-        // GŁOS ROZPOCZYNAJĄCY FINAŁ
-const glosStartFinalu = new Audio(
-    adresDzwieku("final_start.mp3")
-);
-
 // BLOKADA LOSOWANIA NA CZAS NARRACJI
 const przyciskLosowaniaSmoka =
     document.getElementById("losuj-sile-smoka");
