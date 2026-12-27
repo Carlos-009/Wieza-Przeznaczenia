@@ -5747,12 +5747,30 @@ function pobierzIdZetonu(typ, wartosc) {
     return null;
 }
             
-function dodajZeton(kontener, plik, typ, wartosc) {
+function dodajZeton(kontener, plik, typ, wartosc, kolor = null) {
     const przycisk = document.createElement("button");
     przycisk.className = "zeton-wyboru";
     przycisk.dataset.typ = typ;
     przycisk.dataset.wartosc = wartosc;
 
+    // KONTROLA WYPOSAŻENIA RYCERZA
+
+if (kolor !== null) {
+
+    const id = pobierzIdZetonu(typ, wartosc);
+
+    const posiadane =
+        ekwipunkiRycerzy[kolor]?.[id] || 0;
+
+    przycisk.disabled = posiadane <= 0;
+
+    if (posiadane <= 0) {
+
+        przycisk.style.opacity = "0.25";
+        przycisk.style.cursor = "not-allowed";
+
+    }
+}
     if (typ === "atak" || typ === "obrona") {
         przycisk.textContent = wartosc;
     } else {
