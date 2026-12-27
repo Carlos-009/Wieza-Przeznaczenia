@@ -3606,7 +3606,6 @@ function pobierzNastepnegoRycerza() {
 // WYŚWIETLANIE AKTUALNEJ TURY
 
 function aktualizujPanelTury() {
-function aktualizujPanelTury() {
 
     const panel = document.getElementById("panel-aktualnej-tury");
     const numer = document.getElementById("numer-rundy-gry");
