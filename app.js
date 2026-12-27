@@ -3866,7 +3866,13 @@ if (oczekujacyPrzedmiotGry || losowanieTrwa) {
     }
 
     aktualizujPanelTury();
+                
+// PRZYWRÓCENIE STATUSU NFC DLA NOWEJ TURY
 
+wynik.textContent = nfcAktywne
+    ? "🟢 NFC aktywne — przyłóż tag."
+    : "📡 Aktywuj NFC, aby kontynuować grę.";
+                
     // INFORMACJA O POMINIĘTYCH RYCERZACH
 
     if (pominieciRycerze.length > 0) {
