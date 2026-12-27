@@ -4247,7 +4247,8 @@ function utworzStanGraczy(zmiany = {}) {
 utraconeTuryRycerzy: utraconeTuryRycerzy,
 
 etapPulapkiTury: etapPulapkiTury,
-
+wynikPojedynkuDoPotwierdzenia:
+    wynikPojedynkuDoPotwierdzenia,
 ...zmiany
 
     };
