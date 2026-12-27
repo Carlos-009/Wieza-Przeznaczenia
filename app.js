@@ -5907,32 +5907,147 @@ video.play().catch(error => {
 // WYBÓR RODZAJU WALKI
 
 document.getElementById("wybierz-walke-rycerzy")
+// UCZESTNICY POJEDYNKU
+
+let kolorAtakujacegoPojedynek = null;
+let kolorBroniacegoPojedynek = null;
+
+// ROZPOCZĘCIE POJEDYNKU Z WYBRANYM RYCERZEM
+
+function rozpocznijPojedynekZRycerzem(kolor) {
+
+    if (
+        !kolorAtakujacegoPojedynek ||
+        kolorBroniacegoPojedynek !== null ||
+        kolor === kolorAtakujacegoPojedynek ||
+        !kolejnoscGraczy.includes(kolor) ||
+        graZakonczona ||
+        bladOdzyskiwaniaTransakcji
+    ) {
+        return;
+    }
+
+    kolorBroniacegoPojedynek = kolor;
+
+    silaPierwszegoRycerza = 0;
+    silaDrugiegoRycerza = 0;
+
+    const atakujacy =
+        dostepniRycerze[kolorAtakujacegoPojedynek];
+
+    const broniacy =
+        dostepniRycerze[kolorBroniacegoPojedynek];
+
+    document.getElementById("kolej-przeciwnika")
+        .style.display = "block";
+
+    document.getElementById("kolej-przeciwnika")
+        .textContent = "⚔️ LOSUJ SIŁĘ ATAKU";
+
+    document.getElementById("wynik-pojedynku").innerHTML =
+        "<h2>⚔️ POJEDYNEK RYCERZY</h2>" +
+
+        "<h3 style='color:" + atakujacy.kolor + "'>" +
+        atakujacy.nazwa.toUpperCase() +
+        " RYCERZ ATAKUJE</h3>" +
+
+        "<h3>VS</h3>" +
+
+        "<h3 style='color:" + broniacy.kolor + "'>" +
+        broniacy.nazwa.toUpperCase() +
+        " RYCERZ BRONI SIĘ</h3>" +
+
+        "<p>Rycerzu atakujący, wylosuj swoją siłę ataku.</p>";
+
+    odtworzGlosPojedynku("start", [
+        "kolej-przeciwnika",
+        "powrot-pojedynku"
+    ]).then(() => {
+
+        odtworzGlosPojedynku("atak", [
+            "kolej-przeciwnika",
+            "powrot-pojedynku"
+        ]);
+
+    });
+}
+
+// WYBÓR UCZESTNIKÓW POJEDYNKU
+
+document.getElementById("wybierz-walke-rycerzy")
     .addEventListener("click", () => {
+
+        if (
+            graZakonczona ||
+            bladOdzyskiwaniaTransakcji ||
+            etapPulapkiTury !== null ||
+            oczekujacyPrzedmiotGry ||
+            losowanieTrwa ||
+            !pobierzAktualnegoRycerza()
+        ) {
+            return;
+        }
+
+        kolorAtakujacegoPojedynek =
+            pobierzAktualnegoRycerza();
+
+        kolorBroniacegoPojedynek = null;
+
+        const przeciwnicy = kolejnoscGraczy.filter(
+            kolor => kolor !== kolorAtakujacegoPojedynek
+        );
 
         pokazEkran("ekran-pojedynku");
 
-        silaPierwszegoRycerza = 0;
-        silaDrugiegoRycerza = 0;
+        document.getElementById("kolej-przeciwnika")
+            .style.display = "none";
 
-        document.getElementById("kolej-przeciwnika").style.display = "block";
-        document.getElementById("kolej-przeciwnika").textContent =
-            "⚔️ LOSUJ SIŁĘ ATAKU";
+        document.getElementById("oblicz-pojedynek")
+            .style.display = "none";
 
-        document.getElementById("wynik-pojedynku").innerHTML =
-            "<h2>JESTEŚ RYCERZEM ATAKUJĄCYM!</h2>" +
-            "<p>To Ty wkroczyłeś na pole zajęte przez innego rycerza.</p>" +
-            "<p>Przygotuj się do walki i wylosuj swoją siłę ataku.</p>";
+        // AUTOMATYCZNY WYBÓR PRZY DWÓCH GRACZACH
 
-        odtworzGlosPojedynku("start", [
-            "kolej-przeciwnika",
-            "powrot-pojedynku"
-        ]).then(() => {
-            odtworzGlosPojedynku("atak", [
-                "kolej-przeciwnika",
-                "powrot-pojedynku"
-            ]);
+        if (przeciwnicy.length === 1) {
+
+            rozpocznijPojedynekZRycerzem(przeciwnicy[0]);
+
+            return;
+        }
+
+        // WYBÓR PRZECIWNIKA PRZY 3–4 GRACZACH
+
+        const kontener =
+            document.getElementById("wynik-pojedynku");
+
+        kontener.innerHTML =
+            "<h2>⚔️ WYBIERZ PRZECIWNIKA</h2>" +
+
+            "<p>Który rycerz broni zajętego pola?</p>";
+
+        przeciwnicy.forEach(kolor => {
+
+            const rycerz = dostepniRycerze[kolor];
+
+            const przycisk =
+                document.createElement("button");
+
+            przycisk.className = "menu-przycisk";
+
+            przycisk.textContent =
+                "🛡️ " + rycerz.nazwa.toUpperCase();
+
+            przycisk.style.borderColor = rycerz.kolor;
+            przycisk.style.color = rycerz.kolor;
+
+            przycisk.addEventListener("click", () => {
+
+                rozpocznijPojedynekZRycerzem(kolor);
+
+            });
+
+            kontener.appendChild(przycisk);
+
         });
-
     });
 
 // ROZPOCZĘCIE WYBORU ŻETONÓW
