@@ -4262,7 +4262,9 @@ utraconeTuryRycerzy: utraconeTuryRycerzy,
 etapPulapkiTury: etapPulapkiTury,
 wynikPojedynkuDoPotwierdzenia:
     wynikPojedynkuDoPotwierdzenia,
-...zmiany
+stanFinaluDoWznowienia:
+    stanFinaluDoWznowienia,
+        ...zmiany
 
     };
 }
