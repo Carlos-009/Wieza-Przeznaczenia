@@ -815,6 +815,7 @@ function zmienEkwipunekRycerza(
         !systemTurAktywny ||
         graZakonczona ||
         bladOdzyskiwaniaTransakcji ||
+        stanFinaluDoWznowienia || wynikPojedynkuDoPotwierdzenia ||
         !kolejnoscGraczy.includes(kolor) ||
         !Object.hasOwn(bankPoczatkowy, id) ||
         ![1, -1].includes(zmiana)
@@ -1843,7 +1844,8 @@ document.getElementById("powrot-z-banku")
 
 function rozliczZetonyRycerzy(
     uczestnicy,
-    wynikPojedynku = null
+    wynikPojedynku = null,
+    stanFinalu = null
 ) {
 
     if (
@@ -1852,7 +1854,9 @@ function rozliczZetonyRycerzy(
         bladOdzyskiwaniaTransakcji ||
         oczekujacyPrzedmiotGry ||
         etapPulapkiTury !== null ||
-        wynikPojedynkuDoPotwierdzenia !== null
+        wynikPojedynkuDoPotwierdzenia !== null ||
+        (stanFinaluDoWznowienia !== null && (!stanFinalu || stanFinaluDoWznowienia.etap !== "zetony" || !poprawnyStanFinalu(stanFinalu))) ||
+        (stanFinalu !== null && stanFinaluDoWznowienia === null)
     ) {
         return false;
     }
@@ -1942,7 +1946,8 @@ function rozliczZetonyRycerzy(
     ekwipunkiRycerzy: noweEkwipunki,
 
     wynikPojedynkuDoPotwierdzenia:
-        wynikPojedynku
+        wynikPojedynku,
+    stanFinaluDoWznowienia: stanFinalu
 
 });
 
@@ -1969,75 +1974,9 @@ function rozliczZetonyRycerzy(
     ekwipunkiRycerzy = noweEkwipunki;
 
 wynikPojedynkuDoPotwierdzenia = wynikPojedynku;
+stanFinaluDoWznowienia = stanFinalu;
 
 return true;
-}
-
-// AUTOMATYCZNY ZWROT WYKORZYSTANYCH ŻETONÓW
-
-function zwrocWykorzystaneZetony(zetony) {
-
-    const poprzedniBank = { ...bankPrzedmiotow };
-    const nowyBank = { ...bankPrzedmiotow };
-
-    for (const zeton of zetony) {
-
-        let id = null;
-
-        if (zeton.typ === "atak") {
-
-            id = "miecz" + zeton.wartosc;
-
-        } else if (zeton.typ === "obrona") {
-
-            id = "tarcza" + zeton.wartosc;
-
-        } else if (zeton.typ === "atak_x2") {
-
-            id = "atak_plus4";
-
-        } else if (zeton.typ === "obrona_x2") {
-
-            id = "obrona_plus4";
-
-        }
-
-        if (
-            id !== null &&
-            Object.hasOwn(bankPoczatkowy, id) &&
-            nowyBank[id] < bankPoczatkowy[id]
-        ) {
-            nowyBank[id]++;
-        }
-
-    }
-
-    bankPrzedmiotow = nowyBank;
-
-    try {
-
-        zapiszBank();
-
-        return true;
-
-    } catch (error) {
-
-        bankPrzedmiotow = poprzedniBank;
-
-        console.log(
-            "Błąd zwrotu wykorzystanych żetonów:",
-            error
-        );
-
-        alert(
-            "Nie udało się zapisać zwrotu żetonów. " +
-            "Spróbuj ponownie zatwierdzić wynik walki."
-        );
-
-        return false;
-
-    }
-
 }
 
 // PRAWDOPODOBIEŃSTWO LOSOWANIA PRZEDMIOTÓW
@@ -2794,6 +2733,7 @@ function losujPrzedmiot(startowe = false) {
     losowanieTrwa ||
     bladOdzyskiwaniaTransakcji ||
     graZakonczona ||
+    stanFinaluDoWznowienia || wynikPojedynkuDoPotwierdzenia ||
     (startowe !== true && !pobierzAktualnegoRycerza())
 ) {
     return;
@@ -3246,6 +3186,12 @@ function odtworzFilm(adres, typ, wyciszony = false) {
         // POWRÓT DO MENU PO ZAKOŃCZENIU GRY LUB INTRO
 
         if (czyZakonczenie || typ === "intro") {
+            if (typ === "zakonczenie-smok" && stanFinaluDoWznowienia?.punktyRycerza === 2) {
+                try {
+                    localStorage.setItem("wieza_gra_zakonczona", "tak");
+                    zapiszEtapFinalu(null);
+                } catch (error) { console.error("Nie zapisano zakończenia filmu:", error); }
+            }
 
             pokazEkran("menu");
 
@@ -3937,7 +3883,8 @@ function aktualizujPanelTury() {
         graZakonczona ||
         bladOdzyskiwaniaTransakcji ||
         etapPulapkiTury === "wybor" ||
-        etapPulapkiTury === "kostka";
+        etapPulapkiTury === "kostka" ||
+        !!oczekujacyPrzedmiotGry || !!stanFinaluDoWznowienia || !!wynikPojedynkuDoPotwierdzenia;
 
     // BLOKADA PONOWNEGO WEJŚCIA DO PUŁAPKI
 
@@ -3990,6 +3937,8 @@ function zakonczTureRycerza() {
 
         return;
     }
+
+    if (stanFinaluDoWznowienia || wynikPojedynkuDoPotwierdzenia) return;
 
     if (kolejnoscGraczy.length < 2) {
         return;
@@ -4538,10 +4487,22 @@ if (zapisanyPojedynek != null) {
 
     wynikPojedynkuDoPotwierdzenia = zapisanyPojedynek;
 }
+        stanFinaluDoWznowienia = null;
+        if (zapis.stanFinaluDoWznowienia != null) {
+            if (!systemTurAktywny || oczekujacyPrzedmiotGry || etapPulapkiTury !== null ||
+                wynikPojedynkuDoPotwierdzenia || !poprawnyStanFinalu(zapis.stanFinaluDoWznowienia)) {
+                bladOdzyskiwaniaTransakcji = true;
+                console.error("Nieprawidłowy zapis finału.");
+                return;
+            }
+            stanFinaluDoWznowienia = zapis.stanFinaluDoWznowienia;
+            if (stanFinaluDoWznowienia.punktyRycerza === 2) graZakonczona = true;
+        }
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
        
+        bladOdzyskiwaniaTransakcji = true;
         console.log("Błąd odczytu stanu graczy:", error);
 
     }
@@ -5311,6 +5272,7 @@ function przejdzDoRozpoczeciaGry() {
 
     if (przygodaRozpoczeta) {
 
+        if (stanFinaluDoWznowienia || wynikPojedynkuDoPotwierdzenia || etapPulapkiTury === "wybor" || etapPulapkiTury === "kostka" || oczekujacyPrzedmiotGry) { wznowTrwajacaRozgrywke(); return; }
         trybLosowaniaStartowego = false;
 
         pokazEkran("ekran-gry");
@@ -5450,7 +5412,9 @@ try {
 
         ndef.addEventListener("reading", ({ message }) => {
 
-    // BLOKADA NFC PODCZAS OBSŁUGI PUŁAPKI
+    if (stanFinaluDoWznowienia || wynikPojedynkuDoPotwierdzenia) return;
+
+// BLOKADA NFC PODCZAS OBSŁUGI PUŁAPKI
 
     if (
         document.getElementById("ekran-pulapki")
@@ -5562,9 +5526,7 @@ for (const record of message.records) {
 } else if (tekst === "walka") {
 
     const dostepnyEliksir =
-        wybraniRycerze.some(kolor =>
-            czyRycerzMaEliksir(kolor)
-        );
+        czyRycerzMaEliksir(pobierzAktualnegoRycerza());
 
     const przyciskEliksiru =
         document.getElementById("mam-eliksir");
@@ -6134,7 +6096,6 @@ video.play().catch(error => {
 }
 // WYBÓR RODZAJU WALKI
 
-document.getElementById("wybierz-walke-rycerzy")
 // UCZESTNICY POJEDYNKU
 
 let kolorAtakujacegoPojedynek = null;
@@ -6844,6 +6805,7 @@ document.getElementById("powrot-z-walki")
 document.getElementById("mam-eliksir")
     .addEventListener("click", () => {
 
+        if (!moznaFinal() || stanFinaluDoWznowienia) return;
         // Reset wyboru rycerza
         wybranyKolorEliksiru = null;
 
@@ -6855,7 +6817,7 @@ document.querySelectorAll("[data-eliksir]")
         const kolor = przycisk.dataset.eliksir;
 
         const uczestnik =
-            wybraniRycerze.includes(kolor);
+            kolor === pobierzAktualnegoRycerza();
 
         const maEliksir =
             czyRycerzMaEliksir(kolor);
@@ -6910,7 +6872,7 @@ document.querySelectorAll("[data-eliksir]").forEach(button => {
 
         // KONTROLA POSIADANIA ELIKSIRU
 
-if (!czyRycerzMaEliksir(button.dataset.eliksir)) {
+if (button.dataset.eliksir !== pobierzAktualnegoRycerza() || !czyRycerzMaEliksir(button.dataset.eliksir)) {
     return;
 }
         wybranyKolorEliksiru = button.dataset.eliksir;
@@ -6944,6 +6906,8 @@ document.getElementById("uzyj-eliksiru")
         // KONTROLA UPRAWNIEŃ DO UŻYCIA ELIKSIRU
 
 if (
+    !moznaFinal() || stanFinaluDoWznowienia ||
+    wybranyKolorEliksiru !== pobierzAktualnegoRycerza() ||
     !wybranyKolorEliksiru ||
     !czyRycerzMaEliksir(wybranyKolorEliksiru) ||
     !document.getElementById("ekran-eliksiru")
@@ -7075,958 +7039,246 @@ document.getElementById("powrot-eliksiru")
 
     });
 
-// ROZPOCZĘCIE FINAŁU ZE SMOKIEM
+// FINAŁ ZE SMOKIEM — zapis każdego etapu i wspólna transakcja żetonów
 
-document.getElementById("wybierz-final-smok")
-    .addEventListener("click", () => {
-
-        const kolorAktualnego =
-            pobierzAktualnegoRycerza();
-
-        if (
-            !kolorAktualnego ||
-            graZakonczona ||
-            bladOdzyskiwaniaTransakcji ||
-            oczekujacyPrzedmiotGry ||
-            losowanieTrwa ||
-            etapPulapkiTury !== null ||
-            wynikPojedynkuDoPotwierdzenia !== null
-        ) {
-            return;
-        }
-
-        pokazEkran("ekran-finalu");
-        
-        // RESET STANU POPRZEDNIEGO FINAŁU
-
-punktyRycerzaFinal = 0;
-punktySmokaFinal = 0;
-numerRundyFinal = 1;
-
-silaSmoka = 0;
-silaRycerzaFinal = 0;
-ogienSmoka = 0;
-
-rundaFinaluRozliczona = false;
-
-// RESET TABLICY PUNKTÓW
-
-document.getElementById("punkty-rycerza")
-    .textContent = "0";
-
-document.getElementById("punkty-smoka")
-    .textContent = "0";
-
-document.getElementById("numer-rundy")
-    .textContent = "1";
-
-// PRZYWRÓCENIE WYBORU RYCERZA
-
-document.getElementById("wybor-koloru-rycerza")
-    .style.display = "block";
-
-// UKRYCIE PRZYCISKÓW POPRZEDNIEJ WALKI
-
-[
-    "rozpocznij-walke-smokiem",
-    "losuj-sile-smoka",
-    "losuj-sile-rycerza-final",
-    "losuj-ogien-smoka",
-    "przejdz-do-zetonow-finalu",
-    "nastepna-runda-finalu",
-    "zakoncz-przegrana-finalu",
-    "zakonczenie-gry-finalu"
-].forEach(id => {
-
-    const przycisk = document.getElementById(id);
-
-    przycisk.style.display = "none";
-    przycisk.disabled = false;
-    przycisk.style.opacity = "1";
-    przycisk.style.cursor = "pointer";
-
-});
-        // AUTOMATYCZNY WYBÓR AKTUALNEGO RYCERZA
-
-wybranyKolorRycerza = kolorAktualnego;
-
-const rycerz = dostepniRycerze[wybranyKolorRycerza];
-
-document.getElementById("wybor-koloru-rycerza")
-    .style.display = "none";
-
-document.querySelectorAll("[data-rycerz]")
-    .forEach(przycisk => {
-
-        przycisk.classList.remove("wybrany-rycerz");
-
-    });
-
-document.getElementById("wynik-finalu").innerHTML =
-
-    "<h2 style='color:" + rycerz.kolor + "'>" +
-    "🛡️ " + rycerz.nazwa.toUpperCase() +
-    " RYCERZ</h2>" +
-
-    "<p>Dotarłeś do finału swojej przygody!</p>" +
-    "<p>Przygotuj się do walki ze smokiem.</p>";
-
-document.getElementById("rozpocznij-walke-smokiem")
-    .style.display = "block";
-        
-   // ODBLOKOWANIE POWROTU PRZY NOWEJ WALCE
-
-const przyciskPowrot =
-    document.getElementById("powrot-finalu");
-
-przyciskPowrot.disabled = false;
-przyciskPowrot.style.opacity = "1";
-przyciskPowrot.style.cursor = "pointer";
-   
-        // PONOWNE POKAZANIE PRZYCISKU POWROTU
-przyciskPowrot.style.display = "block";
-    });
-
-// ROZPOCZĘCIE NASTĘPNEJ RUNDY FINAŁU
-
-document.getElementById("nastepna-runda-finalu")
-    .addEventListener("click", () => {
-// GŁOS ZAPOWIADAJĄCY KOLEJNĄ RUNDĘ
-const glosNastepnejRundy = new Audio(
-    adresDzwieku("final_nastepna_runda.mp3")
-);
-
-// BLOKADA LOSOWANIA NA CZAS ZAPOWIEDZI
-const przyciskSmoka =
-    document.getElementById("losuj-sile-smoka");
-
-przyciskSmoka.disabled = true;
-przyciskSmoka.style.opacity = "0.4";
-document.getElementById("powrot-finalu").disabled = true;
-document.getElementById("powrot-finalu").style.opacity = "0.4";
-        
-// ODBLOKOWANIE PO ZAKOŃCZENIU NARRACJI
-
-let narracjaRundyZakonczona = false;
-
-function odblokujSmoka() {
-
-    if (narracjaRundyZakonczona) {
-        return;
-    }
-
-    narracjaRundyZakonczona = true;
-
-    clearTimeout(limitGlosuRundy);
-
-    glosNastepnejRundy.pause();
-
-    przyciskSmoka.disabled = false;
-    przyciskSmoka.style.opacity = "1";
-    document.getElementById("powrot-finalu").disabled = false;
-    document.getElementById("powrot-finalu").style.opacity = "1";
-}
-
-// AWARYJNY LIMIT NARRACJI NASTĘPNEJ RUNDY
-
-const limitGlosuRundy = setTimeout(
-    odblokujSmoka,
-    30000
-);
-
-glosNastepnejRundy.onended = odblokujSmoka;
-
-glosNastepnejRundy.onerror = odblokujSmoka;
-
-glosNastepnejRundy.play().catch(error => {
-
-    console.log("Błąd głosu następnej rundy:", error);
-
-    odblokujSmoka();
-
-});
-        numerRundyFinal++;
-
-        silaSmoka = 0;
-        silaRycerzaFinal = 0;
-        ogienSmoka = 0;
-
-        document.getElementById("numer-rundy").textContent =
-            numerRundyFinal;
-
-        document.getElementById("nastepna-runda-finalu").style.display = "none";
-
-        document.getElementById("wynik-finalu").innerHTML =
-            "<h2>🐉 RUNDA " + numerRundyFinal + "</h2>" +
-            "<p>Smok ponownie przygotowuje się do walki!</p>" +
-            "<p>Rozpocznij losowanie jego siły.</p>";
-
-        document.getElementById("losuj-sile-smoka").style.display = "block";
-
-    });
-
-// POWRÓT DO GRY PO PRZEGRANEJ ZE SMOKIEM
-
-document.getElementById("zakoncz-przegrana-finalu")
-    .addEventListener("click", () => {
-
-        // Wyzerowanie wyników finału
-        punktyRycerzaFinal = 0;
-        punktySmokaFinal = 0;
-        numerRundyFinal = 1;
-
-        silaSmoka = 0;
-        silaRycerzaFinal = 0;
-        ogienSmoka = 0;
-
-        wybranyKolorRycerza = null;
-// USUNIĘCIE ZAZNACZENIA POPRZEDNIEGO RYCERZA
-
-document.querySelectorAll("[data-rycerz]").forEach(przycisk => {
-    przycisk.classList.remove("wybrany-rycerz");
-});
-        // Aktualizacja tablicy punktów
-        document.getElementById("punkty-rycerza").textContent = "0";
-        document.getElementById("punkty-smoka").textContent = "0";
-        document.getElementById("numer-rundy").textContent = "1";
-
-        // Przygotowanie ekranu do kolejnej walki
-        document.getElementById("wybor-koloru-rycerza").style.display = "block";
-
-        document.getElementById("rozpocznij-walke-smokiem").style.display = "none";
-        document.getElementById("losuj-sile-smoka").style.display = "none";
-        document.getElementById("losuj-sile-rycerza-final").style.display = "none";
-        document.getElementById("losuj-ogien-smoka").style.display = "none";
-        document.getElementById("przejdz-do-zetonow-finalu").style.display = "none";
-        document.getElementById("nastepna-runda-finalu").style.display = "none";
-        document.getElementById("zakoncz-przegrana-finalu").style.display = "none";
-
-        document.getElementById("wynik-finalu").textContent =
-            "Przygotuj się do walki!";
-
-        // Powrót do planszy
-        pokazEkran("ekran-gry");
-
-    });
-
-// WYBÓR KOLORU RYCERZA DO FINAŁU
-
-console.log("KOD FINAŁU ZAŁADOWANY");
-console.log("LICZBA PRZYCISKÓW RYCERZY:", document.querySelectorAll("[data-rycerz]").length);
 let wybranyKolorRycerza = null;
-
-// ZMIENNE WALKI ZE SMOKIEM
-
-let silaSmoka = 0;
-let silaRycerzaFinal = 0;
-let ogienSmoka = 0;
-
-let punktyRycerzaFinal = 0;
-let punktySmokaFinal = 0;
-let numerRundyFinal = 1;
-
-document.querySelectorAll("[data-rycerz]").forEach(button => {
-    button.addEventListener("click", () => {
-console.log("KLIKNIĘTO RYCERZA:", button.dataset.rycerz);
-        wybranyKolorRycerza = button.dataset.rycerz;
-// USUNIĘCIE ZAZNACZENIA Z POZOSTAŁYCH RYCERZY
-
-document.querySelectorAll("[data-rycerz]").forEach(przycisk => {
-    przycisk.classList.remove("wybrany-rycerz");
-});
-
-// ZAZNACZENIE WYBRANEGO RYCERZA
-
-button.classList.add("wybrany-rycerz");
-        document.getElementById("wynik-finalu").textContent =
-            "Wybrany rycerz: " + wybranyKolorRycerza.toUpperCase() +
-            ". Przygotuj się do walki ze smokiem!";
-   document.getElementById("rozpocznij-walke-smokiem").style.display = "block";
-    });
-});
-
-// ROZPOCZĘCIE WALKI ZE SMOKIEM
-
-document.getElementById("rozpocznij-walke-smokiem")
-    .addEventListener("click", () => {
-
-        // KONTROLA UCZESTNIKA I STANU ROZGRYWKI
-
-if (
-    !systemTurAktywny ||
-    graZakonczona ||
-    bladOdzyskiwaniaTransakcji ||
-    !wybranyKolorRycerza ||
-    !kolejnoscGraczy.includes(wybranyKolorRycerza) ||
-    wybranyKolorRycerza !== pobierzAktualnegoRycerza() ||
-    oczekujacyPrzedmiotGry ||
-    losowanieTrwa ||
-    etapPulapkiTury !== null ||
-    wynikPojedynkuDoPotwierdzenia !== null ||
-    !document.getElementById("ekran-finalu")
-        .classList.contains("aktywny") ||
-    document.getElementById("rozpocznij-walke-smokiem")
-        .style.display === "none"
-) {
-    return;
-}
-// BLOKADA LOSOWANIA NA CZAS NARRACJI
-const przyciskLosowaniaSmoka =
-    document.getElementById("losuj-sile-smoka");
-
-przyciskLosowaniaSmoka.disabled = true;
-przyciskLosowaniaSmoka.style.opacity = "0.4";
-document.getElementById("powrot-finalu").disabled = true;
-document.getElementById("powrot-finalu").style.opacity = "0.4";
-        
-// ODBLOKOWANIE PRZYCISKU
-
-let narracjaStartuFinaluZakonczona = false;
-
-function odblokujLosowanieSmoka() {
-
-    if (narracjaStartuFinaluZakonczona) {
-        return;
-    }
-
-    narracjaStartuFinaluZakonczona = true;
-
-    clearTimeout(limitGlosuStartuFinalu);
-
-    glosStartFinalu.pause();
-
-    przyciskLosowaniaSmoka.disabled = false;
-    przyciskLosowaniaSmoka.style.opacity = "1";
-document.getElementById("powrot-finalu").disabled = false;
-document.getElementById("powrot-finalu").style.opacity = "1";
-}
-
-// AWARYJNY LIMIT NARRACJI ROZPOCZĘCIA FINAŁU
-
-const limitGlosuStartuFinalu = setTimeout(
-    odblokujLosowanieSmoka,
-    30000
-);
-
-glosStartFinalu.onended = odblokujLosowanieSmoka;
-
-glosStartFinalu.onerror = odblokujLosowanieSmoka;
-
-glosStartFinalu.play().catch(error => {
-
-    console.log("Błąd głosu rozpoczęcia finału:", error);
-
-    odblokujLosowanieSmoka();
-
-});
-        punktyRycerzaFinal = 0;
-        punktySmokaFinal = 0;
-        numerRundyFinal = 1;
-
-        document.getElementById("punkty-rycerza").textContent = "0";
-        document.getElementById("punkty-smoka").textContent = "0";
-        document.getElementById("numer-rundy").textContent = "1";
-
-        document.getElementById("wybor-koloru-rycerza").style.display = "none";
-        document.getElementById("rozpocznij-walke-smokiem").style.display = "none";
-
-        document.getElementById("wynik-finalu").innerHTML =
-            "<h2>🐉 RUNDA 1</h2>" +
-            "<p>Smok przygotowuje się do walki!</p>" +
-            "<p>Za chwilę wylosujemy jego siłę.</p>";
-  document.getElementById("losuj-sile-smoka").style.display = "block";
-    });
-
-// LOSOWANIE SIŁY SMOKA
-
-document.getElementById("losuj-sile-smoka")
-    .addEventListener("click", () => {
-
-        silaSmoka = Math.floor(Math.random() * 5) + 1;
-
-        document.getElementById("losuj-sile-smoka").style.display = "none";
-
-        document.getElementById("wynik-finalu").innerHTML =
-            "<h2>🐉 SMOK LOSUJE SIŁĘ!</h2>" +
-            "<p>Trwa przygotowanie ataku smoka...</p>";
-
-        console.log("Wylosowana siła smoka:", silaSmoka);
-   const adresFilmuSmoka = filmySilyAtaku[silaSmoka - 1];
-
-video.pause();
-video.onended = null;
-video.onerror = null;
-
-video.src = adresFilmuSmoka;
-video.loop = false;
-video.controls = false;
-video.muted = false;
-video.classList.add("odtwarzanie");
-
-// BEZPIECZNE ZAKOŃCZENIE FILMU SMOKA
-
-let filmSmokaZakonczony = false;
-
-function zakonczFilmSmoka() {
-
-    if (filmSmokaZakonczony) {
-        return;
-    }
-
-    filmSmokaZakonczony = true;
-
-    clearTimeout(limitFilmuSmoka);
-
-    if (video.onended !== zakonczFilmSmoka) {
-        return;
-    }
-
-    video.onended = null;
-    video.onerror = null;
-
-    zatrzymajVideo();
-
-    document.getElementById("wynik-finalu").innerHTML =
-        "<h2>🐉 SIŁA SMOKA: " + silaSmoka + "</h2>" +
-        "<p>Teraz kolej na rycerza!</p>";
-
-    document.getElementById("losuj-sile-rycerza-final")
-        .style.display = "block";
-}
-
-// AWARYJNY LIMIT FILMU SMOKA
-
-const limitFilmuSmoka = setTimeout(() => {
-
-    console.log("Przekroczono czas filmu smoka.");
-
-    zakonczFilmSmoka();
-
-}, 30000);
-
-video.onended = zakonczFilmSmoka;
-
-video.onerror = zakonczFilmSmoka;
-
-video.play().catch(error => {
-
-    console.log("Błąd filmu smoka:", error);
-
-    zakonczFilmSmoka();
-
-});
-    });
-
-// LOSOWANIE SIŁY RYCERZA W FINALE
-
-document.getElementById("losuj-sile-rycerza-final")
-    .addEventListener("click", () => {
-
-        silaRycerzaFinal = Math.floor(Math.random() * 5) + 1;
-
-        document.getElementById("losuj-sile-rycerza-final")
-            .style.display = "none";
-
-        document.getElementById("wynik-finalu").innerHTML =
-            "<h2>⚔️ RYCERZ LOSUJE SIŁĘ!</h2>" +
-            "<p>Trwa losowanie siły rycerza...</p>";
-
-        console.log("Wylosowana siła rycerza:", silaRycerzaFinal);
-
-        const adresFilmuRycerza =
-            filmySilyAtaku[silaRycerzaFinal - 1];
-
-        video.pause();
-        video.onended = null;
-        video.onerror = null;
-
-        video.src = adresFilmuRycerza;
-        video.loop = false;
-        video.controls = false;
-        video.muted = false;
-        video.classList.add("odtwarzanie");
-
-        // BEZPIECZNE ZAKOŃCZENIE FILMU RYCERZA
-
-let filmRycerzaZakonczony = false;
-
-function zakonczFilmRycerza() {
-
-    if (filmRycerzaZakonczony) {
-        return;
-    }
-
-    filmRycerzaZakonczony = true;
-
-    clearTimeout(limitFilmuRycerza);
-
-    if (video.onended !== zakonczFilmRycerza) {
-        return;
-    }
-
-    zatrzymajVideo();
-
-    document.getElementById("wynik-finalu").innerHTML =
-        "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
-        "<p>🐉 Siła smoka: " + silaSmoka + "</p>" +
-        "<hr>" +
-        "<p>Teraz smok przygotowuje ognisty atak!</p>";
-
-    document.getElementById("losuj-ogien-smoka")
-        .style.display = "block";
-
-}
-
-// AWARYJNY LIMIT FILMU RYCERZA
-
-const limitFilmuRycerza = setTimeout(() => {
-
-    console.log("Przekroczono czas filmu rycerza.");
-
-    zakonczFilmRycerza();
-
-}, 30000);
-
-video.onended = zakonczFilmRycerza;
-
-video.onerror = zakonczFilmRycerza;
-
-video.play().catch(error => {
-
-    console.log("Błąd filmu rycerza w finale:", error);
-
-    zakonczFilmRycerza();
-
-});
-
-    });
-
-// LOSOWANIE OGNIA SMOKA W FINALE
-
-document.getElementById("losuj-ogien-smoka")
-    .addEventListener("click", () => {
-
-        ogienSmoka = Math.floor(Math.random() * 3);
-
-        document.getElementById("losuj-ogien-smoka")
-            .style.display = "none";
-
-        document.getElementById("wynik-finalu").innerHTML =
-            "<h2>🔥 SMOK ZIEJE OGNIEM!</h2>" +
-            "<p>Trwa losowanie siły ognia...</p>";
-
-        console.log("Wylosowana siła ognia:", ogienSmoka);
-
-        const adresFilmuOgnia =
-            filmyOgniaSmoka[ogienSmoka];
-
-        video.pause();
-        video.onended = null;
-        video.onerror = null;
-
-        video.src = adresFilmuOgnia;
-        video.loop = false;
-        video.controls = false;
-        video.muted = false;
-        video.classList.add("odtwarzanie");
-
-        // BEZPIECZNE ZAKOŃCZENIE FILMU OGNIA
-
-let filmOgniaZakonczony = false;
-
-function zakonczFilmOgnia() {
-
-    if (filmOgniaZakonczony) {
-        return;
-    }
-
-    filmOgniaZakonczony = true;
-
-    clearTimeout(limitFilmuOgnia);
-
-    if (video.onended !== zakonczFilmOgnia) {
-        return;
-    }
-
-    video.onended = null;
-    video.onerror = null;
-
-    zatrzymajVideo();
-
-            // NARRACJA OGNIA SMOKA
-
-            const glosOgnia = new Audio(
-                adresDzwieku("final_ogien" + ogienSmoka + ".mp3")
-            );
-
-            const przyciskZetonow =
-                document.getElementById("przejdz-do-zetonow-finalu");
-
-            przyciskZetonow.disabled = true;
-            przyciskZetonow.style.opacity = "0.4";
-            document.getElementById("powrot-finalu").disabled = true;
-            document.getElementById("powrot-finalu").style.opacity = "0.4";
-            let narracjaOgniaZakonczona = false;
-
-            function odblokujZetony() {
-
-                if (narracjaOgniaZakonczona) {
-                    return;
-                }
-
-                narracjaOgniaZakonczona = true;
-
-                clearTimeout(limitGlosuOgnia);
-
-                glosOgnia.pause();
-
-                przyciskZetonow.disabled = false;
-                przyciskZetonow.style.opacity = "1";
-                document.getElementById("powrot-finalu").disabled = false;
-                document.getElementById("powrot-finalu").style.opacity = "1";
-            }
-
-            // AWARYJNY LIMIT NARRACJI OGNIA SMOKA
-
-            const limitGlosuOgnia = setTimeout(
-                odblokujZetony,
-                30000
-            );
-
-            glosOgnia.onended = odblokujZetony;
-            glosOgnia.onerror = odblokujZetony;
-
-            glosOgnia.play().catch(error => {
-                console.log("Błąd głosu ognia smoka:", error);
-                odblokujZetony();
-            });
-
-            let opisOgnia = "";
-
-            if (ogienSmoka === 0) {
-                opisOgnia = "🛡️ Rycerz uniknął ognia!";
-            } else if (ogienSmoka === 1) {
-                opisOgnia = "🔥 Rycerz został lekko osmalony!";
-            } else {
-                opisOgnia = "🔥🔥 Rycerz otrzymał potężny podmuch ognia!";
-            }
-
-            document.getElementById("wynik-finalu").innerHTML =
-                "<h2>🐉 SIŁA SMOKA: " + silaSmoka + "</h2>" +
-                "<h2>⚔️ SIŁA RYCERZA: " + silaRycerzaFinal + "</h2>" +
-                "<h2>🔥 SIŁA OGNIA: " + ogienSmoka + "</h2>" +
-                "<p>" + opisOgnia + "</p>" +
-                "<hr>" +
-                "<p>Teraz czas na wybór żetonów rycerza!</p>";
-
-            przyciskZetonow.style.display = "block";
-
-        }
-
-// AWARYJNY LIMIT FILMU OGNIA SMOKA
-
-const limitFilmuOgnia = setTimeout(() => {
-
-    console.log("Przekroczono czas filmu ognia smoka.");
-
-    zakonczFilmOgnia();
-
-}, 30000);
-
-video.onended = zakonczFilmOgnia;
-
-video.onerror = zakonczFilmOgnia;
-
-video.play().catch(error => {
-
-    console.log("Błąd filmu ognia smoka:", error);
-
-    zakonczFilmOgnia();
-
-});
-
-    });
-
-// PRZEJŚCIE DO WYBORU ŻETONÓW W FINALE
-
-document.getElementById("przejdz-do-zetonow-finalu")
-    .addEventListener("click", () => {
-
-        document.getElementById("przejdz-do-zetonow-finalu").style.display = "none";
-
-        document.getElementById("wynik-rundy").innerHTML =
-            "<h2>⚔️ RUNDA " + numerRundyFinal + "</h2>" +
-            "<p>🐉 Siła smoka z ogniem: " + (silaSmoka + ogienSmoka) + "</p>" +
-            "<p>⚔️ Siła rycerza: " + silaRycerzaFinal + "</p>" +
-            "<p>Wybierz żetony, których chcesz użyć.</p>";
-     
-        // ODBLOKOWANIE ROZLICZENIA NOWEJ RUNDY
-
-        rundaFinaluRozliczona = false;
-        pokazZetonyFinalu();
-        
-        // PRZYWRÓCENIE PRZYCISKU POWROTU
-
-document.getElementById("powrot-z-zetonow-finalu")
-    .disabled = false;
-        pokazEkran("ekran-zetonow-finalu");
-    });
-    
-// ZABEZPIECZENIE PRZED PODWÓJNYM ROZLICZENIEM RUNDY FINAŁU
-
+let silaSmoka = 0, silaRycerzaFinal = 0, ogienSmoka = 0;
+let punktyRycerzaFinal = 0, punktySmokaFinal = 0, numerRundyFinal = 1;
 let rundaFinaluRozliczona = false;
-    
-// ZATWIERDZANIE ŻETONÓW W WALCE ZE SMOKIEM
+let finalZajety = false;
 
-document.getElementById("zatwierdz-zetony")
-    .addEventListener("click", () => {
-        if (rundaFinaluRozliczona) {
-            return;
-        }
-
-        const wybraneZetony = Array.from(
-            document.querySelectorAll(
-                "#ekran-zetonow-finalu .zeton-wyboru.wybrany"
-            )
-        ).map(zeton => ({
-            typ: zeton.dataset.typ,
-            wartosc: Number(zeton.dataset.wartosc)
-        }));
-
-        console.log("Żetony wybrane do walki ze smokiem:", wybraneZetony);
-
-        // BLOKADA ZMIAN PODCZAS ROZLICZANIA FINAŁU
-
-document.querySelectorAll(
-    "#ekran-zetonow-finalu .zeton-wyboru"
-).forEach(zeton => {
-    zeton.disabled = true;
-});
-
-document.getElementById("powrot-z-zetonow-finalu")
-    .disabled = true;
-        
-        // OBLICZANIE SIŁY W FINALE
-
-let wynikRycerza = silaRycerzaFinal;
-
-wybraneZetony.forEach(zeton => {
-    wynikRycerza += zeton.wartosc;
-});
-
-const wynikSmoka = silaSmoka + ogienSmoka;
-
-        // BEZPIECZNY ZWROT ŻETONÓW PO RUNDZIE FINAŁU
-
-if (!zwrocWykorzystaneZetony(wybraneZetony)) {
-
-    document.getElementById("wynik-rundy")
-        .textContent =
-            "Błąd zapisu banku. Ponownie zatwierdź żetony.";
-
-    return;
+function poprawnyStanFinalu(s) {
+    if (!s || s.kolor !== kolejnoscGraczy[indeksAktualnegoRycerza] ||
+        s.rundaGry !== numerRundyGry ||
+        !["smok", "rycerz", "ogien", "zetony", "wynik"].includes(s.etap) ||
+        ![1,2,3].includes(s.numerRundy) ||
+        ![0,1,2].includes(s.punktyRycerza) || ![0,1,2].includes(s.punktySmoka) ||
+        !Array.isArray(s.zetony)) return false;
+    const wynik = s.etap === "wynik";
+    if (s.punktyRycerza + s.punktySmoka !== s.numerRundy - (wynik ? 0 : 1)) return false;
+    if (!wynik && (s.punktyRycerza === 2 || s.punktySmoka === 2)) return false;
+    const etap = ["smok", "rycerz", "ogien", "zetony", "wynik"].indexOf(s.etap);
+    if (!(etap >= 1 ? [1,2,3,4,5].includes(s.silaSmoka) : s.silaSmoka === 0) ||
+        !(etap >= 2 ? [1,2,3,4,5].includes(s.silaRycerza) : s.silaRycerza === 0) ||
+        !(etap >= 3 ? [0,1,2].includes(s.ogien) : s.ogien === 0)) return false;
+    if (!wynik) return s.zetony.length === 0 && s.wynikRycerza === null && s.wynikSmoka === null;
+    return poprawneZetonyFinalu(s.zetony) &&
+        s.wynikRycerza === obliczSileRycerza(s.silaRycerza, s.zetony) &&
+        s.wynikSmoka === s.silaSmoka + s.ogien &&
+        (s.wynikRycerza > s.wynikSmoka ? s.punktyRycerza > 0 && s.punktySmoka < 2 : s.punktySmoka > 0 && s.punktyRycerza < 2);
 }
 
-// POTWIERDZENIE PRAWIDŁOWEGO ROZLICZENIA RUNDY
-
-rundaFinaluRozliczona = true;
-console.log("Łączna siła rycerza:", wynikRycerza);
-console.log("Łączna siła smoka:", wynikSmoka);
-    
-        // USTALENIE ZWYCIĘZCY RUNDY
-
-if (wynikRycerza > wynikSmoka) {
-    punktyRycerzaFinal++;
-    console.log("Rundę wygrał RYCERZ!");
-} else {
-    punktySmokaFinal++;
-    console.log("Rundę wygrał SMOK!");
-}
-        // AKTUALIZACJA PUNKTACJI FINAŁU
-
-document.getElementById("punkty-rycerza").textContent =
-    punktyRycerzaFinal;
-
-document.getElementById("punkty-smoka").textContent =
-    punktySmokaFinal;
-   
-        // WYŚWIETLENIE WYNIKU RUNDY
-
-const zwyciezcaRundy =
-    wynikRycerza > wynikSmoka ? "⚔️ RYCERZ" : "🐉 SMOK";
-
-document.getElementById("wynik-finalu").innerHTML =
-    "<h2>⚔️ WYNIK RUNDY " + numerRundyFinal + "</h2>" +
-    "<p>🐉 Siła smoka z ogniem: " + wynikSmoka + "</p>" +
-    "<p>⚔️ Siła rycerza z żetonami: " + wynikRycerza + "</p>" +
-    "<hr>" +
-    "<h2>🏆 RUNDĘ WYGRYWA: " + zwyciezcaRundy + "</h2>" +
-    "<p>⚔️ Rycerz: " + punktyRycerzaFinal +
-    " | 🐉 Smok: " + punktySmokaFinal + "</p>";
-
-pokazEkran("ekran-finalu");
-        // SPRAWDZENIE ZWYCIĘZCY CAŁEJ WALKI
-
-if (punktyRycerzaFinal === 2) {
-
-    document.getElementById("wynik-finalu").innerHTML +=
-        "<h2>🏆 RYCERZ POKONAŁ SMOKA!</h2>" +
-        "<p>Rycerz zwyciężył w finałowej walce!</p>";
-
-    // ZAPAMIĘTANIE ZAKOŃCZENIA ROZGRYWKI
-
-graZakonczona = true;
-
-try {
-
-    localStorage.setItem(
-        "wieza_gra_zakonczona",
-        "tak"
-    );
-
-} catch (error) {
-
-    console.log(
-        "Błąd zapisu zwycięstwa nad smokiem:",
-        error
-    );
-
-    alert(
-        "Rycerz zwyciężył! " +
-        "Nie udało się jednak zapisać zakończenia gry. " +
-        "Przed następną rozgrywką zresetuj grę w ustawieniach."
-    );
-}
-    // POKAZANIE PRZYCISKU ZAKOŃCZENIA GRY
-
-document.getElementById("zakonczenie-gry-finalu").style.display = "block";
-// BLOKADA POWROTU DO GRY PO ZWYCIĘSTWIE
-
-const przyciskPowrotFinalu =
-    document.getElementById("powrot-finalu");
-
-przyciskPowrotFinalu.disabled = true;
-przyciskPowrotFinalu.style.opacity = "0.35";
-przyciskPowrotFinalu.style.cursor = "not-allowed";
-
-} else if (punktySmokaFinal === 2) {
-
-    document.getElementById("wynik-finalu").innerHTML +=
-        "<h2>🐉 SMOK ZWYCIĘŻYŁ!</h2>" +
-        "<p>Rycerz spada na pole pod wieżą!</p>";
-
-    document.getElementById("zakoncz-przegrana-finalu").style.display = "block";
-
-    // UKRYCIE ZWYKŁEGO POWROTU PO PRZEGRANEJ
-document.getElementById("powrot-finalu").style.display = "none";
-
-} else {
-
-    document.getElementById("nastepna-runda-finalu").style.display = "block";
-
-}
-   // GŁOSOWY WYNIK FINAŁU
-
-let nazwaGlosuFinalu;
-
-if (punktyRycerzaFinal === 2) {
-    nazwaGlosuFinalu = "final_wygrana_rycerz.mp3";
-
-} else if (punktySmokaFinal === 2) {
-    nazwaGlosuFinalu = "final_przegrana_rycerz.mp3";
-
-} else if (wynikRycerza > wynikSmoka) {
-    nazwaGlosuFinalu = "final_runda_rycerz.mp3";
-
-} else {
-    nazwaGlosuFinalu = "final_runda_smok.mp3";
+function poprawneZetonyFinalu(zetony) {
+    if (!Array.isArray(zetony) || zetony.length > 2) return false;
+    if (!zetony.every(z => z && (
+        (["atak","obrona"].includes(z.typ) && [1,2,3,4,5].includes(z.wartosc)) ||
+        (["atak_x2","obrona_x2"].includes(z.typ) && z.wartosc === 4)
+    ))) return false;
+    const zwykle = zetony.filter(z => ["atak","obrona"].includes(z.typ));
+    const specjalne = zetony.filter(z => ["atak_x2","obrona_x2"].includes(z.typ));
+    return zwykle.length <= 1 && specjalne.length <= 1 &&
+        (!zwykle.length || !specjalne.length || specjalne[0].typ === zwykle[0].typ + "_x2");
 }
 
-const glosWynikuFinalu = new Audio(
-    adresDzwieku(nazwaGlosuFinalu)
-);
-
-// BLOKADA PRZYCISKÓW PODCZAS NARRACJI WYNIKU
-
-const przyciskiWyniku = [
-    "zakoncz-przegrana-finalu",
-    "nastepna-runda-finalu",
-    "zakonczenie-gry-finalu",
-    "powrot-finalu"
-].map(id => document.getElementById(id))
- .filter(el =>
-     el &&
-     !el.disabled &&
-     el.style.display !== "none"
- );
-
-przyciskiWyniku.forEach(el => {
-    el.disabled = true;
-    el.style.opacity = "0.4";
-});
-
-let narracjaWynikuZakonczona = false;
-
-function odblokujWynikFinalu() {
-
-    if (narracjaWynikuZakonczona) {
-        return;
+function zapiszEtapFinalu(s) {
+    try {
+        localStorage.setItem("wieza_stan_graczy", JSON.stringify(utworzStanGraczy({stanFinaluDoWznowienia:s})));
+        stanFinaluDoWznowienia = s;
+        return true;
+    } catch (error) {
+        console.error("Błąd zapisu finału:", error);
+        alert("Nie zapisano etapu finału. Spróbuj ponownie.");
+        return false;
     }
-
-    narracjaWynikuZakonczona = true;
-
-    clearTimeout(limitGlosuFinalu);
-
-    glosWynikuFinalu.pause();
-
-    przyciskiWyniku.forEach(el => {
-        el.disabled = false;
-        el.style.opacity = "1";
-    });
 }
 
-// AWARYJNY LIMIT NARRACJI FINAŁU
+function nowaRundaFinalu(kolor, numerRundy = 1, punktyRycerza = 0, punktySmoka = 0) {
+    return {kolor, rundaGry:numerRundyGry, numerRundy, punktyRycerza, punktySmoka,
+        silaSmoka:0, silaRycerza:0, ogien:0, etap:"smok", zetony:[], wynikRycerza:null, wynikSmoka:null};
+}
 
-const limitGlosuFinalu = setTimeout(
-    odblokujWynikFinalu,
-    30000
-);
+const przyciskiEtapowFinalu = [
+    "rozpocznij-walke-smokiem","losuj-sile-smoka","losuj-sile-rycerza-final",
+    "losuj-ogien-smoka","przejdz-do-zetonow-finalu","nastepna-runda-finalu",
+    "zakoncz-przegrana-finalu","zakonczenie-gry-finalu","powrot-finalu"
+];
 
-glosWynikuFinalu.onended = odblokujWynikFinalu;
+function pokazPrzyciskFinalu(id) {
+    const p = document.getElementById(id);
+    p.style.display = "block";
+    p.disabled = false;
+    p.style.opacity = "1";
+    p.style.cursor = "pointer";
+}
 
-glosWynikuFinalu.onerror = odblokujWynikFinalu;
+function pokazStanFinalu() {
+    const s = stanFinaluDoWznowienia;
+    if (!s) return;
+    wybranyKolorRycerza = s.kolor;
+    silaSmoka = s.silaSmoka; silaRycerzaFinal = s.silaRycerza; ogienSmoka = s.ogien;
+    punktyRycerzaFinal = s.punktyRycerza; punktySmokaFinal = s.punktySmoka;
+    numerRundyFinal = s.numerRundy;
+    rundaFinaluRozliczona = s.etap === "wynik";
+    przyciskiEtapowFinalu.forEach(id => document.getElementById(id).style.display = "none");
+    document.getElementById("wybor-koloru-rycerza").style.display = "none";
+    document.getElementById("punkty-rycerza").textContent = s.punktyRycerza;
+    document.getElementById("punkty-smoka").textContent = s.punktySmoka;
+    document.getElementById("numer-rundy").textContent = s.numerRundy;
+    const rycerz = dostepniRycerze[s.kolor];
+    let opis = "<h2 style='color:" + rycerz.kolor + "'>🛡️ " + rycerz.nazwa.toUpperCase() + " RYCERZ</h2>" +
+        "<h2>🐉 RUNDA " + s.numerRundy + "</h2>";
+    if (s.etap !== "smok") opis += "<p>Siła smoka: " + s.silaSmoka + "</p>";
+    if (["ogien","zetony","wynik"].includes(s.etap)) opis += "<p>Siła rycerza: " + s.silaRycerza + "</p>";
+    if (["zetony","wynik"].includes(s.etap)) opis += "<p>Ogień smoka: " + s.ogien + "</p>";
+    if (s.etap === "smok") pokazPrzyciskFinalu("losuj-sile-smoka");
+    if (s.etap === "rycerz") pokazPrzyciskFinalu("losuj-sile-rycerza-final");
+    if (s.etap === "ogien") pokazPrzyciskFinalu("losuj-ogien-smoka");
+    if (s.etap === "zetony") pokazPrzyciskFinalu("przejdz-do-zetonow-finalu");
+    if (s.etap === "wynik") {
+        opis += "<hr><p>Siła rycerza z żetonami: " + s.wynikRycerza + "</p><p>Siła smoka z ogniem: " + s.wynikSmoka + "</p>" +
+            "<h2>🏆 RUNDĘ WYGRYWA: " + (s.wynikRycerza > s.wynikSmoka ? "RYCERZ" : "SMOK") + "</h2>";
+        if (s.zetony.length) opis += "<p>Oddaj do banku wykorzystane żetony: " + s.zetony.map(z =>
+            ({atak:"Miecz " + z.wartosc, obrona:"Tarcza " + z.wartosc, atak_x2:"Atak +4", obrona_x2:"Obrona +4"})[z.typ]).join(", ") + ".</p>";
+        if (s.punktyRycerza === 2) {
+            opis += "<h2>🏆 RYCERZ POKONAŁ SMOKA!</h2><p>Księżniczka została uratowana!</p>";
+            pokazPrzyciskFinalu("zakonczenie-gry-finalu");
+        } else if (s.punktySmoka === 2) {
+            opis += "<h2>🐉 SMOK ZWYCIĘŻYŁ!</h2><p>Rycerz spada na pole pod wieżą!</p>";
+            pokazPrzyciskFinalu("zakoncz-przegrana-finalu");
+        } else pokazPrzyciskFinalu("nastepna-runda-finalu");
+    }
+    document.getElementById("wynik-finalu").innerHTML = opis;
+    pokazEkran("ekran-finalu");
+}
 
-glosWynikuFinalu.play().catch(error => {
+function glosFinalu(plik) {
+    const s = stanFinaluDoWznowienia;
+    const przyciski = przyciskiEtapowFinalu.map(id => document.getElementById(id)).filter(p => p.style.display !== "none");
+    finalZajety = true;
+    przyciski.forEach(p => {p.disabled = true; p.style.opacity = "0.4";});
+    const audio = new Audio(adresDzwieku(plik));
+    let skonczony = false;
+    const koniec = () => {
+        if (skonczony) return;
+        skonczony = true; clearTimeout(limit); audio.pause();
+        finalZajety = false;
+        if (stanFinaluDoWznowienia === s) przyciski.forEach(p => {p.disabled = false; p.style.opacity = "1";});
+    };
+    const limit = setTimeout(koniec, 30000);
+    audio.onended = koniec; audio.onerror = koniec;
+    audio.play().catch(koniec);
+}
 
-    console.log("Błąd głosu wyniku finału:", error);
+function filmFinalu(adres, plikGlosu = null) {
+    finalZajety = true;
+    przyciskiEtapowFinalu.forEach(id => document.getElementById(id).style.display = "none");
+    zatrzymajVideo();
+    let skonczony = false;
+    const koniec = () => {
+        if (skonczony) return;
+        skonczony = true; clearTimeout(limit); zatrzymajVideo(); finalZajety = false;
+        pokazStanFinalu();
+        if (plikGlosu) glosFinalu(plikGlosu);
+    };
+    const limit = setTimeout(koniec, 30000);
+    video.onended = koniec; video.onerror = koniec;
+    video.src = adres; video.loop = false; video.controls = false; video.muted = false;
+    video.classList.add("odtwarzanie");
+    video.play().catch(koniec);
+}
 
-    odblokujWynikFinalu();
+function moznaFinal() {
+    return systemTurAktywny && !graZakonczona && !bladOdzyskiwaniaTransakcji &&
+        !oczekujacyPrzedmiotGry && !losowanieTrwa && etapPulapkiTury === null &&
+        !wynikPojedynkuDoPotwierdzenia && !finalZajety && !!pobierzAktualnegoRycerza();
+}
 
+function etapFinaluAktywny(etap, ekran = "ekran-finalu") {
+    return moznaFinal() && stanFinaluDoWznowienia?.etap === etap &&
+        stanFinaluDoWznowienia.kolor === pobierzAktualnegoRycerza() &&
+        document.getElementById(ekran).classList.contains("aktywny");
+}
+
+document.getElementById("wybierz-final-smok").addEventListener("click", () => {
+    if (!moznaFinal()) return;
+    if (stanFinaluDoWznowienia) {pokazStanFinalu(); return;}
+    wybranyKolorRycerza = pobierzAktualnegoRycerza();
+    przyciskiEtapowFinalu.forEach(id => document.getElementById(id).style.display = "none");
+    document.getElementById("wybor-koloru-rycerza").style.display = "none";
+    document.getElementById("punkty-rycerza").textContent = "0";
+    document.getElementById("punkty-smoka").textContent = "0";
+    document.getElementById("numer-rundy").textContent = "1";
+    document.getElementById("wynik-finalu").textContent = dostepniRycerze[wybranyKolorRycerza].nazwa + " rycerz — przygotuj się do walki!";
+    pokazPrzyciskFinalu("rozpocznij-walke-smokiem"); pokazPrzyciskFinalu("powrot-finalu");
+    pokazEkran("ekran-finalu");
 });
-
-    });
-
-// POWRÓT Z WYBORU ŻETONÓW FINAŁU
-
-document.getElementById("powrot-z-zetonow-finalu")
-    .addEventListener("click", () => {
-
-        pokazEkran("ekran-gry");
-        wynik.textContent = "🟢 NFC aktywne — przyłóż kolejny tag.";
-    });
-
-// POWRÓT Z FINAŁU DO GRY
-
-document.getElementById("powrot-finalu")
-    .addEventListener("click", () => {
-
-        zatrzymajVideo();
-        video.onended = null;
-        video.onerror = null;
-
-        pokazEkran("ekran-gry");
-        wynik.textContent = "🟢 NFC aktywne — przyłóż kolejny tag.";
-    });
+document.getElementById("rozpocznij-walke-smokiem").addEventListener("click", () => {
+    if (!moznaFinal() || stanFinaluDoWznowienia || wybranyKolorRycerza !== pobierzAktualnegoRycerza() ||
+        !document.getElementById("ekran-finalu").classList.contains("aktywny")) return;
+    if (zapiszEtapFinalu(nowaRundaFinalu(wybranyKolorRycerza))) {pokazStanFinalu(); glosFinalu("final_start.mp3");}
+});
+document.getElementById("losuj-sile-smoka").addEventListener("click", () => {
+    if (!etapFinaluAktywny("smok")) return;
+    const n = Math.floor(Math.random()*5)+1;
+    if (zapiszEtapFinalu({...stanFinaluDoWznowienia,silaSmoka:n,etap:"rycerz"})) filmFinalu(filmySilyAtaku[n-1]);
+});
+document.getElementById("losuj-sile-rycerza-final").addEventListener("click", () => {
+    if (!etapFinaluAktywny("rycerz")) return;
+    const n = Math.floor(Math.random()*5)+1;
+    if (zapiszEtapFinalu({...stanFinaluDoWznowienia,silaRycerza:n,etap:"ogien"})) filmFinalu(filmySilyAtaku[n-1]);
+});
+document.getElementById("losuj-ogien-smoka").addEventListener("click", () => {
+    if (!etapFinaluAktywny("ogien")) return;
+    const n = Math.floor(Math.random()*3);
+    if (zapiszEtapFinalu({...stanFinaluDoWznowienia,ogien:n,etap:"zetony"})) filmFinalu(filmyOgniaSmoka[n],"final_ogien"+n+".mp3");
+});
+document.getElementById("przejdz-do-zetonow-finalu").addEventListener("click", () => {
+    if (!etapFinaluAktywny("zetony")) return;
+    const s = stanFinaluDoWznowienia;
+    pokazZetonyFinalu();
+    document.getElementById("wynik-rundy").textContent = "Siła smoka z ogniem: " + (s.silaSmoka+s.ogien) + " | Siła rycerza: " + s.silaRycerza + ". Wybierz posiadane żetony lub zatwierdź bez żetonów.";
+    document.getElementById("zatwierdz-zetony").disabled = false;
+    document.getElementById("powrot-z-zetonow-finalu").disabled = false;
+    pokazEkran("ekran-zetonow-finalu");
+});
+document.getElementById("zatwierdz-zetony").addEventListener("click", () => {
+    if (!etapFinaluAktywny("zetony","ekran-zetonow-finalu")) return;
+    const s = stanFinaluDoWznowienia;
+    const zetony = Array.from(document.querySelectorAll("#ekran-zetonow-finalu .zeton-wyboru.wybrany")).map(z => ({typ:z.dataset.typ,wartosc:Number(z.dataset.wartosc)}));
+    if (!poprawneZetonyFinalu(zetony)) {alert("Nieprawidłowy wybór żetonów.");return;}
+    const wynikRycerza = obliczSileRycerza(s.silaRycerza,zetony);
+    const wynikSmoka = s.silaSmoka+s.ogien;
+    const wygrana = wynikRycerza > wynikSmoka;
+    const nowy = {...s, etap:"wynik", zetony, wynikRycerza, wynikSmoka,
+        punktyRycerza:s.punktyRycerza+(wygrana?1:0), punktySmoka:s.punktySmoka+(wygrana?0:1)};
+    if (!rozliczZetonyRycerzy([{kolor:s.kolor,zetony}],null,nowy)) return;
+    if (nowy.punktyRycerza === 2) {
+        graZakonczona = true;
+        try {localStorage.setItem("wieza_gra_zakonczona","tak");} catch(error) {console.error(error);}
+    }
+    pokazStanFinalu();
+    glosFinalu(nowy.punktyRycerza === 2 ? "final_wygrana_rycerz.mp3" :
+        nowy.punktySmoka === 2 ? "final_przegrana_rycerz.mp3" :
+        wygrana ? "final_runda_rycerz.mp3" : "final_runda_smok.mp3");
+});
+document.getElementById("nastepna-runda-finalu").addEventListener("click", () => {
+    if (!etapFinaluAktywny("wynik")) return;
+    const s = stanFinaluDoWznowienia;
+    if (s.punktyRycerza === 2 || s.punktySmoka === 2) return;
+    if (zapiszEtapFinalu(nowaRundaFinalu(s.kolor,s.numerRundy+1,s.punktyRycerza,s.punktySmoka))) {
+        pokazStanFinalu(); glosFinalu("final_nastepna_runda.mp3");
+    }
+});
+document.getElementById("zakoncz-przegrana-finalu").addEventListener("click", () => {
+    if (!etapFinaluAktywny("wynik") || stanFinaluDoWznowienia.punktySmoka !== 2) return;
+    if (zapiszEtapFinalu(null)) pokazEkran("ekran-gry");
+});
+document.getElementById("powrot-z-zetonow-finalu").addEventListener("click", () => {
+    if (etapFinaluAktywny("zetony","ekran-zetonow-finalu")) pokazStanFinalu();
+});
+document.getElementById("powrot-finalu").addEventListener("click", () => {
+    if (!stanFinaluDoWznowienia && !finalZajety) pokazEkran("ekran-gry");
+});
 
 // DŹWIĘK KLIKNIĘCIA PRZYCISKÓW
 
@@ -8042,6 +7294,7 @@ document.addEventListener("click", (event) => {
 document.getElementById("zakonczenie-gry-finalu")
     .addEventListener("click", () => {
 
+        if (finalZajety || stanFinaluDoWznowienia?.punktyRycerza !== 2 || video.classList.contains("odtwarzanie")) return;
         const adresFilmu =
             filmyZwyciestwaSmok[wybranyKolorRycerza];
 
@@ -8076,7 +7329,7 @@ function wznowTrwajacaRozgrywke() {
     if (
         !przygodaRozpoczeta ||
         !systemTurAktywny ||
-        graZakonczona ||
+        (graZakonczona && !stanFinaluDoWznowienia) ||
         bladOdzyskiwaniaTransakcji ||
         bladPamieciCzarownicy ||
         kolejnoscGraczy.length < 2
@@ -8094,6 +7347,8 @@ function wznowTrwajacaRozgrywke() {
     muzykaMenu.pause();
 
     trybLosowaniaStartowego = false;
+
+    if (stanFinaluDoWznowienia) { pokazStanFinalu(); return; }
 
     // BEZPOŚREDNI POWRÓT DO ROZGRYWKI
 
