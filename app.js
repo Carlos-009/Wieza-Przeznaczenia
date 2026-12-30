@@ -117,7 +117,7 @@ function zapiszWizyteCzarownicy(kolor, wizyta) {
 
     const noweWizyty = {
     ...wizytyCzarownicy,
-    [kolor]: wizyta
+    [kolor]: {...wizyta, datyProb:[...(wizytyCzarownicy[kolor]?.datyProb || Array(wizytyCzarownicy[kolor]?.wyniki.length || 0).fill(null)), {czas:new Date().toISOString(),runda:numerRundyGry}]}
 };
 
 // KONTROLA DANYCH PRZED ZAPISEM
@@ -154,6 +154,7 @@ try {
         );
 
         wizytyCzarownicy = noweWizyty;
+        synchronizujKronikeCzarownicy();
 
         return true;
 
@@ -190,7 +191,8 @@ function potwierdzOdbiorEliksiru(kolor) {
 
         [kolor]: {
             ...wizytyCzarownicy[kolor],
-            eliksirOdebrany: true
+            eliksirOdebrany: true,
+            dataOdbioru: {czas:new Date().toISOString(),runda:numerRundyGry}
         }
     };
 
@@ -206,6 +208,7 @@ function potwierdzOdbiorEliksiru(kolor) {
         );
 
         wizytyCzarownicy = noweWizyty;
+        synchronizujKronikeCzarownicy();
 
         return true;
 
@@ -1083,215 +1086,87 @@ const kategorieBanku = {
 // WYBRANY RYCERZ DO KOREKTY EKWIPUNKU
 
 let wybranyRycerzBanku = null;
-
-// WYŚWIETLANIE RYCERZY W BANKU
+let korektaBanku = false;
 
 function pokazRycerzyBanku() {
-
-    const kontener = document.getElementById(
-        "wybor-rycerza-banku"
-    );
-
-    const informacja = document.getElementById(
-        "informacja-rycerza-banku"
-    );
-
+    const kontener = document.getElementById("wybor-rycerza-banku");
     kontener.innerHTML = "";
-
-    // DOMYŚLNY WYBÓR AKTUALNEGO RYCERZA
-
-    if (!kolejnoscGraczy.includes(wybranyRycerzBanku)) {
-
-        wybranyRycerzBanku = pobierzAktualnegoRycerza();
-
-    }
-
-    // TWORZENIE PRZYCISKÓW UCZESTNIKÓW GRY
-
-    kolejnoscGraczy.forEach(kolor => {
-
-        const rycerz = dostepniRycerze[kolor];
-
-        const przycisk = document.createElement("button");
-
-        przycisk.className = "rycerz-banku";
-
-        przycisk.textContent =
-            "🛡️ " + rycerz.nazwa;
-
-        przycisk.style.setProperty(
-            "--kolor-rycerza",
-            rycerz.kolor
-        );
-
-        przycisk.classList.toggle(
-            "wybrany",
-            kolor === wybranyRycerzBanku
-        );
-
-        przycisk.addEventListener("click", () => {
-
+    if (!kolejnoscGraczy.includes(wybranyRycerzBanku)) wybranyRycerzBanku = null;
+    [null, ...kolejnoscGraczy].forEach(kolor => {
+        const p = document.createElement("button");
+        p.className = "rycerz-banku";
+        p.textContent = kolor ? "🛡️ " + dostepniRycerze[kolor].nazwa : "🏰 MASTER GRY";
+        p.style.setProperty("--kolor-rycerza", kolor ? dostepniRycerze[kolor].kolor : "#e6c46e");
+        p.classList.toggle("wybrany", kolor === wybranyRycerzBanku);
+        p.addEventListener("click", () => {
             wybranyRycerzBanku = kolor;
-
+            korektaBanku = false;
             pokazBankPrzedmiotow();
-
         });
-
-        kontener.appendChild(przycisk);
-
+        kontener.appendChild(p);
     });
-
-    // INFORMACJA O WYBRANYM RYCERZU
-
-    if (wybranyRycerzBanku) {
-
-        informacja.textContent =
-            "Ekwipunek: " +
-            dostepniRycerze[wybranyRycerzBanku].nazwa +
-            " rycerz";
-
-    } else {
-
-        informacja.textContent =
-            "Brak aktywnego rycerza.";
-
-    }
+    const k = wybranyRycerzBanku;
+    document.getElementById("informacja-rycerza-banku").textContent = k ?
+        "Ekwipunek: " + dostepniRycerze[k].nazwa + " rycerz" : "Wszystkie przedmioty w banku";
+    const p = document.getElementById("tryb-korekty-banku");
+    p.style.display = k ? "block" : "none";
+    p.disabled = !k || !systemTurAktywny || graZakonczona || bladOdzyskiwaniaTransakcji ||
+        !!oczekujacyPrzedmiotGry || losowanieTrwa || etapPulapkiTury !== null ||
+        !!stanFinaluDoWznowienia || !!wynikPojedynkuDoPotwierdzenia;
+    if (p.disabled) korektaBanku = false;
+    p.textContent = korektaBanku ? "ZAKOŃCZ KOREKTĘ" : "✏️ KORYGUJ EKWIPUNEK";
+    document.getElementById("instrukcja-korekty-banku").style.display = korektaBanku ? "block" : "none";
 }
-
-// WYŚWIETLANIE CYFROWEGO BANKU
-
 function pokazBankPrzedmiotow() {
-
-    const suma = Object.values(bankPrzedmiotow)
-        .reduce((a, b) => a + b, 0);
-
-    const maksimum = Object.values(bankPoczatkowy)
-        .reduce((a, b) => a + b, 0);
-
-    document.getElementById("bank-licznik").textContent =
-        suma + " / " + maksimum;
-
-    document.getElementById("bank-zapelnienie").style.width =
-        (suma / maksimum * 100) + "%";
-  
+    const suma = Object.values(bankPrzedmiotow).reduce((a,b)=>a+b,0);
+    const maksimum = Object.values(bankPoczatkowy).reduce((a,b)=>a+b,0);
+    document.getElementById("bank-licznik").textContent = suma + " / " + maksimum;
+    document.getElementById("bank-zapelnienie").style.width = suma/maksimum*100+"%";
     pokazRycerzyBanku();
-    
-for (const [kategoria, przedmiotyBanku] of Object.entries(kategorieBanku)) {
-
-    const kontener = document.getElementById(kategoria);
-
-    kontener.innerHTML = "";
-
-    przedmiotyBanku.forEach(([id, nazwa]) => {
-
-        const stan = bankPrzedmiotow[id];
-        const maks = bankPoczatkowy[id];
-
-        const kolor = wybranyRycerzBanku;
-
-        const posiadane =
-            ekwipunkiRycerzy[kolor]?.[id] || 0;
-
-        const moznaKorygowac =
-            systemTurAktywny &&
-            !graZakonczona &&
-            !bladOdzyskiwaniaTransakcji &&
-            kolejnoscGraczy.includes(kolor) &&
-            !oczekujacyPrzedmiotGry &&
-            !losowanieTrwa &&
-            etapPulapkiTury === null;
-
-        const wiersz = document.createElement("div");
-        wiersz.className = "bank-wiersz";
-
-        const etykieta = document.createElement("span");
-        etykieta.className = "bank-nazwa";
-        etykieta.textContent = nazwa;
-
-        // WYPOSAŻENIE WYBRANEGO RYCERZA
-
-        const ekwipunek = document.createElement("span");
-        ekwipunek.className = "bank-posiadane";
-
-        ekwipunek.textContent =
-            "Rycerz posiada: " + posiadane;
-
-        etykieta.appendChild(ekwipunek);
-
-        // POBRANIE ŻETONU Z BANKU
-
-        const minus = document.createElement("button");
-        minus.className = "bank-przycisk";
-        minus.textContent = "−";
-
-        minus.disabled =
-            !moznaKorygowac || stan <= 0;
-
-        // LICZNIK BANKU
-
-        const licznik = document.createElement("span");
-        licznik.className = "bank-stan";
-        licznik.textContent = stan + "/" + maks;
-
-        if (stan === 0) {
-            licznik.classList.add("pusty");
-        }
-
-        // ZWROT ŻETONU DO BANKU
-
-        const plus = document.createElement("button");
-        plus.className = "bank-przycisk";
-        plus.textContent = "+";
-
-        plus.disabled =
-            !moznaKorygowac ||
-            stan >= maks ||
-            posiadane <= 0;
-
-        // POTWIERDZENIE RĘCZNEJ KOREKTY
-
-        function wykonajKorekte(zmiana) {
-
-            const rycerz = dostepniRycerze[kolor].nazwa;
-
-            const komunikat = zmiana === 1
-                ? "Pobierz żeton z banku: "
-                : "Zwróć żeton do banku: ";
-
-            const potwierdzenie = confirm(
-                komunikat + nazwa +
-                "\nRycerz: " + rycerz +
-                "\n\nPotwierdzasz korektę ekwipunku?"
-            );
-
-            if (!potwierdzenie) {
-                return;
-            }
-
-            zmienEkwipunekRycerza(kolor, id, zmiana);
-
-            pokazBankPrzedmiotow();
-        }
-
-        minus.addEventListener("click", () => {
-
-            wykonajKorekte(1);
-
+    const kolor = wybranyRycerzBanku;
+    let liczba = 0;
+    for (const [kategoria, pozycje] of Object.entries(kategorieBanku)) {
+        const kontener = document.getElementById(kategoria);
+        kontener.innerHTML = "";
+        const widoczne = pozycje.filter(([id]) => !kolor || korektaBanku || (ekwipunkiRycerzy[kolor]?.[id] || 0)>0);
+        kontener.previousElementSibling.style.display = widoczne.length ? "" : "none";
+        widoczne.forEach(([id,nazwa]) => {
+            const stan = bankPrzedmiotow[id], maks = bankPoczatkowy[id];
+            const posiadane = ekwipunkiRycerzy[kolor]?.[id] || 0;
+            liczba += posiadane;
+            const w = document.createElement("div"); w.className="bank-wiersz";
+            const et = document.createElement("span"); et.className="bank-nazwa"; et.textContent=nazwa;
+            const l = document.createElement("span"); l.className="bank-stan";
+            l.textContent = kolor && !korektaBanku ? "×"+posiadane : stan+"/"+maks;
+            l.classList.toggle("pusty", stan===0 && (!kolor || korektaBanku));
+            w.appendChild(et);
+            if (korektaBanku) {
+                const eq = document.createElement("span"); eq.className="bank-posiadane"; eq.textContent="Rycerz posiada: "+posiadane; et.appendChild(eq);
+                for (const [zmiana, znak] of [[1,"−"],[-1,"+"]]) {
+                    const p = document.createElement("button"); p.className="bank-przycisk"; p.textContent=znak;
+                    p.disabled = zmiana===1 ? stan<=0 : posiadane<=0 || stan>=maks;
+                    p.addEventListener("click", () => {
+                        if (!korektaBanku || wybranyRycerzBanku!==kolor) return;
+                        if (confirm((zmiana===1?"Pobierz z banku: ":"Zwróć do banku: ")+nazwa+"\nRycerz: "+dostepniRycerze[kolor].nazwa+"\nPotwierdzasz korektę?")) {
+                            zmienEkwipunekRycerza(kolor,id,zmiana);
+                            pokazBankPrzedmiotow();
+                        }
+                    });
+                    w.appendChild(p);
+                    if (zmiana===1) w.appendChild(l);
+                }
+            } else w.appendChild(l);
+            kontener.appendChild(w);
         });
-
-        plus.addEventListener("click", () => {
-
-            wykonajKorekte(-1);
-
-        });
-
-        wiersz.append(etykieta, minus, licznik, plus);
-
-        kontener.appendChild(wiersz);
-
-    });
+    }
+    const eliksir = !!kolor && czyRycerzMaEliksir(kolor);
+    document.getElementById("bank-eliksir").style.display = eliksir ? "block" : "none";
+    document.getElementById("bank-pusty-ekwipunek").style.display = kolor && !korektaBanku && !liczba && !eliksir ? "block" : "none";
 }
-}
+document.getElementById("tryb-korekty-banku").addEventListener("click", () => {
+    korektaBanku = !korektaBanku;
+    pokazBankPrzedmiotow();
+});
 
 // OBSŁUGA PUŁAPEK
 
@@ -1703,7 +1578,7 @@ function rozliczKostkePulapki(sukces) {
 
     try {
 
-        zapiszStanGraczy();
+        zapiszStanGraczy({}, [{typ:"wynik_pulapki", metoda:"kostka", sukces}]);
 
     } catch (error) {
 
@@ -1824,7 +1699,8 @@ function odtworzGlosPulapki(plik, poZakonczeniu) {
 document.getElementById("otworz-bank")
     .addEventListener("click", () => {
 
-        wybranyRycerzBanku = pobierzAktualnegoRycerza();
+        wybranyRycerzBanku = null;
+        korektaBanku = false;
 
         pokazBankPrzedmiotow();
         pokazEkran("ekran-banku");
@@ -2068,6 +1944,7 @@ function resetujGre(automatyczny = false) {
 // BEZPIECZNY RESET PAMIĘCI GRY
 
 try {
+    archiwizujPrzedResetem();
 
     localStorage.setItem(
         "wieza_bank",
@@ -3389,6 +3266,7 @@ function losujFilm(kraina) {
 
     wynik.textContent = "🎬 Wylosowano film dla krainy: " + kraina;
 
+    if (!zapiszZdarzenieKroniki({typ:"zadanie", kraina, film:wylosowany.split("/").pop()})) {alert("Nie udało się zapisać zadania. Spróbuj ponownie.");return;}
     odtworzFilm(wylosowany, "kraina", false);
 }
 // OBSŁUGA PRZYCISKÓW LOSOWANIA
@@ -3840,6 +3718,7 @@ function pobierzNastepnegoRycerza() {
 
 function aktualizujPanelTury() {
 
+    document.getElementById("cofnij-ture").disabled = !dostepneCofniecie();
     const panel = document.getElementById("panel-aktualnej-tury");
     const numer = document.getElementById("numer-rundy-gry");
     const aktualny = document.getElementById("aktualny-rycerz-gry");
@@ -4019,7 +3898,12 @@ function zakonczTureRycerza() {
 
     try {
 
-        zapiszStanGraczy();
+        zapiszStanGraczy({cofniecieTury:{
+            indeks: poprzedniIndeks, runda: poprzedniaRunda,
+            kary: poprzednieKary, etap: poprzedniEtapPulapki,
+            doIndeks: indeksAktualnegoRycerza, doRunda: numerRundyGry
+        }}, [{typ:"koniec_tury", kolor:kolejnoscGraczy[poprzedniIndeks], runda:poprzedniaRunda,
+            pominieci:pominieciRycerze, nastepny:pobierzAktualnegoRycerza()}]);
 
     } catch (error) {
 
@@ -4136,6 +4020,7 @@ let glosWyposazeniaStartowego = null;
 // BEZPIECZNY ZAPIS TRANSAKCJI WYPOSAŻENIA
 
 function zapiszTransakcjeStartowa(nowyBank, nowyStan) {
+    nowyStan = przygotujZapisV57(nowyStan);
 
     const transakcja = {
         bank: nowyBank,
@@ -4168,6 +4053,7 @@ function zapiszTransakcjeStartowa(nowyBank, nowyStan) {
     localStorage.removeItem(
         "wieza_transakcja_startowa"
     );
+    archiwizujKronike(nowyStan.kronika);
 }
 
 // ZAPIS STANU UCZESTNIKÓW ROZGRYWKI
@@ -4221,12 +4107,10 @@ stanFinaluDoWznowienia:
 
 // ZAPIS KOMPLETNEGO STANU GRACZY
 
-function zapiszStanGraczy() {
-
-    localStorage.setItem(
-        "wieza_stan_graczy",
-        JSON.stringify(utworzStanGraczy())
-    );
+function zapiszStanGraczy(zmiany = {}, zdarzenia = []) {
+    const stan = przygotujZapisV57(utworzStanGraczy(zmiany), zdarzenia);
+    localStorage.setItem("wieza_stan_graczy", JSON.stringify(stan));
+    archiwizujKronike(stan.kronika);
 }
 
   // ODCZYT ZAPISANEGO STANU GRACZY
@@ -4498,6 +4382,8 @@ if (zapisanyPojedynek != null) {
             stanFinaluDoWznowienia = zapis.stanFinaluDoWznowienia;
             if (stanFinaluDoWznowienia.punktyRycerza === 2) graZakonczona = true;
         }
+        if (zapis.kronika?.zakonczenie?.metoda === "eliksir") graZakonczona = true;
+        inicjujKronikePoOdczycie(zapis);
         console.log("Odzyskano stan graczy:", zapis);
 
     } catch (error) {
@@ -5513,6 +5399,10 @@ for (const record of message.records) {
         const dzwiekNFC = new Audio("dzwieki/nfc.wav");
         dzwiekNFC.play().catch(() => {});
 
+        if (filmy[tekst] || ["przedmiot","czarownica","walka"].includes(tekst)) {
+            if (graZakonczona || !systemTurAktywny || bladOdzyskiwaniaTransakcji || oczekujacyPrzedmiotGry || losowanieTrwa) return;
+            if (!rozpocznijZdarzenieV57()) return;
+        }
         if (filmy[tekst]) {
             pokazEkran("ekran-gry");
             losujFilm(tekst);
@@ -6915,29 +6805,14 @@ if (
 ) {
     return;
 }
-        // ZAPAMIĘTANIE ZAKOŃCZENIA GRY PO UŻYCIU ELIKSIRU
-
-        try {
-
-    localStorage.setItem(
-        "wieza_gra_zakonczona",
-        "tak"
-    );
-
-} catch (error) {
-
-    console.log(
-        "Błąd zapisu zakończenia gry:",
-        error
-    );
-
-    alert(
-        "Nie udało się zapisać zakończenia gry. " +
-        "Spróbuj ponownie użyć eliksiru."
-    );
-
-    return;
-}
+        // ZAPIS ZWYCIĘSTWA W STANIE GRY
+    try {
+        zapiszStanGraczy({}, [{typ:"zwyciestwo", kolor:wybranyKolorEliksiru, metoda:"eliksir"}]);
+    } catch (error) {
+        alert("Nie udało się zapisać zakończenia gry. Spróbuj ponownie.");
+        return;
+    }
+    try { localStorage.setItem("wieza_gra_zakonczona","tak"); } catch(error) {console.error(error);}
 
 graZakonczona = true;
         
@@ -7082,7 +6957,7 @@ function poprawneZetonyFinalu(zetony) {
 
 function zapiszEtapFinalu(s) {
     try {
-        localStorage.setItem("wieza_stan_graczy", JSON.stringify(utworzStanGraczy({stanFinaluDoWznowienia:s})));
+        zapiszStanGraczy({stanFinaluDoWznowienia:s});
         stanFinaluDoWznowienia = s;
         return true;
     } catch (error) {
@@ -7401,6 +7276,346 @@ if (wynikPojedynkuDoPotwierdzenia !== null) {
         losujPrzedmiot(false);
 
     }
+}
+
+// V57 — KRONIKA I BEZPIECZNE COFNIĘCIE TURY
+// Kronika jest częścią zapisu graczy, a transakcje banku zapisują ją razem z ekwipunkiem.
+function odczytajZapisV57() {
+    return JSON.parse(localStorage.getItem("wieza_stan_graczy") || "null");
+}
+function nowaKronika(stan, czesciowa) {
+    return {schema:1, wersja:"v57", id:Date.now()+"-"+Math.random().toString(36).slice(2),
+        poczatek:czesciowa?null:new Date().toISOString(), rejestracjaOd:new Date().toISOString(),
+        poczatekPrzygody:null, czesciowa, gracze:[...stan.kolejnoscGraczy],
+        zdarzenia:[], zakonczenie:null};
+}
+function wpisKroniki(k, stan, dane) {
+    if (!k || k.zakonczenie) return;
+    const kolor = stan.kolejnoscGraczy[stan.indeksAktualnegoRycerza] || null;
+    const e = {czas:new Date().toISOString(), runda:stan.przygodaRozpoczeta?stan.numerRundyGry:null,
+        kolor:stan.przygodaRozpoczeta?kolor:null, ...dane};
+    k.zdarzenia.push(e);
+    if (e.typ==="zwyciestwo") k.zakonczenie={czas:e.czas, kolor:e.kolor, metoda:e.metoda, runda:e.runda};
+}
+function uzupelnijWizytyKroniki(k, stan) {
+    if (!k || k.zakonczenie) return;
+    for (const kolor of stan.kolejnoscGraczy) {
+        const w = wizytyCzarownicy[kolor];
+        if (!w) continue;
+        w.wyniki.forEach((sukces,i) => {
+            const id="czarownica-"+kolor+"-"+(i+1);
+            // Starsze wyniki bez daty nie są przedstawiane jako nowe zdarzenia.
+            if (!k.zdarzenia.some(e=>e.id===id) && w.datyProb?.[i]) {
+                wpisKroniki(k,stan,{typ:"czarownica",id,kolor,proba:i+1,sukces,...w.datyProb[i]});
+            }
+        });
+        const id="eliksir-"+kolor;
+        if (w.eliksirOdebrany && w.dataOdbioru && !k.zdarzenia.some(e=>e.id===id))
+            wpisKroniki(k,stan,{typ:"odbior_eliksiru",id,kolor,...w.dataOdbioru});
+    }
+}
+function przygotujZapisV57(stan, zdarzenia = []) {
+    const stary = odczytajZapisV57();
+    const zgodny = stary && Array.isArray(stary.kolejnoscGraczy) &&
+        JSON.stringify(stary.kolejnoscGraczy)===JSON.stringify(stan.kolejnoscGraczy);
+    const poprzedni = zgodny ? stary : null;
+    let k = poprzedni?.kronika;
+    if (!k || k.schema!==1 || !Array.isArray(k.zdarzenia)) {
+        k = nowaKronika(stan, !!poprzedni);
+        if (!poprzedni) wpisKroniki(k,stan,{typ:"start",kolejnosc:[...stan.kolejnoscGraczy]});
+    }
+    // Brak zdarzenia po rozpoczęciu następnej tury = tylko wtedy możliwe cofnięcie.
+    stan.cofniecieTury = stan.cofniecieTury || null;
+    if (!k.zakonczenie) {
+        uzupelnijWizytyKroniki(k,stan);
+        if (stan.przygodaRozpoczeta && poprzedni && !poprzedni.przygodaRozpoczeta) {
+            k.poczatekPrzygody = new Date().toISOString();
+            wpisKroniki(k,stan,{typ:"rozpoczecie_przygody"});
+        }
+        const pojedynek = stan.wynikPojedynkuDoPotwierdzenia;
+        const final = stan.stanFinaluDoWznowienia;
+        const nowyPojedynek = pojedynek && !poprzedni?.wynikPojedynkuDoPotwierdzenia;
+        const nowyFinal = final?.etap==="wynik" && poprzedni?.stanFinaluDoWznowienia?.etap!=="wynik";
+        if (poprzedni) {
+            for (const kolor of stan.kolejnoscGraczy) {
+                for (const id of Object.keys(bankPoczatkowy)) {
+                    const zmiana = (stan.ekwipunkiRycerzy?.[kolor]?.[id]||0) -
+                        (poprzedni.ekwipunkiRycerzy?.[kolor]?.[id]||0);
+                    if (!zmiana) continue;
+                    const powod = !stan.przygodaRozpoczeta?"start":
+                        nowyPojedynek?"pojedynek":nowyFinal?"smok":
+                        stan.etapPulapkiTury==="rozliczona" && poprzedni.etapPulapkiTury==="wybor"?"pulapka":
+                        poprzedni.oczekujacyPrzedmiotGry && !stan.oczekujacyPrzedmiotGry?"losowanie":"korekta";
+                    wpisKroniki(k,stan,{typ:zmiana>0?"zdobyty_przedmiot":"oddany_przedmiot",kolor,id,liczba:Math.abs(zmiana),powod});
+                    if (powod==="pulapka") wpisKroniki(k,stan,{typ:"wynik_pulapki",kolor,metoda:id,sukces:true});
+                }
+            }
+            if (stan.etapPulapkiTury==="wybor" && poprzedni.etapPulapkiTury===null)
+                wpisKroniki(k,stan,{typ:"pulapka"});
+        }
+        if (nowyPojedynek) wpisKroniki(k,stan,{typ:"pojedynek",...pojedynek,
+            zwyciezca:pojedynek.wynikAtakujacego===pojedynek.wynikBroniacego?null:
+                pojedynek.wynikAtakujacego>pojedynek.wynikBroniacego?pojedynek.atakujacy:pojedynek.broniacy});
+        if (final?.etap==="smok" && !poprzedni?.stanFinaluDoWznowienia)
+            wpisKroniki(k,stan,{typ:"start_finalu",kolor:final.kolor});
+        if (nowyFinal) {
+            wpisKroniki(k,stan,{typ:"runda_finalu",...final,runda:stan.numerRundyGry,
+                zwyciezca:final.wynikRycerza>final.wynikSmoka?"rycerz":"smok"});
+            if (final.punktyRycerza===2) wpisKroniki(k,stan,{typ:"zwyciestwo",kolor:final.kolor,metoda:"smok"});
+            if (final.punktySmoka===2) wpisKroniki(k,stan,{typ:"przegrany_final",kolor:final.kolor});
+        }
+        for (const e of zdarzenia) wpisKroniki(k,stan,e);
+    }
+    stan.kronika = k;
+    return stan;
+}
+function odczytajArchiwumKronik() {
+    const lista = JSON.parse(localStorage.getItem("wieza_kroniki_v1")||"[]");
+    if (!Array.isArray(lista)) throw new Error("Nieprawidłowe archiwum kronik.");
+    return lista;
+}
+function archiwizujKronike(k, wymagane=false) {
+    if (!k?.zakonczenie) return;
+    try {
+        const lista = odczytajArchiwumKronik();
+        if (lista.some(r=>r.id===k.id)) return;
+        localStorage.setItem("wieza_kroniki_v1",JSON.stringify([k,...lista]));
+    } catch(error) {
+        console.error("Kronika pozostaje w zapisie gry:",error);
+        if (wymagane) throw error;
+    }
+}
+function archiwizujPrzedResetem() {
+    let zapis;
+    try {zapis=odczytajZapisV57();} catch(error) {console.error("Uszkodzony zapis gry:",error);return;}
+    archiwizujKronike(zapis?.kronika,true);
+}
+function inicjujKronikePoOdczycie(zapis) {
+    if (bladOdzyskiwaniaTransakcji || graZakonczona && !zapis.kronika) return;
+    try {
+        if (!zapis.kronika) zapiszStanGraczy();
+        else {
+            const k = zapis.kronika;
+            const n = k.zdarzenia.length;
+            uzupelnijWizytyKroniki(k,zapis);
+            if (n!==k.zdarzenia.length) {
+                zapis.cofniecieTury=null;
+                localStorage.setItem("wieza_stan_graczy",JSON.stringify(zapis));
+            }
+            archiwizujKronike(k);
+        }
+    } catch(error) {console.error("Błąd inicjalizacji kroniki:",error);}
+}
+function synchronizujKronikeCzarownicy() {
+    try {zapiszStanGraczy();} catch(error) {console.error("Kronika odzyska wizytę z zapisu czarownicy:",error);}
+}
+function zapiszZdarzenieKroniki(e) {
+    try {zapiszStanGraczy({},[e]);return true;}
+    catch(error) {console.error("Błąd zapisu zdarzenia:",error);return false;}
+}
+function rozpocznijZdarzenieV57() {
+    try {
+        const s=odczytajZapisV57();
+        if (s?.cofniecieTury) {
+            s.cofniecieTury=null;
+            localStorage.setItem("wieza_stan_graczy",JSON.stringify(s));
+            document.getElementById("cofnij-ture").disabled=true;
+        }
+        return true;
+    } catch(error) {alert("Nie udało się zapisać rozpoczęcia zdarzenia. Spróbuj ponownie.");return false;}
+}
+function dostepneCofniecie() {
+    if (!systemTurAktywny || graZakonczona || bladOdzyskiwaniaTransakcji ||
+        oczekujacyPrzedmiotGry || losowanieTrwa || etapPulapkiTury!==null ||
+        stanFinaluDoWznowienia || wynikPojedynkuDoPotwierdzenia ||
+        video.classList.contains("odtwarzanie")) return null;
+    try {
+        const c = odczytajZapisV57()?.cofniecieTury;
+        if (!c || c.doIndeks!==indeksAktualnegoRycerza || c.doRunda!==numerRundyGry ||
+            !Number.isInteger(c.indeks) || c.indeks<0 || c.indeks>=kolejnoscGraczy.length ||
+            !Number.isSafeInteger(c.runda) || c.runda<1 || c.runda>numerRundyGry ||
+            ![null,"rozliczona"].includes(c.etap) ||
+            !c.kary || !kolejnoscGraczy.every(k=>[0,1].includes(c.kary[k]))) return null;
+        return c;
+    } catch(error) {return null;}
+}
+function cofnijTureRycerza() {
+    if (!document.getElementById("ekran-gry").classList.contains("aktywny")) return;
+    const c=dostepneCofniecie();
+    if (!c || !confirm("Cofnąć ostatnie zakończenie tury?\nWróci "+dostepniRycerze[kolejnoscGraczy[c.indeks]].nazwa+" rycerz.\nPrzycisk nie cofa ruchów pionków ani zdarzeń.")) return;
+    const aktualny=utworzStanGraczy();
+    indeksAktualnegoRycerza=c.indeks; numerRundyGry=c.runda;
+    utraconeTuryRycerzy={...c.kary}; etapPulapkiTury=c.etap;
+    try {
+        zapiszStanGraczy({},[{typ:"cofniecie_tury", zKoloru:aktualny.kolejnoscGraczy[aktualny.indeksAktualnegoRycerza], zRundy:aktualny.numerRundyGry}]);
+    } catch(error) {
+        indeksAktualnegoRycerza=aktualny.indeksAktualnegoRycerza;
+        numerRundyGry=aktualny.numerRundyGry; utraconeTuryRycerzy=aktualny.utraconeTuryRycerzy; etapPulapkiTury=aktualny.etapPulapkiTury;
+        alert("Nie zapisano cofnięcia tury.");return;
+    }
+    ostatnieZakonczenieTury=performance.now();
+    wynik.textContent="↶ Przywrócono poprzednią turę.";
+    aktualizujPanelTury();
+}
+document.getElementById("cofnij-ture").addEventListener("click",cofnijTureRycerza);
+
+// PODGLĄD I EKSPORT KRONIK
+function nazwaRycerzaKroniki(kolor) {return dostepniRycerze[kolor]?.nazwa || "—";}
+function nazwaPrzedmiotuKroniki(id) {return przedmioty.find(p=>p.id===id)?.nazwa || id;}
+function dataKroniki(s) {return s?new Date(s).toLocaleString("pl-PL"):"nieznana";}
+function podsumowanieKroniki(k) {
+    // Cofnięta tura nie zwiększa statystyk tur i pominięć.
+    const efektywne=[];
+    for (const e of k.zdarzenia) {
+        if(e.typ==="koniec_tury") efektywne.push(e);
+        if(e.typ==="cofniecie_tury") efektywne.pop();
+    }
+    return Object.fromEntries(k.gracze.map(kolor=>{
+        const e=k.zdarzenia.filter(e=>e.kolor===kolor);
+        const ile=t=>e.filter(x=>x.typ===t).length;
+        const sum=(t,p)=>e.filter(x=>x.typ===t && (!p || x.powod===p)).reduce((a,x)=>a+x.liczba,0);
+        const poj=k.zdarzenia.filter(x=>x.typ==="pojedynek" && [x.atakujacy,x.broniacy].includes(kolor));
+        return [kolor,{tury:efektywne.filter(x=>x.kolor===kolor).length,
+            zdobyte:sum("zdobyty_przedmiot")-sum("zdobyty_przedmiot","korekta"),
+            zuzyte:sum("oddany_przedmiot")-sum("oddany_przedmiot","korekta"),
+            zadania:ile("zadanie"), zadaniaKrainy:Object.fromEntries(["las","gory","miasto","pola"].map(kraina=>[kraina,e.filter(x=>x.typ==="zadanie" && x.kraina===kraina).length])), pulapki:ile("pulapka"),
+            utraconeTury:efektywne.filter(x=>x.pominieci?.includes(nazwaRycerzaKroniki(kolor))).length,
+            pojedynki:poj.length, wygranePojedynki:poj.filter(x=>x.zwyciezca===kolor).length,
+            wizytyCzarownicy:ile("czarownica"), eliksiry:ile("odbior_eliksiru"), rundySmoka:ile("runda_finalu")}];
+    }));
+}
+function opisZdarzeniaKroniki(e) {
+    const k=nazwaRycerzaKroniki(e.kolor);
+    switch(e.typ) {
+        case "start":return "Rozpoczęto przygotowanie gry";
+        case "rozpoczecie_przygody":return "Rozpoczęto przygodę";
+        case "zdobyty_przedmiot":case "oddany_przedmiot":return k+" — "+(e.typ==="zdobyty_przedmiot"?"otrzymuje ":"oddaje ")+nazwaPrzedmiotuKroniki(e.id)+" ×"+e.liczba+" ("+e.powod+")";
+        case "zadanie":return k+" — zadanie: "+e.kraina;
+        case "pulapka":return k+" — wpada w pułapkę";
+        case "wynik_pulapki":return k+" — "+e.metoda+": "+(e.sukces?"wychodzi z pułapki":"traci kolejkę");
+        case "koniec_tury":return k+" — koniec tury"+(e.pominieci.length?"; pominięci: "+e.pominieci.join(", "):"");
+        case "cofniecie_tury":return "Cofnięto turę — powrót: "+k;
+        case "czarownica":return k+" — czarownica, próba "+e.proba+": "+(e.sukces?"eliksir":"pudło");
+        case "odbior_eliksiru":return k+" — odebrano eliksir";
+        case "pojedynek":return nazwaRycerzaKroniki(e.atakujacy)+" kontra "+nazwaRycerzaKroniki(e.broniacy)+" "+e.wynikAtakujacego+":"+e.wynikBroniacego+(e.zwyciezca?" — wygrywa "+nazwaRycerzaKroniki(e.zwyciezca):" — remis");
+        case "start_finalu":return k+" — rozpoczyna walkę ze smokiem";
+        case "runda_finalu":return k+" — smok, runda "+e.numerRundy+": "+e.wynikRycerza+":"+e.wynikSmoka+" (stan "+e.punktyRycerza+":"+e.punktySmoka+")";
+        case "przegrany_final":return k+" — przegrywa walkę ze smokiem";
+        case "zwyciestwo":return k+" — zwycięstwo ("+e.metoda+")";
+        default:return e.typ;
+    }
+}
+function tekstKroniki(k) {
+    const w=k.zakonczenie;
+    const min=k.poczatek&&w?Math.max(0,Math.round((Date.parse(w.czas)-Date.parse(k.poczatek))/60000)):null;
+    const linie=["Wieża Przeznaczenia — Kronika przygody", "Wersja: "+k.wersja,
+        "Początek: "+dataKroniki(k.poczatek), "Start przygody: "+dataKroniki(k.poczatekPrzygody),
+        "Koniec: "+(w?dataKroniki(w.czas):"gra niezakończona"),"Czas gry: "+(min===null?"brak pełnych danych":min+" min"),
+        "Rycerze: "+k.gracze.map(nazwaRycerzaKroniki).join(", "),
+        "Zwycięzca: "+(w?nazwaRycerzaKroniki(w.kolor)+" ("+w.metoda+")":"—")];
+    if(k.czesciowa) linie.push("Kronika częściowa — zapis od "+dataKroniki(k.rejestracjaOd)+".");
+    linie.push("Raport obejmuje zdarzenia z aplikacji; nie rejestruje ruchów pionków i fizycznych rzutów.", "", "STATYSTYKI RYCERZY");
+    for(const [kolor,p] of Object.entries(podsumowanieKroniki(k))) {
+        linie.push(nazwaRycerzaKroniki(kolor)+": tury "+p.tury+", przedmioty zdobyte "+p.zdobyte+", zużyte "+p.zuzyte+
+            ", zadania "+p.zadania+" (las "+p.zadaniaKrainy.las+", góry "+p.zadaniaKrainy.gory+", miasto "+p.zadaniaKrainy.miasto+", pola "+p.zadaniaKrainy.pola+"), pułapki "+p.pulapki+", utracone kolejki "+p.utraconeTury+
+            ", pojedynki "+p.pojedynki+" (wygrane "+p.wygranePojedynki+"), próby czarownicy "+p.wizytyCzarownicy+
+            ", eliksiry "+p.eliksiry+", rundy walki ze smokiem "+p.rundySmoka);
+    }
+    linie.push("","PRZEBIEG PRZYGODY");
+    for(const e of [...k.zdarzenia].sort((a,b)=>a.czas.localeCompare(b.czas))) linie.push(dataKroniki(e.czas)+(e.runda?" | Runda "+e.runda:"")+" | "+opisZdarzeniaKroniki(e));
+    return linie.join("\n");
+}
+let wybranaKronikaV57=null;
+function pokazKroniki() {
+    let lista=[];
+    try {lista=odczytajArchiwumKronik();} catch(error) {console.error(error);}
+    try {
+        const k=odczytajZapisV57()?.kronika;
+        if(k && !lista.some(r=>r.id===k.id)) lista.unshift(k);
+    } catch(error) {console.error(error);}
+    const select=document.getElementById("wybor-kroniki");
+    select.innerHTML="";
+    lista.forEach((k,i)=>{
+        const o=document.createElement("option");o.value=String(i);
+        o.textContent=(k.zakonczenie?"🏆 ":"⏳ ")+dataKroniki(k.poczatek||k.rejestracjaOd)+(k.zakonczenie?" — "+nazwaRycerzaKroniki(k.zakonczenie.kolor):" — w toku");
+        select.appendChild(o);
+    });
+    function wybierz() {
+        wybranaKronikaV57=lista[Number(select.value)]||null;
+        document.getElementById("tresc-kroniki").textContent=wybranaKronikaV57?tekstKroniki(wybranaKronikaV57):"Nie ma jeszcze zapisanych kronik.";
+        document.getElementById("eksport-kroniki-json").disabled=!wybranaKronikaV57;
+        document.getElementById("eksport-kroniki-pdf").disabled=!wybranaKronikaV57;
+    }
+    select.disabled=!lista.length;
+    select.onchange=wybierz;
+    wybierz();
+    pokazEkran("ekran-kronik");
+}
+document.getElementById("pokaz-kroniki").addEventListener("click",pokazKroniki);
+document.getElementById("powrot-z-kronik").addEventListener("click",()=>pokazEkran("menu"));
+document.getElementById("eksport-kroniki-json").addEventListener("click",()=>{
+    if(!wybranaKronikaV57)return;
+    const k=wybranaKronikaV57;
+    const url=URL.createObjectURL(new Blob([JSON.stringify({...k,statystyki:podsumowanieKroniki(k)},null,2)],{type:"application/json"}));
+    const a=document.createElement("a");a.href=url;a.download="Kronika_Wiezy_"+k.id+".json";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+document.getElementById("eksport-kroniki-pdf").addEventListener("click",()=>{
+    if(!wybranaKronikaV57)return;
+    try {pobierzPDFKroniki(wybranaKronikaV57);} catch(error) {console.error(error);alert("Nie udało się wygenerować PDF. Możesz skorzystać z drukowania i zapisać jako PDF.");window.print();}
+});
+
+// PDF bez bibliotek i połączenia z serwerem; polskie znaki renderuje systemowa czcionka.
+function pobierzPDFKroniki(k) {
+    const canvas=document.createElement("canvas");
+    canvas.width=1240;canvas.height=1754;
+    const ctx=canvas.getContext("2d");
+    if(!ctx)throw new Error("Brak kontekstu canvas");
+    const marg=90, maxW=1060, lineH=36, pages=[];
+    ctx.font="25px Arial, sans-serif";
+    const linie=[];
+    for(const tekst of tekstKroniki(k).split("\n")) {
+        let wiersz="";
+        for(const slowo of tekst.split(" ")) {
+            const nowy=wiersz?wiersz+" "+slowo:slowo;
+            if(wiersz && ctx.measureText(nowy).width>maxW){linie.push(wiersz);wiersz=slowo;}
+            else wiersz=nowy;
+        }
+        linie.push(wiersz);
+    }
+    const naStrone=43, liczba=Math.max(1,Math.ceil(linie.length/naStrone));
+    for(let i=0;i<liczba;i++){
+        ctx.fillStyle="#ffffff";ctx.fillRect(0,0,1240,1754);
+        ctx.fillStyle="#29223a";ctx.font="bold 35px Arial, sans-serif";
+        ctx.fillText("WIEŻA PRZEZNACZENIA",marg,85);
+        ctx.fillStyle="#ad8a39";ctx.fillRect(marg,108,maxW,4);
+        ctx.fillStyle="#212121";ctx.font="25px Arial, sans-serif";
+        linie.slice(i*naStrone,(i+1)*naStrone).forEach((l,j)=>ctx.fillText(l,marg,150+j*lineH,maxW));
+        ctx.fillStyle="#555";ctx.font="22px Arial, sans-serif";
+        ctx.fillText("Kronika przygody • "+(i+1)+" / "+liczba,marg,1700);
+        const b=atob(canvas.toDataURL("image/jpeg",.88).split(",")[1]);
+        pages.push(Uint8Array.from(b,c=>c.charCodeAt(0)));
+    }
+    const chunks=[], offsets=[0];let length=0;
+    const add=v=>{const b=typeof v==="string"?new TextEncoder().encode(v):v;chunks.push(b);length+=b.length;};
+    const obj=(n,body)=>{offsets[n]=length;add(n+" 0 obj\n");body();add("\nendobj\n");};
+    add("%PDF-1.4\n");
+    obj(1,()=>add("<< /Type /Catalog /Pages 2 0 R >>"));
+    obj(2,()=>add("<< /Type /Pages /Count "+pages.length+" /Kids ["+pages.map((_,i)=>(3+i*3)+" 0 R").join(" ")+"] >>"));
+    pages.forEach((jpg,i)=>{
+        const id=3+i*3;
+        obj(id,()=>add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im "+(id+1)+" 0 R >> >> /Contents "+(id+2)+" 0 R >>"));
+        obj(id+1,()=>{add("<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+jpg.length+" >>\nstream\n");add(jpg);add("\nendstream");});
+        const c="q\n595 0 0 842 0 0 cm\n/Im Do\nQ\n";
+        obj(id+2,()=>add("<< /Length "+c.length+" >>\nstream\n"+c+"endstream"));
+    });
+    const xref=length;
+    add("xref\n0 "+offsets.length+"\n0000000000 65535 f \n");
+    for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,"0")+" 00000 n \n");
+    add("trailer\n<< /Size "+offsets.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+    const url=URL.createObjectURL(new Blob(chunks,{type:"application/pdf"}));
+    const a=document.createElement("a");a.href=url;a.download="Kronika_Wiezy_"+k.id+".pdf";document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 // SPRAWDZENIE STANU PRZY URUCHOMIENIU APLIKACJI

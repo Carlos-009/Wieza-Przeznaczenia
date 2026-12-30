@@ -1116,6 +1116,23 @@
     color: #c9bbd1;
     margin-top: 4px;
 }    
+
+#menu {justify-content:safe center;}
+#menu > button {flex-shrink:0;}
+#wybor-rycerza-banku > button:first-child {grid-column:1 / -1;}
+#cofnij-ture {margin-top:8px; border-color:#a68c55;}
+#cofnij-ture:disabled {opacity:.35; cursor:not-allowed;}
+#wybor-kroniki {width:100%; max-width:100%; margin:0 0 12px;}
+#tresc-kroniki {white-space:pre-wrap; overflow-wrap:anywhere; text-align:left; font:15px/1.55 Georgia,serif; color:#fff0bd; background:#251c32; border-radius:10px; padding:14px;}
+#tryb-korekty-banku {margin:12px auto;}
+@media print {
+  html,body {background:white!important; color:black!important; height:auto!important; overflow:visible!important;}
+  body > * {display:none!important;}
+  body > #ekran-kronik {display:block!important; position:static!important; overflow:visible!important; padding:0!important;}
+  #ekran-kronik .panel {width:100%; max-width:none; border:none; margin:0; padding:0; background:white!important;}
+  #ekran-kronik h1,#ekran-kronik button,#ekran-kronik select {display:none!important;}
+  #tresc-kroniki {font:11pt/1.35 Arial,sans-serif; background:white!important; color:black!important; padding:0;}
+}
     </style>
 </head>
 
@@ -1182,6 +1199,8 @@
             🏰 O GRZE
         </button>
 
+        <button class="menu-przycisk" id="pokaz-kroniki">📜 KRONIKI PRZYGÓD</button>
+
         <button class="menu-przycisk" id="pokaz-ustawienia">
             ⚙️ USTAWIENIA
         </button>
@@ -1190,6 +1209,16 @@
         </button>
     </section>
 
+    <section id="ekran-kronik" class="ekran">
+        <div class="panel panel-banku">
+            <h1>📜 KRONIKI PRZYGÓD</h1>
+            <select id="wybor-kroniki" aria-label="Wybierz kronikę"></select>
+            <pre id="tresc-kroniki"></pre>
+            <button class="menu-przycisk" id="eksport-kroniki-json">⬇ ZAPISZ RAPORT JSON</button>
+            <button class="menu-przycisk" id="eksport-kroniki-pdf">⬇ ZAPISZ KRONIKĘ PDF</button>
+            <button class="maly-przycisk" id="powrot-z-kronik">← POWRÓT DO MENU</button>
+        </div>
+    </section>
     <section id="widok-instrukcji" class="ekran">
         <div id="naglowek-instrukcji">
             <button class="maly-przycisk" id="powrot-instrukcja">
@@ -1217,7 +1246,7 @@
         </div>
     </section>
 
-    <section id="widok że u żeustawien" class="ekran">
+    <section id="widok-ustawien" class="ekran">
         <div class="panel">
             <h1>⚙️ USTAWIENIA</h1>
             <p>Wybór języka:</p>
@@ -1611,6 +1640,8 @@
             ZAKOŃCZ TURĘ ➜
         </button>
 
+        <button class="maly-przycisk" id="cofnij-ture" disabled>↶ COFNIJ OSTATNIĄ TURĘ</button>
+
         <button class="maly-przycisk" id="powrot-menu">
             ← POWRÓT DO MENU
         </button>
@@ -1641,7 +1672,7 @@
 <div id="panel-korekty-banku">
 
     <h2 class="bank-kategoria">
-        🛡️ KOREKTA EKWIPUNKU
+        🛡️ PODGLĄD EKWIPUNKU
     </h2>
 
     <div id="wybor-rycerza-banku"></div>
@@ -1650,7 +1681,8 @@
         Wybierz rycerza.
     </div>
 
-    <p class="instrukcja-korekty-banku">
+    <button class="maly-przycisk" id="tryb-korekty-banku" style="display:none">✏️ KORYGUJ EKWIPUNEK</button>
+    <p class="instrukcja-korekty-banku" id="instrukcja-korekty-banku" style="display:none">
         − Pobierz żeton z banku<br>
         + Zwróć żeton do banku
     </p>
@@ -1668,6 +1700,8 @@
         <h2 class="bank-kategoria">✨ ŻETONY SPECJALNE</h2>
         <div id="bank-specjalne"></div>
 
+        <div id="bank-eliksir" class="bank-wiersz" style="display:none">✨ Eliksir niewidzialności ×1</div>
+        <p id="bank-pusty-ekwipunek" style="display:none">Rycerz nie posiada przedmiotów.</p>
         <button class="menu-przycisk" id="powrot-z-banku">
             📡 POWRÓT DO GRY
         </button>
@@ -2054,7 +2088,7 @@
         🔊 WŁĄCZ DŹWIĘK
     </button>
 
-    <script src="app.js?v=56"></script>
+    <script src="app.js?v=57"></script>
 
 </body>
 </html>
